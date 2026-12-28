@@ -1,8 +1,8 @@
-# Maren Botanical
+# Maren
 
-![Maren Botanical](cover.jpg)
+![Maren](cover.jpg)
 
-Responsive beauty storefront with a shade-picking carousel and a bag that persists in the browser.
+Responsive beauty storefront with a shade finder, filters and a bag that persists in the browser.
 
 | | |
 |---|---|
@@ -27,17 +27,17 @@ npm run dev        # http://127.0.0.1:3200
 | `npm run dev` | Dev server |
 | `npm run build` | Type check + production build to `dist/` |
 | `npm run preview` | Preview the build |
-| `npm run check` | Validate catalog data, assets, and bag logic |
+| `npm run check` | Validate catalog, shade finder, reviews, assets and bag logic |
 
 ## Features
 
-- **Cloud Tint carousel.** Pick from five shades with the arrows, a product click, a swatch, the keyboard arrow keys, or a swipe. The selected product slides to the center and the background follows its shade. Products stay mounted through an interrupted transition, so rapid clicks never leave gaps.
-- **The Sets.** A looping carousel of the same three products.
-- **Promotion strip.** Three promotions with previous/next arrows and a close button. A dismissed strip comes back on refresh.
-- **Dialogs.** Dialogs close after their exit animation, then restore focus and unlock page scrolling.
-- **Working pages.** Search, product pages, cart variants and quantities, a bag saved in `localStorage`, mobile navigation, a rewards accordion, and newsletter validation.
-- **Bag migration.** Saved bags drop retired haircare products automatically and keep current products and quantities.
-- Animation respects `prefers-reduced-motion`.
+- **Shade finder.** Pick a skin tone and a finish, see the five Cloud Tint shades on that skin, and get a suggested shade. The result is saved and reused on the product page.
+- **Shop.** Category filters live in the URL, and each shade of Cloud Tint has its own link.
+- **Product pages.** Texture and usage photos, key facts, what each set saves, and reviews.
+- **Bag.** Add buttons turn into a stepper in place. A toast opens the bag, which shows progress to free shipping. Contents are saved in `localStorage`, and damaged or retired entries are dropped.
+- **Homepage.** Weekend Glow Kit campaign, skin and body blocks, sets carousel, reviews, rewards and refills.
+- **Dialogs.** Search, bag and menu return focus to the button that opened them.
+- Animation is off for `prefers-reduced-motion`.
 
 Routes: `/`, `/shop`, `/products/$slug`, `/journal`, `/journal/$slug`, `/info/$topic`.
 
@@ -45,18 +45,20 @@ Routes: `/`, `/shop`, `/products/$slug`, `/journal`, `/journal/$slug`, `/info/$t
 
 | File | Contents |
 |---|---|
-| `src/Beauty.tsx` | Homepage, carousels, cards, footer |
-| `src/App.tsx` | Navigation, promotion strip, dialogs, cart, routes |
-| `src/content.ts` | Products, prices, shades, editorial content |
+| `src/Beauty.tsx` | Homepage sections, sets carousel, reviews, footer |
+| `src/ShadeFinder.tsx` | Shade finder |
+| `src/shop.tsx` | Product cards, images, swatches, bag buttons |
+| `src/App.tsx` | Header, dialogs, bag, shop, product, journal and info pages, routes |
+| `src/content.ts` | Products, prices, shades, skin tones, reviews, articles |
 | `src/styles.css` | Layout, typography, breakpoints, motion |
-| `public/images/` | Product and editorial photography |
+| `public/images/` | WebP images; `-s` files are the 640px versions for `srcset` |
 | `public/fonts/` | Jost and Instrument Serif with their licenses |
 
 ## Notes
 
 - Checkout, accounts, and newsletter sending are demo flows. No payment or personal data is sent.
-- The desktop frame is the design reference; mobile and tablet layouts adapt its hierarchy.
-- `scripts/check-browser.js` is a page callback for Playwright CLI. It opens and closes its own browser context, so responsive checks never touch your preview window.
+- Product, skin and texture photos are AI-generated. Prices, reviews, ratings and rewards are sample content.
+- The shade suggestions are sample rules, not real colour matching. Change them in `tones` in `src/content.ts`.
 
 ## QA
 
