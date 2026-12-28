@@ -3,12 +3,13 @@ import {
   ArrowRight,
   CaretLeft,
   CaretRight,
+  Check,
   List,
   Minus,
   Plus,
   X,
 } from "@phosphor-icons/react";
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import {
   createRootRoute,
   createRoute,
@@ -17,39 +18,55 @@ import {
   Outlet,
 } from "@tanstack/react-router";
 import {
+  catalog,
+  faqs,
   ingredients,
-  beautyProducts,
   products,
   readCart,
-  stats,
-  steps,
+  readMatch,
+  reviews,
+  shades,
+  shadeSlug,
   stories,
-  studySummary,
   type Cart,
+  type Match,
 } from "./content";
+import { BeautyFooter, BeautyHome, Review } from "./Beauty";
+import {
+  AddButton,
+  Arm,
+  BeautyCard,
+  findProduct,
+  money,
+  Photo,
+  ProductImage,
+  Rating,
+  shadeStyle,
+  ShopContext,
+  Swatches,
+  useShop,
+} from "./shop";
 
-import { BeautyHome, BeautyFooter, BeautyCard, ProductImage } from "./Beauty";
-
-const image = (name: string) => `/images/${name}.png`;
-const money = (value: number) => `$${value.toFixed(0)}`;
-const CartContext = createContext<{
-  cart: Cart;
-  change: (slug: string, delta: number) => void;
-} | null>(null);
-function useCart() {
-  const value = useContext(CartContext);
-  if (!value) throw new Error("Cart requires the shop layout");
-  return value;
-}
+const read = (key: string) => {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+const save = (key: string, value: unknown) => {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* The shop still works when storage is unavailable. */
+  }
+};
 
 function Shell() {
-  const [cart, setCart] = useState<Cart>(() => {
-    try {
-      return readCart(localStorage.getItem("maren-bag"));
-    } catch {
-      return {};
-    }
-  });
+  const [cart, setCart] = useState<Cart>(() => readCart(read("maren-bag")));
+  const [match, setMatch] = useState<Match | null>(() =>
+    readMatch(read("maren-shade")),
+  );
   const [panel, setPanel] = useState<
     "search" | "bag" | "account" | "checkout" | "menu" | null
   >(null);
@@ -60,9 +77,9 @@ function Shell() {
   const [promoVisible, setPromoVisible] = useState(true);
   const [promoIndex, setPromoIndex] = useState(0);
   const promos = [
-    "Free shipping over $50 · A free mini with every order",
-    "Meet Cloud Tint · Five shades, one effortless finish",
-    "Join the Maren Club · A little more beauty, every day",
+    "Free shipping over $50, plus a free mini",
+    "Try all five Cloud Tints on your skin tone",
+    "Join the Maren Club · Points on every order",
   ];
   const dialog = useRef<HTMLDialogElement>(null);
   const noticeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
@@ -77,13 +94,10 @@ function Shell() {
     0,
   );
 
+  useEffect(() => save("maren-bag", cart), [cart]);
   useEffect(() => {
-    try {
-      localStorage.setItem("maren-bag", JSON.stringify(cart));
-    } catch {
-      /* The bag still works when storage is unavailable. */
-    }
-  }, [cart]);
+    if (match) save("maren-shade", match);
+  }, [match]);
   useEffect(() => {
     if (panel) {
       dialog.current?.showModal();
@@ -123,13 +137,13 @@ function Shell() {
     if (delta > 0) {
       setNotice(`${product.name} added to your bag`);
       clearTimeout(noticeTimer.current);
-      noticeTimer.current = setTimeout(() => setNotice(""), 2500);
+      noticeTimer.current = setTimeout(() => setNotice(""), 4000);
     }
   }
 
   const close = () => setClosing(true);
   return (
-    <CartContext.Provider value={{ cart, change }}>
+    <ShopContext.Provider value={{ cart, change, match, setMatch }}>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -181,19 +195,19 @@ function Shell() {
         }}
       >
         <nav className="nav-left" aria-label="Main navigation">
-          <Link to="/" hash="shop">
+          <Link to="/shop" activeOptions={{ exact: true, includeSearch: true }}>
             Shop
           </Link>
-          <Link to="/" hash="skin">
+          <Link to="/shop" search={{ category: "skin" }}>
             Skin
           </Link>
-          <Link to="/" hash="shades">
+          <Link to="/shop" search={{ category: "lip" }}>
             Lip
           </Link>
-          <Link to="/" hash="body">
+          <Link to="/shop" search={{ category: "body" }}>
             Body
           </Link>
-          <Link to="/" hash="sets">
+          <Link to="/shop" search={{ category: "sets" }}>
             Sets
           </Link>
           <Link to="/" hash="shades">
@@ -230,9 +244,12 @@ function Shell() {
       <main id="main">
         <Outlet />
       </main>
-      <Footer />
-      <div className={`toast ${notice ? "is-visible" : ""}`} role="status">
-        {notice}
+      <BeautyFooter />
+      <div className={`toast ${notice ? "is-visible" : ""}`}>
+        <span role="status">{notice}</span>
+        <button tabIndex={notice ? 0 : -1} onClick={() => setPanel("bag")}>
+          View bag
+        </button>
       </div>
       <dialog
         ref={dialog}
@@ -281,12 +298,22 @@ function Shell() {
               className="drawer-navigation"
               aria-label="Mobile navigation"
             >
+              <Link to="/shop" onClick={close}>
+                Shop all
+                <CaretRight size={18} aria-hidden="true" />
+              </Link>
+              {(["skin", "lip", "body", "sets"] as const).map((category) => (
+                <Link
+                  key={category}
+                  to="/shop"
+                  search={{ category }}
+                  onClick={close}
+                >
+                  {categoryTitles[category]}
+                  <CaretRight size={18} aria-hidden="true" />
+                </Link>
+              ))}
               {[
-                ["Shop", "shop"],
-                ["Skin", "skin"],
-                ["Lip", "shades"],
-                ["Body", "body"],
-                ["Sets", "sets"],
                 ["Find your shade", "shades"],
                 ["Rewards", "rewards"],
               ].map(([label, hash]) => (
@@ -332,7 +359,7 @@ function Shell() {
                       key={p.slug}
                       onClick={close}
                     >
-                      <ProductImage product={p} />
+                      <ProductImage product={p} sizes="64px" />
                       <span>
                         {p.name}
                         <small>{p.step}</small>
@@ -380,7 +407,7 @@ function Shell() {
                       .map((p) => (
                         <article className="bag-item" key={p.slug}>
                           <div className="bag-thumbnail">
-                            <ProductImage product={p} eager />
+                            <ProductImage product={p} sizes="96px" eager />
                           </div>
                           <div className="bag-item-details">
                             <Link
@@ -472,124 +499,139 @@ function Shell() {
           )}
         </div>
       </dialog>
-    </CartContext.Provider>
+    </ShopContext.Provider>
   );
 }
 
-function ProductCard({ product }: { product: (typeof products)[number] }) {
-  const { change } = useCart();
-  return <BeautyCard product={product} onAdd={change} />;
-}
+const categoryTitles = {
+  skin: "Skin",
+  lip: "Lip",
+  body: "Body",
+  sets: "Sets",
+} as const;
+type CategoryKey = keyof typeof categoryTitles;
+const categoryIntro: Record<CategoryKey | "all", [string, string, string]> = {
+  all: [
+    "Everything",
+    "we make",
+    "Eight products and four sets for skin, lips and body.",
+  ],
+  skin: [
+    "Skin in",
+    "three steps",
+    "Cleanse, mist, cream. Every formula here is fragrance free.",
+  ],
+  lip: [
+    "Lips",
+    "day and night",
+    "Colour for the day, a thick balm for the night.",
+  ],
+  body: [
+    "Slow",
+    "body care",
+    "Polish, oil and hand cream that sink in before you get dressed.",
+  ],
+  sets: [
+    "Sets",
+    "worth giving",
+    "Products that belong together, for less than buying them one by one.",
+  ],
+};
 
-function AnimatedNumber({ value }: { value: string }) {
-  const element = useRef<HTMLSpanElement>(null);
-  const [display, setDisplay] = useState(value);
-  useEffect(() => {
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const match = value.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
-    if (motion.matches || !match || !element.current) return;
-    const [, prefix, number, suffix] = match;
-    const decimals = number.includes(".") ? number.split(".")[1].length : 0;
-    const format = (amount: number) =>
-      `${prefix}${amount.toFixed(decimals)}${suffix}`;
-    setDisplay(format(0));
-    let frame = 0;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        let start: number | undefined;
-        const count = (time: number) => {
-          start ??= time;
-          const progress = Math.min(1, (time - start) / 1300);
-          setDisplay(
-            progress === 1
-              ? value
-              : format(Number(number) * (1 - (1 - progress) ** 3)),
-          );
-          if (progress < 1) frame = requestAnimationFrame(count);
-        };
-        frame = requestAnimationFrame(count);
-      },
-      { threshold: 0.2 },
-    );
-    observer.observe(element.current);
-    const stop = () => {
-      if (!motion.matches) return;
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-      setDisplay(value);
-    };
-    motion.addEventListener("change", stop);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-      motion.removeEventListener("change", stop);
-    };
-  }, [value]);
-  return (
-    <span
-      className="animated-number"
-      ref={element}
-      role="img"
-      aria-label={value}
-    >
-      <span className="number-width" aria-hidden="true">
-        {value}
-      </span>
-      <span className="number-value" aria-hidden="true">
-        {display}
-      </span>
-    </span>
-  );
-}
-
-function Home() {
-  const { change } = useCart();
-  return <BeautyHome onAdd={change} />;
-}
-
-function StoryCard({
-  story,
-  featured = false,
-}: {
-  story: (typeof stories)[number];
-  featured?: boolean;
-}) {
+function StoryCard({ story }: { story: (typeof stories)[number] }) {
   return (
     <Link
-      className={`story-card reveal ${featured ? "featured-story" : ""}`}
+      className="story-card"
       to="/journal/$slug"
       params={{ slug: story.slug }}
     >
-      <img src={image(story.image)} alt={story.title} loading="lazy" />
-      <div className="story-copy">
-        <p className="eyebrow">{story.category}</p>
-        <h3>{story.title}</h3>
-        {featured && <span className="text-link">Read the story →</span>}
-      </div>
+      <Photo
+        name={story.image}
+        alt=""
+        sizes="(max-width: 639px) 100vw, 33vw"
+      />
+      <p>{story.category}</p>
+      <h2>{story.title}</h2>
     </Link>
   );
 }
 
-function Footer() {
-  return <BeautyFooter />;
-}
-
 function Shop() {
+  const { category } = shopRoute.useSearch();
+  const shown = catalog.filter(
+    (product) => !category || product.step.toLowerCase() === category,
+  );
+  const [title, accent, text] = categoryIntro[category ?? "all"];
   return (
     <section className="listing-page section-pad">
-      <p className="eyebrow">The Maren edit</p>
       <h1>
-        Your everyday <em>essentials.</em>
+        {title} <em>{accent}</em>
       </h1>
-      <p className="listing-description">
-        A considered edit of skin, lip and body care.
-      </p>
-      <div className="beauty-grid">
-        {beautyProducts.map((product) => (
-          <ProductCard key={product.slug} product={product} />
+      <p className="listing-description">{text}</p>
+      <nav className="filters" aria-label="Filter by category">
+        <Link
+          to="/shop"
+          search={{}}
+          aria-current={category ? undefined : "page"}
+          resetScroll={false}
+        >
+          All <span>{catalog.length}</span>
+        </Link>
+        {(Object.keys(categoryTitles) as CategoryKey[]).map((key) => (
+          <Link
+            key={key}
+            to="/shop"
+            search={{ category: key }}
+            aria-current={category === key ? "page" : undefined}
+            resetScroll={false}
+          >
+            {categoryTitles[key]}{" "}
+            <span>
+              {catalog.filter((p) => p.step === categoryTitles[key]).length}
+            </span>
+          </Link>
         ))}
+      </nav>
+      <div className="beauty-grid">
+        {shown.map((product, index) => (
+          <Fragment key={product.slug}>
+            {!category && index === 6 && (
+              <Link className="grid-feature" to="/" hash="shades">
+                <Photo
+                  name="texture-tint"
+                  alt=""
+                  sizes="(max-width: 999px) 100vw, 50vw"
+                />
+                <span>
+                  Which one is yours?
+                  <b>
+                    Find your shade <ArrowRight size={16} aria-hidden="true" />
+                  </b>
+                </span>
+              </Link>
+            )}
+            <BeautyCard product={product} />
+          </Fragment>
+        ))}
+        {!category && (
+          <Link
+            className="grid-feature"
+            to="/journal/$slug"
+            params={{ slug: "mist-before-cream" }}
+          >
+            <Photo
+              name="vanity"
+              alt=""
+              sizes="(max-width: 999px) 100vw, 50vw"
+            />
+            <span>
+              Mist before cream, not after
+              <b>
+                Read the note <ArrowRight size={16} aria-hidden="true" />
+              </b>
+            </span>
+          </Link>
+        )}
       </div>
     </section>
   );
@@ -597,46 +639,192 @@ function Shop() {
 
 function Product() {
   const { slug } = productRoute.useParams();
-  const product = products.find((p) => p.slug === slug);
-  const { change } = useCart();
+  const { match } = useShop();
+  const navigate = productRoute.useNavigate();
+  const isTint = slug.startsWith("cloud-tint");
+  const product =
+    slug === "cloud-tint"
+      ? findProduct(shadeSlug(shades[match?.shade ?? 2]))
+      : findProduct(slug);
   if (!product) return <NotFound />;
+  const shade = shades.findIndex((item) => shadeSlug(item) === product.slug);
+  const family = isTint ? "cloud-tint" : product.slug;
+  const own = product.includes
+    ? product.includes.map((item) => reviews.find((r) => r.product === item)!)
+    : reviews.filter((review) => review.product === family);
+  const separate = (product.includes ?? []).reduce(
+    (sum, item) => sum + findProduct(item)!.price,
+    0,
+  );
   return (
-    <section className="product-detail section-pad">
-      <ProductImage product={product} />
-      <div>
-        <Link className="text-link" to="/shop">
-          <ArrowLeft size={16} aria-hidden="true" /> All products
-        </Link>
-        <p className="eyebrow">{product.step}</p>
-        <h1>{product.name}</h1>
-        <p>{product.description}</p>
-        <span className="detail-price">{money(product.price)}</span>
-        <button className="button" onClick={() => change(product.slug, 1)}>
-          Add to bag — {money(product.price)}
-        </button>
-        <details>
-          <summary>How to use</summary>
-          <p>
-            Apply as part of your daily routine. Follow the directions supplied with your product.
+    <>
+      <section className="product-detail">
+        <div
+          className="product-gallery"
+          role="group"
+          aria-label={`Photos of ${product.name}`}
+          tabIndex={0}
+        >
+          <ProductImage
+            product={product}
+            sizes="(max-width: 999px) 90vw, 55vw"
+            eager
+          />
+          {isTint && (
+            <Arm
+              tone={match?.tone ?? 3}
+              built={match?.built ?? false}
+              active={shade}
+            />
+          )}
+          {product.gallery.map((photo) => (
+            <Photo
+              key={photo.image}
+              name={photo.image}
+              alt={photo.alt}
+              sizes="(max-width: 999px) 90vw, 28vw"
+            />
+          ))}
+        </div>
+        <div className="product-info">
+          <Link
+            className="small-link"
+            to="/shop"
+            search={{ category: product.step.toLowerCase() as CategoryKey }}
+          >
+            <ArrowLeft size={14} aria-hidden="true" /> {product.step}
+          </Link>
+          <h1>{isTint ? "Cloud Tint" : product.name}</h1>
+          <a className="rating-link" href="#reviews">
+            <Rating product={product} />
+          </a>
+          <p className="product-lead">{product.description}</p>
+          <p className="product-size">
+            {product.size}
+            {separate > 0 && ` · ${money(separate)} bought separately`}
           </p>
-        </details>
-        <details>
-          <summary>Formula notes</summary>
+          {isTint && (
+            <div className="product-shade" style={shadeStyle(shades[shade])}>
+              <p>
+                Shade: <b>{shades[shade].name}</b>
+              </p>
+              <Swatches
+                active={shade}
+                onPick={(index) =>
+                  navigate({
+                    params: { slug: shadeSlug(shades[index]) },
+                    replace: true,
+                    resetScroll: false,
+                  })
+                }
+              />
+              <Link className="shade-hint" to="/" hash="shades">
+                {match
+                  ? match.shade === shade
+                    ? "This is your shade from the shade finder"
+                    : `You picked ${shades[match.shade].name} in the shade finder`
+                  : "Not sure? Try all five on your skin tone"}
+              </Link>
+            </div>
+          )}
+          <AddButton product={product} />
+          <ul className="benefits">
+            {product.benefits.map((benefit) => (
+              <li key={benefit}>
+                <Check size={16} aria-hidden="true" /> {benefit}
+              </li>
+            ))}
+          </ul>
+          <details open>
+            <summary>
+              How to use <Plus size={16} aria-hidden="true" />
+            </summary>
+            <ol>
+              {product.howTo.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </details>
+          {product.includes && (
+            <details open>
+              <summary>
+                In the set <Plus size={16} aria-hidden="true" />
+              </summary>
+              <ul className="set-items">
+                {product.includes.map((item) => {
+                  const part = findProduct(item)!;
+                  return (
+                    <li key={item}>
+                      <Link to="/products/$slug" params={{ slug: item }}>
+                        <ProductImage product={part} sizes="56px" />
+                        {part.name}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </details>
+          )}
+          <details>
+            <summary>
+              What is inside <Plus size={16} aria-hidden="true" />
+            </summary>
+            <p>{product.inside}</p>
+          </details>
+          <details>
+            <summary>
+              Shipping and returns <Plus size={16} aria-hidden="true" />
+            </summary>
+            <p>
+              Free shipping over $50.{" "}
+              <Link to="/info/$topic" params={{ topic: "delivery" }}>
+                Read the details
+              </Link>
+            </p>
+          </details>
+        </div>
+      </section>
+      <section className="product-reviews" id="reviews">
+        <div>
+          <h2>
+            {product.rating} <em>out of 5</em>
+          </h2>
           <p>
-            A considered formula designed to fit into your everyday routine. See the product packaging for the complete ingredient list.
+            {product.reviews} sample reviews.
+            {product.includes && " Shown here: the products in this set."}
           </p>
-        </details>
-      </div>
-    </section>
+        </div>
+        <div className="reviews-grid">
+          {own.slice(0, 3).map((review) => (
+            <Review
+              key={review.name}
+              review={review}
+              showProduct={Boolean(product.includes)}
+            />
+          ))}
+        </div>
+      </section>
+      <section className="essentials">
+        <div className="section-heading">
+          <h2>
+            Goes well <em>with it</em>
+          </h2>
+        </div>
+        <div className="beauty-grid three">
+          {product.pairs.map((item) => (
+            <BeautyCard key={item} product={findProduct(item)!} />
+          ))}
+        </div>
+      </section>
+    </>
   );
 }
 
 function Journal() {
   return (
     <section className="listing-page section-pad">
-      <p className="eyebrow">The journal</p>
       <h1>
-        Stories behind the <em>formula</em>
+        Notes on <em>keeping it simple</em>
       </h1>
       <div className="journal-list">
         {stories.map((story) => (
@@ -653,92 +841,80 @@ function Article() {
   if (!story) return <NotFound />;
   return (
     <article className="article-page section-pad">
-      <Link className="text-link" to="/journal">
-        <ArrowLeft size={16} aria-hidden="true" /> The journal
+      <Link className="small-link" to="/journal">
+        <ArrowLeft size={14} aria-hidden="true" /> Journal
       </Link>
-      <p className="eyebrow">{story.category}</p>
       <h1>{story.title}</h1>
-      <img src={image(story.image)} alt={story.title} />
+      <Photo name={story.image} alt={story.alt} sizes="100vw" eager />
       <div className="article-body">
         {story.body.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
+        <Link className="button outline" to="/" hash="shades">
+          Find your shade
+        </Link>
       </div>
-      <Link className="button outline" to="/shop">
-        Explore the ritual
-      </Link>
     </article>
   );
 }
 
 const info: Record<string, { title: string; paragraphs: string[] }> = {
   "our-story": {
-    title: "Beauty, with intention.",
+    title: "Fewer steps, kept every day",
     paragraphs: [
-      "A considered edit of skin, lip and body essentials — fewer steps, better formulas, made to fit into your day.",
-      "This independent template contains demonstration brand content. Replace the product copy, claims and policies with your own before launching.",
+      "Maren started with one question: what is left of a routine when you only keep the steps you actually do? The answer was eight products for skin, lips and body.",
+      "This is a free website template with sample content. Replace the copy, reviews and policies with your own before you launch.",
     ],
   },
-  "clinical-summary": {
-    title: "The clinical summary",
+  ingredients: {
+    title: "What we use, and where",
     paragraphs: [
-      studySummary,
-      "These figures reproduce the supplied Figma design as sample brand content; a clinical report is not included with this template. Publish substantiated claims and link your actual study before launch.",
+      "These five do most of the work. The full list belongs on each pack and product page.",
     ],
   },
   delivery: {
-    title: "Delivery & returns",
+    title: "Shipping and returns",
     paragraphs: [
-      "The preview displays free shipping on orders over $50, as shown in the design.",
-      "Set your delivery regions, dispatch times and return policy with your commerce provider before launching this shop. No orders are accepted in the preview.",
+      "The bag shows free shipping on orders over $50.",
+      "Add your delivery regions, dispatch times and return policy here. The template does not accept orders.",
     ],
   },
   contact: {
-    title: "Let’s talk beauty",
+    title: "Talk to us",
     paragraphs: [
-      "Thanks for exploring Maren. Add your business email and customer service details here before publishing your store.",
-    ],
-  },
-  social: {
-    title: "A little everyday inspiration",
-    paragraphs: [
-      "Connect your brand’s Instagram and TikTok profiles here before launch.",
+      "Add your email address and service hours here before you publish your shop.",
     ],
   },
   privacy: {
-    title: "Privacy Policy",
+    title: "Privacy policy",
     paragraphs: [
-      "This preview stores your shopping bag in this browser. Account and newsletter forms do not send your information to a server.",
-      "Replace this sample page with your business’s privacy policy before enabling account access, analytics, payments or marketing emails.",
+      "This preview keeps your bag and your shade finder result in this browser. The account and newsletter forms do not send anything to a server.",
+      "Replace this page with your own policy before you add accounts, analytics, payments or marketing emails.",
     ],
   },
   terms: {
-    title: "Terms of Service",
+    title: "Terms of service",
     paragraphs: [
-      "This is a demonstration storefront. No payment is collected and no order is placed.",
-      "Add your business’s terms before launching a live shop.",
+      "This is a demonstration shop. No payment is collected and no order is placed.",
+      "Add your own terms before you launch.",
     ],
   },
   rewards: {
-    title: "The Maren Club",
+    title: "Rewards and refills",
     paragraphs: [
-      "Earn points, discover new launches and make room for a thoughtful routine.",
-      "Rewards and subscriptions are demonstration flows in this storefront preview.",
-    ],
-  },
-  account: {
-    title: "Your Maren account",
-    paragraphs: [
-      "Use Account in the navigation to explore the sign-in preview. Account and order services require a connected commerce provider.",
+      "The Maren Club gives points on every order. Trade them for minis and early access to new shades.",
+      "Send back five empties and get $10 off your next order. Subscriptions save 15% and can be skipped at any time.",
+      "These programmes are sample content. Connect your own rewards provider to make them work.",
     ],
   },
   accessibility: {
-    title: "Care for everyone",
+    title: "Accessibility",
     paragraphs: [
-      "Browse with your keyboard, choose your Cloud Tint shade with arrow keys, and explore at any screen size. Motion follows your device’s reduced-motion preference.",
+      "You can use the whole shop with a keyboard. The shade carousel responds to the arrow keys, and every shade has a name as well as a colour.",
+      "Animations follow the reduced motion setting on your device.",
     ],
   },
-  faq: { title: "A few thoughtful answers", paragraphs: [] },
+  faq: { title: "Questions we get a lot", paragraphs: [] },
 };
 
 function Info() {
@@ -747,35 +923,34 @@ function Info() {
   if (!page) return <NotFound />;
   return (
     <section className="info-page section-pad">
-      <Link className="text-link" to="/">
-        <ArrowLeft size={16} aria-hidden="true" /> Back to Maren
-      </Link>
-      <p className="eyebrow">Maren Botanicals</p>
       <h1>{page.title}</h1>
       {page.paragraphs.map((text) => (
         <p key={text}>{text}</p>
       ))}
-      {topic === "clinical-summary" && (
-        <div className="info-stats">
-          {stats.map(([value, label]) => (
-            <div key={value}>
-              <h2>
-                <AnimatedNumber value={value} />
-              </h2>
-              <p>{label}</p>
+      {topic === "ingredients" && (
+        <dl>
+          {ingredients.map((item) => (
+            <div key={item.name}>
+              <dt>{item.name}</dt>
+              <dd>
+                {item.benefit}
+                <small>{item.where}</small>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       )}
       {topic === "faq" &&
-        steps.map((s) => (
-          <details key={s.name}>
-            <summary>How do I {s.name.toLowerCase()}?</summary>
-            <p>{s.instruction}</p>
+        faqs.map((faq) => (
+          <details key={faq.question} name="faq">
+            <summary>
+              {faq.question} <Plus size={16} aria-hidden="true" />
+            </summary>
+            <p>{faq.answer}</p>
           </details>
         ))}
-      <Link className="button outline" to="/shop">
-        Explore the ritual
+      <Link className="button" to="/shop">
+        Shop all products
       </Link>
     </section>
   );
@@ -784,7 +959,6 @@ function Info() {
 function NotFound() {
   return (
     <section className="info-page section-pad">
-      <p className="eyebrow">404</p>
       <h1>
         A little <em>lost?</em>
       </h1>
@@ -803,11 +977,17 @@ const rootRoute = createRootRoute({
 const homeRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/",
-  component: Home,
+  component: BeautyHome,
 });
 const shopRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/shop",
+  // Keep the key: the router would otherwise pass an unknown value through.
+  validateSearch: (search): { category?: CategoryKey } => ({
+    category: Object.hasOwn(categoryTitles, String(search.category))
+      ? (search.category as CategoryKey)
+      : undefined,
+  }),
   component: Shop,
 });
 const productRoute = createRoute({

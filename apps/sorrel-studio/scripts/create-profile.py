@@ -1,5 +1,7 @@
 """Regenerate the downloadable four-page template brochure (requires reportlab)."""
+from io import BytesIO
 from pathlib import Path
+from PIL import Image
 from reportlab.pdfgen import canvas
 from reportlab.lib.colors import HexColor, white
 from reportlab.lib.utils import ImageReader
@@ -21,7 +23,13 @@ def para(text, x, y, width, size=12, color=ink, bold=False):
     return height
 
 def photo(file, x, y, width, height):
-    image = ImageReader(str(root / "public/images" / file))
+    # JPEG at 200 dpi keeps the PDF under 2 MB; WebP would be stored uncompressed
+    source = Image.open(root / "public/images" / file).convert("RGB")
+    source.thumbnail((width * 200 / 72, width * 200 / 72))
+    data = BytesIO()
+    source.save(data, "JPEG", quality=82)
+    data.seek(0)
+    image = ImageReader(data)
     iw, ih = image.getSize()
     scale = max(width / iw, height / ih)
     c.saveState()
@@ -41,13 +49,13 @@ def page(number, label):
 page(1, "Interior & hospitality design")
 para("Interior design<br/>partner for<br/>hospitality brands.", 40, 744, 515, 38, ink, True)
 para("We design places guests remember, teams enjoy working in and owners see a return on.", 40, 576, 460, 14, muted)
-photo("d6cfb.webp", 40, 160, 515, 365)
+photo("kaia-lobby.webp", 40, 160, 515, 365)
 para("Kaia House Hotel - Seminyak, Bali, 2025", 40, 146, 515, 10, muted)
 para("Jakarta / Bali / Singapore", 40, 96, 515, 12, blue, True)
 c.showPage()
 
 featured = [
-    ("Kaia House Hotel", "Full-interior refit of a 64-key boutique hotel.", "Seminyak, Bali | 2025 | +38% RevPAR", "d6cfb.webp"),
+    ("Kaia House Hotel", "Full-interior refit of a 64-key boutique hotel.", "Seminyak, Bali | 2025 | +38% RevPAR", "kaia-lobby.webp"),
     ("Teduh Dining Room", "A 90-cover restaurant built around one long table.", "Kemang, Jakarta | 2025 | 4.9-star guest rating", "c8660.webp"),
     ("Lantai Tiga Offices", "Workplace for a 200-person fintech team.", "SCBD, Jakarta | 2024 | +27% weekly attendance", "f2889.webp"),
     ("Rumah Kebun", "A family residence opened to its garden.", "Ubud, Bali | 2024 | 14 weeks to handover", "b6391.webp"),
@@ -67,12 +75,12 @@ page(4, "The studio")
 para("One team, from first sketch<br/>to opening night.", 40, 752, 515, 30, ink, True)
 para("Founded in Jakarta in 2014, Sorrel is a collective of 28 interior designers, architects and makers across three studios.", 40, 648, 515, 13, muted)
 items = [
-    ("Interior Architecture", "Space planning, joinery and material palettes."),
-    ("Hospitality Concepts", "Hotel, restaurant and bar concepts built around guests."),
-    ("Furniture & Objects", "Custom furniture, lighting and locally made objects."),
-    ("Styling & Art Direction", "Art, textiles and styling that carry a brand."),
-    ("Project Management", "Budget, contractors and site supervision."),
-    ("Brand Environments", "Retail and workplace interiors with a point of view."),
+    ("Interior architecture", "Layouts, joinery and material palettes that work."),
+    ("Hospitality concepts", "Shaped by how guests move and linger."),
+    ("Furniture and objects", "Custom pieces, made within a two-hour drive of site."),
+    ("Brand environments", "Signage, uniforms and tableware that match the room."),
+    ("Project management", "One budget and one timeline, managed by us."),
+    ("Styling and art direction", "Art, textiles and the launch-day photo shoot."),
 ]
 for i, (title, copy) in enumerate(items):
     x, y = 40 + (i % 2) * 265, 560 - (i // 2) * 116

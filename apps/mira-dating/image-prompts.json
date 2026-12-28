@@ -1,9 +1,5 @@
 [
   {
-    "file": "public/images/meadow.webp",
-    "prompt": "Use case: photorealistic-natural. Asset: full-bleed hero background for Mira dating coach website, 1440x980 near landscape composition. A quiet meadow with tall olive-green grasses gently leaning in the wind in warm golden hour, soft film grain, natural editorial photography, muted sage, olive and warm straw palette. Atmospheric unfussy grass landscape; upper half soft and subdued with no distracting detail so white headline is legible. No people, no buildings, no text, logos or watermark."
-  },
-  {
     "file": "public/images/noor.webp",
     "prompt": "Use case: photorealistic-natural. Asset: portrait photo for Noor, 26, a fictional dating-app profile and website feature photograph. A warm candid editorial portrait of an adult Southeast Asian woman aged 26 laughing naturally outdoors at golden hour, dark softly wavy shoulder-length hair, simple cream linen top, head and upper torso clearly visible and centered in vertical 4:5 composition, face in upper middle for both rectangular and circular crops. Soft olive meadow background, luminous skin with real texture, relaxed genuine smile, restrained warm film photography. No text, logos or watermark."
   },
@@ -50,9 +46,5 @@
   {
     "file": "public/images/dimas.webp",
     "prompt": "Use case: photorealistic-natural. Asset: small circular dating-app or testimonial avatar for Mira website. Create a single square candid editorial photographic headshot of Dimas, a fictional adult Indonesian man aged 31, close-cropped dark hair, light moustache, warm tan skin, relaxed smile, muted olive casual shirt, softly blurred neutral garden. Head and shoulders, face centered and large with generous space around head for circular crop. Natural daylight, real skin texture, warm film-like restrained colors. Single person only. No text, logo, border or watermark."
-  },
-  {
-    "file": "public/images/bima.webp",
-    "prompt": "Use case: photorealistic-natural. Asset: small circular dating-app or testimonial avatar for Mira website. Create a single square candid editorial photographic headshot of Bima, a fictional adult Indonesian man aged 27, textured short black hair, warm tan skin, lively smile, terracotta casual shirt, softly blurred cafe. Head and shoulders, face centered and large with generous space around head for circular crop. Natural daylight, real skin texture, warm film-like restrained colors. Single person only. No text, logo, border or watermark."
   }
 ]
