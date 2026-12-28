@@ -27,34 +27,43 @@ npm run dev        # http://127.0.0.1:3400
 | `npm run dev` | Dev server |
 | `npm run build` | Type check + production build to `dist/` |
 | `npm run preview` | Preview the build |
-| `npm run check` | Validate content data and assets |
+| `npm run check` | Validate content, assets, routes and planner logic |
 
 ## Features
 
-- All 14 homepage sections with the original photography, logos, and avatars from the design.
-- Four independently controlled before/after comparisons, project filters, exclusive accordions (process, experience, FAQ), and mobile navigation.
-- Four project pages, a journal archive with four articles, plus contact, press, and privacy pages.
-- A downloadable four-page company profile PDF.
-- Count-up metrics on scroll, staggered card and image reveals, image crossfades, animated accordion icons, restrained hover motion, and reduced-motion support.
+- **Before/after hero.** Drag anywhere on the photo, or use the arrow keys. The RevPAR figure follows the slider. Three points on the photo open material cards.
+- **Projects with results.** Every project card has its own slider, a headline number and a next-project link. `/projects` adds a sector filter that lives in the URL and a list of selected work.
+- **Kaia House Hotel case study.** Photo chapters, six material samples and a floor plan with separate guest and staff routes.
+- **Services on a timeline.** Six services drawn across the four project phases.
+- **Project planner.** Space, size and state give a starting package, duration and cost. The answer carries over to the contact form.
+- **Company pages.** Journal with four articles, contact, press, privacy and 404, plus a four-page company profile PDF (1.4 MB).
+- Count-up numbers and image reveals on scroll, all off for `prefers-reduced-motion`.
+
+Routes: `/`, `/projects`, `/projects/$slug`, `/journal`, `/journal/$slug`, `/contact`, `/press`, `/privacy`.
 
 ## Editing
 
 | File | Contents |
 |---|---|
-| `src/content.ts` | Projects, images, services, team, process, articles, FAQ |
-| `src/App.tsx` | Sections, page routes, interactive controls |
+| `src/content.ts` | Projects, services, packages, planner rules, team, articles, FAQ |
+| `src/Home.tsx` | Homepage sections, planner, material points |
+| `src/Projects.tsx` | Project cards, index, project pages, Kaia chapters |
+| `src/FloorPlan.tsx` | Kaia floor plan (SVG) |
+| `src/ui.tsx` | Photo, buttons, before/after slider, count-up |
+| `src/App.tsx` | Header, footer, other pages, routes |
 | `src/styles.css` | Design tokens, layout, breakpoints, motion |
-| `public/images/` | 25 WebP images and one SVG from the design |
+| `public/images/` | WebP images; `-s` files are the 800px versions for `srcset` |
 | `public/fonts/` | Archivo, Geist, and Pinyon Script with their OFL licenses |
 
 To regenerate the PDF after editing its content, install `reportlab` in your Python environment and run `python3 scripts/create-profile.py`.
 
 ## Notes
 
-- The four `*-before.webp` files are AI-generated (image_gen) before-renovation concepts based on the "after" views in the design. They are illustrations, not real renovation photos. The exact prompts are in `image-prompts.json`.
+- The photos are AI-generated, including the Kaia House Hotel set. The `*-before.webp` files are before-renovation concepts, not real renovation photos, and are labelled that way on the site. `image-prompts.json` has the prompts for the Teduh, Lantai Tiga and Rumah Kebun before views.
+- Planner prices and durations are sample figures. Change them in `models` and `recommend` in `src/content.ts`.
 - The contact form only prepares a `mailto:` draft in the visitor's email app. Nothing is sent or stored.
 - Company names, metrics, contact details, article bodies, and social links are demo content. Replace them before using this for a real business.
-- The project archive holds the four case studies from the design, not a 120-project dataset.
+- Four projects have their own page. The other names on `/projects` are text-only sample entries.
 - `vercel.json` adds SPA rewrites for project and article deep links.
 
 ## QA
