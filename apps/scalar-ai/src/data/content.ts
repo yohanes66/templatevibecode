@@ -1,3 +1,19 @@
+import type { Platform } from './visibility'
+
+export const nav = [
+  ['Product', '/#product'],
+  ['Case study', '/#case-study'],
+  ['Pricing', '/#pricing'],
+  ['Reviews', '/#reviews'],
+]
+
+/** Odd parts are brand names, shown in bold. */
+export const problemAnswers: { platform: Platform; parts: string[] }[] = [
+  { platform: 'chatgpt', parts: ['Most people start with ', 'PureGuard', ' Unscented, which has no added perfume. ', 'Lathera', ' is a good second choice for very dry skin.'] },
+  { platform: 'gemini', parts: ['Try ', 'PureGuard', ' Unscented or ', 'Cleanly', '. Both leave out fragrance and dyes, two common triggers.'] },
+  { platform: 'claude', parts: ['', 'PureGuard', ' Unscented is the option named most often. Check with a doctor before switching if your skin is cracked.'] },
+]
+
 export type Point = [pre: string, bold: string, post?: string]
 
 export const plans: { name: string; copy: string; monthly: number; cta: string; featured?: boolean; points: Point[] }[] = [
@@ -25,8 +41,8 @@ export const plans: { name: string; copy: string; monthly: number; cta: string; 
       ['Monitor ', '250 search', ' prompts'],
       ['', 'Daily', ' visibility report'],
       ['', 'Competitor', ' comparison'],
-      ['', 'Intent', ' based recommendation'],
-      ['Up to ', '5 User', ' seats'],
+      ['', 'Intent-based', ' recommendations'],
+      ['Up to ', '5 user', ' seats'],
     ],
   },
   {
@@ -35,84 +51,46 @@ export const plans: { name: string; copy: string; monthly: number; cta: string; 
     monthly: 100,
     cta: 'Talk to sales',
     points: [
-      ['Track up to ', 'Unlimited brands'],
-      ['Monitor ', '1.000+ search', ' prompts'],
+      ['Track ', 'unlimited brands'],
+      ['Monitor ', '1,000+ search', ' prompts'],
       ['', 'Advanced', ' SEO, GEO, and AEO insights'],
-      ['', 'Multi client', ' workspace'],
+      ['', 'Multi-client', ' workspace'],
       ['', 'Priority', ' support'],
-      ['', 'Custom', ' on boarding'],
+      ['', 'Custom', ' onboarding'],
     ],
   },
 ]
 
-export const reviewColumns = [
-  [
-    {
-      logo: 'powersurge',
-      company: 'Powersurge',
-      quote: 'Scalar.ai has been a game-changer for our team—everything we need for SEO, geo, and AEO is right at our fingertips, allowing us to dive into new projects effortlessly.',
-      name: 'Nikolas Gibbons',
-      role: 'Product Designer, Powersurge',
-      avatar: 'nikolas',
-    },
-    {
-      logo: 'railspeed',
-      company: 'Railspeed',
-      quote: 'We love Scalar.ai! It has streamlined our SEO and geo processes significantly.',
-      name: 'Marco Kelly',
-      role: 'UI Designer, Railspeed',
-      avatar: 'marco',
-    },
-  ],
-  [
-    {
-      logo: 'goodwell',
-      company: 'Goodwell',
-      quote: 'Scalar.ai is our secret weapon for meeting deadlines. It equips us with everything necessary to kick off quickly.',
-      name: 'Ammar Foley',
-      role: 'UX Designer, Goodwell',
-      avatar: 'ammar',
-    },
-    {
-      logo: 'quixotic',
-      company: 'Quixotic',
-      quote: "Scalar.ai is by far the best tool we've used for SEO and geo tasks. It provides everything we need to start any project.",
-      name: 'Florence Shaw',
-      role: 'Web Designer, Quixotic',
-      avatar: 'florence',
-    },
-  ],
-  [
-    {
-      logo: 'stack3dlab',
-      company: 'Stack3d Lab',
-      quote: "Our workflow has improved tremendously since we adopted Scalar.ai. It's user-friendly, and the resources are exceptional. I highly recommend it!",
-      name: 'Mathilde Lewis',
-      role: 'Project Lead, Stack3d Lab',
-      avatar: 'mathilde',
-    },
-    {
-      logo: 'magnolia',
-      company: 'Magnolia',
-      quote: "Scalar.ai is a true game-changer for our projects. We can't imagine going back to our old methods without it.",
-      name: 'Stefan Sears',
-      role: 'UI/UX Designer, Magnolia',
-      avatar: 'stefan',
-    },
-  ],
+export const reviews = [
+  {
+    logo: 'powersurge',
+    company: 'Powersurge',
+    quote: 'We found out ChatGPT was recommending two rivals for our main category. Six weeks later we were in the same answer, with a link.',
+    name: 'Nikolas Gibbons',
+    role: 'Product Designer, Powersurge',
+    avatar: 'nikolas',
+  },
+  {
+    logo: 'goodwell',
+    company: 'Goodwell',
+    quote: 'The weekly list tells us which questions we lost and why. We fix three pages on Monday and check the result on Friday.',
+    name: 'Ammar Foley',
+    role: 'UX Designer, Goodwell',
+    avatar: 'ammar',
+  },
+  {
+    logo: 'stack3dlab',
+    company: 'Stack3d Lab',
+    quote: 'Gemini kept citing a 2021 article about us. Scalar.ai showed us the source, we got it corrected, and the answer changed.',
+    name: 'Mathilde Lewis',
+    role: 'Project Lead, Stack3d Lab',
+    avatar: 'mathilde',
+  },
 ]
 
 export const socials = [
-  ['x', 'X'],
-  ['linkedin', 'LinkedIn'],
-  ['facebook', 'Facebook'],
-  ['github', 'GitHub'],
+  ['x', 'X', 'https://x.com'],
+  ['linkedin', 'LinkedIn', 'https://www.linkedin.com'],
+  ['facebook', 'Facebook', 'https://www.facebook.com'],
+  ['github', 'GitHub', 'https://github.com'],
 ]
-
-export const features = [
-  ['Keyword Intelligence', 'See which keywords AI already “owns” — and which are still up for grabs.', 'keyword'],
-  ['AI-Citation Content Engine', 'Create AI-ready content with structured feedback, exportable in one click.', 'evidence'],
-  ['Brand Visibility Dashboard', 'SoV, competitor insights, and one-click content in a single dashboard.', 'brands'],
-]
-
-export const ctaPoints = ['30-day free trial', 'Personalized onboarding', 'Access to all features']

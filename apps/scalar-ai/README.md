@@ -25,34 +25,40 @@ npm run dev        # http://localhost:3000
 | `npm run dev` | Dev server |
 | `npm run build` | Production build (Nitro output in `.output/`) |
 | `npm run preview` | Preview the build |
+| `npm run check` | Checks the sample data: every score, matrix cell and chart point agree |
 | `npm run generate-routes` | Regenerate `src/routeTree.gen.ts` |
 
 ## Features
 
-- **Pixel-perfect to Figma.** At a 1440×1024 viewport, all seven sections match the design heights exactly.
-- **Proportional responsive layout.** The bento, case study, and CTA illustrations scale with the container width (`container-type: inline-size` + a `--u` unit), so the composition holds up on small screens.
-- **Viewport-height aware.** Vertical spacing tightens on short laptop screens (700–1024px) to keep the key content above the fold.
-- **Motion.** Reveal on scroll, parallax via CSS scroll-driven animations, bento hover with a cursor-following spotlight, a rotating gradient border on the featured plan, and a review marquee (vertical on desktop, horizontal on mobile).
-- **Accessible.** `prefers-reduced-motion` turns off all animation. Content duplicated for the marquee is `aria-hidden`.
+- **Working product demo.** The hero is a real simulator: pick ChatGPT, Gemini or Claude, pick a question, and the answer, sources and visibility score change with it.
+- **One dataset.** The hero, answer matrix, share of voice, case study chart and dashboard all read `src/data/visibility.ts`. Change an answer there and every number follows.
+- **Interactive features.** Answer matrix with a dialog per cell, citation trace that links claims to sources, share of voice by week, and a six-week trend chart.
+- **Dashboard.** `/dashboard` has overview, questions, sources, competitors and settings views, with a period switch.
+- **Image-led.** Canyon photography with a text pattern behind the hero, problem, case study and closing sections.
+- **Accessible.** Keyboard-friendly tabs and dialogs. `prefers-reduced-motion` turns off all animation.
 
-Section order (`src/routes/index.tsx`): `Hero` → `Features` → `CaseStudy` → `Pricing` → `Reviews` → `Cta` → `Footer`.
+Section order (`src/routes/index.tsx`): `Hero` → `Problem` → `Features` → `CaseStudy` → `Pricing` → `Reviews` → `Cta` → `Footer`.
+
+Routes: `/`, `/dashboard`, `/case-study`.
 
 ## Editing
 
 | File | Contents |
 |---|---|
+| `src/data/visibility.ts` | Brands, questions, answers, sources and weeks behind every number |
 | `src/data/content.ts` | Repeated copy: pricing, plan features, reviews, social links |
 | `src/sections/` | One file per section; one-off copy (headings, hero) lives here |
-| `src/components/` | Reusable components: `Logo`, `Mockup`, `Header` |
+| `src/components/` | `Simulator`, `Matrix`, `CitationTrace`, `ShareOfVoice`, `TrendChart`, `Answer`, `Score`, `Header`, `Logo` |
 | `src/lib/motion.ts` | Reveal on scroll and pointer tracking |
-| `src/routes/` | `__root` (head/meta) and `index` (the page) |
+| `src/routes/` | `__root` (head/meta), `index`, `dashboard` and `case-study` |
 | `src/styles/global.css` | All styling |
-| `public/` | `icons/`, `images/`, `logos/` exported from Figma |
+| `public/` | `icons/`, `images/` and `logos/` |
 
 `src/routeTree.gen.ts` is generated. Don't edit it by hand.
 
 ## Notes
 
+- All brands, answers and scores are sample data. The page does not call any AI service, and the brand form only opens the sample dashboard.
 - Icons: Phosphor Icons plus SVGs exported from Figma. Fonts: Inter 3.19 (`@fontsource`) and Satoshi (Fontshare).
 - The Vercel framework preset is set in `vercel.json` (`tanstack-start`).
 - Vercel blocks deploys when `@tanstack/react-start` has a known vulnerability. If a deploy fails with "Vulnerable TanStack Start package", run `npm update @tanstack/react-start @tanstack/react-router`.

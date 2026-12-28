@@ -1,56 +1,41 @@
-import { features } from '../data/content'
-import { delay, trackPointer } from '../lib/motion'
+import { useState } from 'react'
+import { CitationTrace } from '../components/CitationTrace'
+import { Matrix } from '../components/Matrix'
+import { PeriodSwitch, ShareOfVoice } from '../components/ShareOfVoice'
+import { brand, visibility, type Period } from '../data/visibility'
+import { delay } from '../lib/motion'
 
 export function Features() {
+  const [period, setPeriod] = useState<Period>('this')
+  const { named, total } = visibility()
   return (
-    <section className="section features" id="features">
+    <section className="features" id="product">
       <div className="container">
-        <header className="section-heading" data-reveal>
-          <h2>We’ve helped hundreds of global companies</h2>
-          <p>From managing clients to optimizing progress</p>
-        </header>
-        <div className="bento" onPointerMove={trackPointer}>
-          <div className="bento-row bento-row-lg">
-            <div className="bento-cell" data-reveal>
-              <div className="bento-text">
-                <h3>Know Your AI Reputation</h3>
-                <p>Compare your AI Answer score against your Model Memory baseline to spot visibility gaps.</p>
-              </div>
-              <div className="bento-art">
-                <div className="skew-wrap rep-wrap">
-                  <img className="skew-shot rep-shot" src="/images/bento/reputation.webp" alt="AI reputation article score preview" loading="lazy" />
-                </div>
-                <img className="mini-card mini-1" src="/images/bento/card-chatgpt.png" alt="ChatGPT reputation: Excellent, 90%" loading="lazy" />
-                <img className="mini-card mini-2" src="/images/bento/card-gemini.png" alt="Gemini reputation: Excellent, 90%" loading="lazy" />
-                <img className="mini-card mini-3" src="/images/bento/card-chatgpt.png" alt="" loading="lazy" />
-              </div>
+        <h2 data-reveal>See what AI says about your brand</h2>
+        <div className="feature-grid">
+          <article className="feature feature-matrix" data-reveal>
+            <div className="feature-copy">
+              <h3>Know where you show up</h3>
+              <p>Every question, on every platform. Cited, mentioned, or missing. Click a result to read the full answer.</p>
+              <p className="fact is-gold"><b>{named} of {total}</b> answers mention {brand}</p>
             </div>
-            <div className="bento-cell" data-reveal style={delay(0.08)}>
-              <div className="bento-text">
-                <h3>Win With Share of Voice</h3>
-                <p>Track SoV, position, consistency, and sentiment across intents to measure real visibility quality.</p>
-              </div>
-              <div className="bento-art">
-                <div className="skew-wrap sov-wrap">
-                  <img className="skew-shot sov-shot" src="/images/bento/share-of-voice.webp" alt="Share of voice dashboard preview" loading="lazy" />
-                </div>
-                <img className="sov-chart" src="/images/bento/card-sentiment.png" alt="Sentiment trends chart" loading="lazy" />
-              </div>
+            <Matrix />
+          </article>
+          <article className="feature" data-reveal>
+            <div className="feature-copy">
+              <h3>See which source said it</h3>
+              <p>Every claim links back to the page it came from, so you know what to update first.</p>
             </div>
-          </div>
-          <div className="bento-row bento-row-sm">
-            {features.map(([title, copy, image], i) => (
-              <div className="bento-cell" data-reveal style={delay(0.16 + i * 0.08)} key={title}>
-                <div className="bento-text">
-                  <h3>{title}</h3>
-                  <p>{copy}</p>
-                </div>
-                <div className="bento-art">
-                  <img className="bento-shot" src={`/images/bento/${image}.webp`} alt={`${title} interface preview`} loading="lazy" />
-                </div>
-              </div>
-            ))}
-          </div>
+            <CitationTrace />
+          </article>
+          <article className="feature" data-reveal style={delay(0.08)}>
+            <div className="feature-copy">
+              <h3>Watch your share move</h3>
+              <PeriodSwitch value={period} onChange={setPeriod} />
+              <p>Out of every brand named across your questions, how often is it you? Compare week by week.</p>
+            </div>
+            <ShareOfVoice period={period} />
+          </article>
         </div>
       </div>
     </section>
