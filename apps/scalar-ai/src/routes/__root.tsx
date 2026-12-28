@@ -13,11 +13,11 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'Scalar.ai — Discoverable Across Every AI Search',
+        title: 'Scalar.ai: see what AI says about your brand',
       },
       {
         name: 'description',
-        content: 'Track and improve how your brand appears across AI search engines and generative answers.',
+        content: 'Scalar.ai tracks what ChatGPT, Gemini and Claude say about your brand, shows the sources behind it, and tells you what to fix.',
       },
     ],
     links: [

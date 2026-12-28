@@ -10,8 +10,8 @@ export function Pricing() {
       <img className="pricing-glow" src="/images/pricing-glow.svg" alt="" />
       <div className="container">
         <header className="section-heading" data-reveal>
-          <h2>Select the best plan for your AI visibility goals.</h2>
-          <p>Track how your brand appears across search engines, generative answers, and answer-based platforms — then improve it with actionable insights.</p>
+          <h2>Pick a plan</h2>
+          <p>Start with a 30-day free trial. Change or cancel any time.</p>
           <div className="billing-toggle" data-active={yearly ? 'yearly' : 'monthly'} role="group" aria-label="Billing frequency">
             <button className={!yearly ? 'active' : ''} type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>Monthly</button>
             <button className={yearly ? 'active' : ''} type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>Yearly <span>20% OFF</span></button>
@@ -31,7 +31,7 @@ export function Pricing() {
                   <strong key={yearly ? 'y' : 'm'}>${yearly ? Math.round(plan.monthly * 0.8) : plan.monthly}</strong>
                   <span>/month</span>
                 </div>
-                <a className={`button ${plan.featured ? 'primary' : 'secondary'}`} href="#cta">{plan.cta}</a>
+                <a className={`button ${plan.featured ? 'primary' : 'secondary'}`} href={plan.cta === 'Talk to sales' ? 'mailto:sales@example.com' : '/dashboard'}>{plan.cta}</a>
               </div>
               <ul className="price-points">
                 {plan.points.map(([pre, bold, post]) => (

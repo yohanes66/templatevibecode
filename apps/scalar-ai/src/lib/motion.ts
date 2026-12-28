@@ -1,13 +1,4 @@
-import { useEffect, useState, type CSSProperties, type PointerEvent } from 'react'
-
-/** Feeds the bento spotlight: cursor position relative to the hovered cell. */
-export function trackPointer(e: PointerEvent) {
-  const cell = (e.target as HTMLElement).closest<HTMLElement>('.bento-cell')
-  if (!cell) return
-  const r = cell.getBoundingClientRect()
-  cell.style.setProperty('--mx', `${e.clientX - r.left}px`)
-  cell.style.setProperty('--my', `${e.clientY - r.top}px`)
-}
+import { useEffect, useState, type CSSProperties } from 'react'
 
 /** True once the page has scrolled past the hero's transparent nav area — used to fade in
  *  the sticky nav's background so it stays transparent (matching the hero) at rest. */

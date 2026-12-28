@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useReveal } from '../lib/motion'
 import { Header } from '../components/Header'
 import { Hero } from '../sections/Hero'
+import { Problem } from '../sections/Problem'
 import { Features } from '../sections/Features'
 import { CaseStudy } from '../sections/CaseStudy'
 import { Pricing } from '../sections/Pricing'
@@ -18,6 +19,7 @@ function Home() {
     <main id="top">
       <Header />
       <Hero />
+      <Problem />
       <Features />
       <CaseStudy />
       <Pricing />
