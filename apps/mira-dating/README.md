@@ -2,7 +2,7 @@
 
 ![Mira](cover.jpg)
 
-Landing page and interactive app demo for Mira, a fictional AI dating coach. The look borrows the calm, conversational style of AI fintech sites (light grotesk type, restrained palette, a chatty AI voice) with its own story: one chapter for each moment of dating, from the first like to the date debrief.
+Landing page and app demo for Mira, a fictional AI dating coach. Visitors try the product on the page: ask about a dry reply, swipe a match, set the tone, plan the date and debrief it.
 
 | | |
 |---|---|
@@ -30,33 +30,34 @@ npm run dev        # http://127.0.0.1:3500
 
 ## Features
 
-- **Video hero with depth.** A quiet meadow loop uses the original 1920×1080 video on desktop and tablet, or an 810×1080 crop on mobile. Both use seconds 3–10 of the same source, with no added transition. It has no audio, a still-image fallback, and a pause button. Playback stops outside the hero or in a hidden tab; reduced motion and Save-Data skip the video download. On scroll the background, headline, phone, and floating cards move at different speeds. Mouse movement leaves the hero stationary.
-- **Calm intro.** The headline rises word by word, then the phone mockup slides up, the cards fade in, and the chat inside the phone plays with a typing indicator.
-- **Four story chapters** (match, chat, date, debrief). Each pairs a model photo, illustration, or phone mockup with a UI card, and the elements fade up softly on scroll. The debrief chapter plays its own chat sequence.
-- **Quiet scroll effects.** Sections reveal with a short stagger, and the nav turns into a flat solid bar after the hero. The statement photo stays at its natural framing so both people remain visible.
-- **Interactive demo (`/app`, not linked from the landing).** Ask Mira with quick replies and a typing indicator, Discover with pass/like that swipes through three profiles, and Chats. The phone mockups on the landing page reuse these same screen components.
-- **Responsive** from 390px to 1440px+. All motion is off for `prefers-reduced-motion`.
+- **Playable hero.** Ask Mira about a two-word reply, move the tone slider, then send the draft. The answer depends on the tone you picked.
+- **Four playable chapters.** Swipe a daily list, rewrite one message in five tones, build a date from a vibe and a budget, and answer a one-question debrief.
+- **Privacy you can see.** Small demos show what Mira reads, what waits for your tap, and what gets wiped, with a note about the person on the other side of the chat.
+- **App demo (`/app`).** Ask Mira, Discover with a match moment, and Chats.
+- **Motion.** The headline rises word by word, sections fade up, and the hero lights drift. A pause button stops the hero, and everything is off for `prefers-reduced-motion`.
+- **Accessible controls.** Everything draggable also has buttons, sliders work from the keyboard, and focus moves on after each step.
+
+Routes: `/`, `/app`.
 
 ## Editing
 
 | File | Contents |
 |---|---|
-| `src/content.ts` | All copy, chapters, stories, store links, profiles, chats, and canned AI replies |
-| `src/App.tsx` | Landing sections, `/app` demo, routes |
-| `src/screens.tsx` | Mobile app screens (Discover, Ask Mira, Chats) and the phone mockup |
+| `src/content.ts` | All copy, demo chats, profiles, date plans and canned replies |
+| `src/App.tsx` | Landing sections, `/app` page, routes |
+| `src/playable.tsx` | Hero chat, swipe deck, tone card, plan builder, debrief |
+| `src/screens.tsx` | App screens (Discover, Ask Mira, Chats) and the phone frame |
+| `src/chat.tsx` | Typing indicator and timers |
 | `src/motion.ts` | Every GSAP animation and ScrollTrigger |
 | `src/styles.css` | Design tokens, layout, breakpoints |
-| `public/images/` | 16 WebP images |
-| `public/videos/` | Two optimized H.264 meadow loops, desktop and portrait |
-| `public/fonts/` | Geist and Geist Mono with their OFL licenses |
+| `public/images/` | WebP photos and illustrations |
+| `public/fonts/` | Geist with its OFL license |
 
 ## Notes
 
-- All photos and illustrations are AI-generated and fictional. The prompts are in `image-prompts.json`.
+- All photos and illustrations are AI-generated and show fictional people. `image-prompts.json` has the prompts for the original set.
 - The chat uses canned replies (`replies` in `src/content.ts`). Nothing is sent anywhere.
-- To replace the hero video, update both files in `public/videos/` and use a frame from the video for `public/images/meadow.webp`. Keep MP4/H.264, no audio, and fast-start metadata. Mobile widths through 600px start with the portrait crop. Wider screens use the full-resolution video; a mobile video upgrades when playback continues on a wider screen. It stays at that quality when narrowing again, avoiding repeated downloads during rotation.
-- “Get Mira, it’s free” and “Get the app” scroll to the download section. Put your App Store and Google Play URLs in `storeLinks` in `src/content.ts`.
-- Mira, its reviews, and its numbers are demo content.
+- The stories, names and prices are demo content. The page makes no claims about ratings or user counts; add them only with a source.
 
 ## QA
 

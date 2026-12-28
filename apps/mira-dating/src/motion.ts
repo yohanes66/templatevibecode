@@ -39,20 +39,12 @@ export function initLanding(root: HTMLElement) {
     /* ---- hero: intro ---- */
     const tl = gsap.timeline({ defaults: { ease: EASE }, delay: 0.1 });
     tl.from(".nav", { autoAlpha: 0, duration: 0.8 })
-      .from(".hero-tag", { y: 10, autoAlpha: 0, duration: 0.7 }, 0.15)
       .from(".hero-title .w > span", { yPercent: 100, duration: 0.9, stagger: 0.05 }, 0.25)
       .from([".hero-sub", ".hero-ctas"], { y: 12, autoAlpha: 0, duration: 0.7, stagger: 0.08 }, 0.6)
-      .from(".hero-phone", { y: 120, autoAlpha: 0, duration: 1.3 }, 0.75)
-      .from(".float-inner", { y: 16, autoAlpha: 0, duration: 0.8, stagger: 0.15 }, 1.3)
-      .add(chatSequence(root.querySelector(".hero-phone")!), 1.4);
+      .from(".hero-chat", { y: 40, autoAlpha: 0, duration: 1 }, 0.5);
 
-    /* ---- hero: scroll parallax (each layer at its own depth) ---- */
-    const hero = { trigger: ".hero", start: "top top", end: "bottom top", scrub: true };
-    gsap.to(".hero-bg", { yPercent: 22, ease: "none", scrollTrigger: hero });
-    gsap.to(".hero-copy", { y: -90, autoAlpha: 0, ease: "none", scrollTrigger: { ...hero, end: "55% top" } });
-    gsap.to(".hero-stage", { y: -70, ease: "none", scrollTrigger: hero });
-    gsap.to(".float-card.left", { y: -150, ease: "none", scrollTrigger: hero });
-    gsap.to(".float-card.right", { y: -210, ease: "none", scrollTrigger: hero });
+    /* ---- hero: the scene moves slower than the page ---- */
+    gsap.to(".hero-bg", { yPercent: 14, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
     /* ---- simple reveals ---- */
     gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
@@ -64,12 +56,7 @@ export function initLanding(root: HTMLElement) {
     gsap.utils.toArray<HTMLElement>(".chapter").forEach((ch) => {
       const q = gsap.utils.selector(ch);
       const t = gsap.timeline({ defaults: { ease: EASE }, scrollTrigger: { trigger: ch, start: "top 72%" } });
-      const has = (sel: string) => q(sel).length > 0;
-      t.from(q(".ch-text > *"), { y: 16, autoAlpha: 0, duration: 0.8, stagger: 0.07 }).from(q(".ch-visual > .ph"), { autoAlpha: 0, scale: 1.03, duration: 1.1 }, 0.1);
-      if (has(".ch-visual > .phone")) t.from(q(".ch-visual > .phone"), { y: 40, autoAlpha: 0, duration: 1 }, 0.3);
-      if (has(".pop-card")) t.from(q(".pop-card"), { y: 14, autoAlpha: 0, duration: 0.8 }, 0.5);
-      const thread = ch.querySelector(".v4-thread");
-      if (thread) t.add(chatSequence(thread), 0.4);
+      t.from(q(".ch-text > *"), { y: 16, autoAlpha: 0, duration: 0.8, stagger: 0.07 }).from(q(".ch-visual"), { y: 28, autoAlpha: 0, duration: 1 }, 0.15);
     });
 
     /* ---- privacy: looping vignettes, only while on screen ---- */
@@ -124,7 +111,7 @@ export function initLanding(root: HTMLElement) {
       whileVisible(wipe, tl);
     }
 
-    /* ---- stories: each card replays what Mira told them, one after another ---- */
+    /* ---- stories: the quote is readable at once, only Mira's line types in ---- */
     gsap.utils.toArray<HTMLElement>(".story").forEach((card, i) => {
       gsap
         .timeline({ delay: i * 0.3, scrollTrigger: { trigger: card, start: "top 85%" } })
