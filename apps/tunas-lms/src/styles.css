@@ -191,7 +191,7 @@ svg{flex:none;vertical-align:middle}
 .map-piko{display:grid;justify-items:center;text-align:center;padding-top:10px}.map-piko .piko-wrap{width:min(170px,82%)}.map-piko p{font-size:13px;color:var(--muted);font-weight:750;margin-top:3px}
 .map-help{display:grid;gap:7px}.map-help>img{width:58px;height:58px}.map-help p{font-size:13px;color:var(--muted);font-weight:700}
 .mission-hero,.collection-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:center;isolation:isolate;background:var(--gold-soft);border:1.5px solid color-mix(in srgb,var(--gold) 40%,var(--line));border-radius:24px;padding:24px 27px;overflow:hidden;box-shadow:0 3px 0 color-mix(in srgb,var(--gold) 22%,var(--line));min-height:215px}
-.mission-hero>div:first-child,.collection-hero>div:first-child{display:grid;gap:10px;justify-items:start;position:relative;z-index:1;min-width:0}
+.mission-hero>div:first-of-type,.collection-hero>div:first-child{display:grid;gap:10px;justify-items:start;position:relative;z-index:1;min-width:0}
 .mission-hero h2,.collection-hero h2{font-size:35px;letter-spacing:-.035em;color:var(--gold-ink);font-weight:1000}
 .mission-hero p,.collection-hero p{font-size:14px;font-weight:750;color:var(--gold-ink);line-height:1.45}
 .mission-hero .progress-track{width:min(100%,260px);height:12px}
@@ -588,3 +588,110 @@ h1,h2,h3,.hero-copy h2,.world-header h2,.page-title h1,.welcome-head h1,.result-
  .collection-hero p{max-width:25ch}
  .collection-landscape{opacity:.7}
 }
+
+/* Illustrated navigation and game-currency tokens, drawn at the target icon scale. */
+.game-glyph{flex:none;vertical-align:middle;filter:drop-shadow(0 1px 0 #27365e16)}
+.nav-link .game-glyph{width:27px;height:27px;transition:transform .17s ease}
+.nav-link.nav-selected .game-glyph{filter:drop-shadow(0 2px 0 #253c8040);transform:translateY(-1px)}
+.stat-chip .game-glyph{width:24px;height:24px}
+.stat-chip .stat-icon.xp{background:none;border:0}
+.stat-chip{gap:6px}
+.stars .game-glyph.earned{fill:none;color:inherit}
+.lesson-xp .game-glyph{width:24px;height:24px}
+@media(max-width:760px){
+ .bottom-nav .nav-link .game-glyph{width:26px;height:26px}
+ .top-tools .stat-chip .game-glyph{width:21px;height:21px}
+ .top-tools .stat-chip{padding-inline:7px;gap:4px}
+}
+@media(max-width:345px){.top-tools .stat-chip .game-glyph{width:20px;height:20px}.top-tools .stat-chip{padding-inline:5px}}
+/* Supporting timing information precedes the CTA; the button has room to breathe. */
+.hero-copy .hero-time{margin-top:1px;font-size:13px}
+.hero-copy .hero-cta{margin-top:6px;margin-bottom:5px}
+@media(max-width:760px){.hero-copy .hero-time{font-size:12px;margin-top:1px}.hero-copy .hero-cta{margin-top:7px;margin-bottom:4px}}
+
+/* Preserve the entire mascot silhouette, including the highest frame of its hop. */
+.mission-hero{grid-template-columns:minmax(0,1fr) minmax(0,.65fr);gap:18px}
+.mission-hero-art{width:100%;height:190px;max-width:310px;justify-self:end}
+.mission-hero-art .piko-wrap{width:min(68%,170px);right:5%;bottom:8px}
+.mission-hero-art>img{width:min(42%,105px);height:auto;aspect-ratio:1;left:7%;bottom:2px}
+@media(max-width:760px){
+ .mission-hero{grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:12px;min-height:170px;padding:16px}
+ .mission-hero>div:first-of-type{gap:11px}
+ .mission-hero-art{height:140px;min-width:0}
+ .mission-hero-art .piko-wrap{width:min(98%,117px);max-width:none;right:0;bottom:6px}
+ .mission-hero-art>img{width:min(61%,62px);height:auto;left:0;bottom:0}
+}
+
+/* Album cards use intentional groups instead of equal spacing between unrelated elements. */
+.collection-hero>div:first-of-type{gap:8px}
+.album-progress{display:flex;align-items:center;gap:10px;width:min(100%,230px);margin-top:4px;font-size:13px;color:var(--blue-ink)}
+.album-progress>.progress-track{flex:1;height:10px}
+.collection-grid{gap:16px}
+.badge-card{padding:16px;gap:0;grid-template-rows:auto auto 1fr auto auto;align-content:start}
+.badge-card .badge-art{margin-bottom:12px}
+.badge-card h2{margin-bottom:6px;line-height:1.25}
+.badge-card p{min-height:0;line-height:1.45;padding-bottom:12px;font-size:13px}
+.badge-card .progress-track{margin-top:0;height:8px}
+.badge-card small{margin-top:6px}
+@media(max-width:760px){
+ .collection-hero>div:first-of-type{gap:8px}
+ .collection-grid{gap:12px}
+ .badge-card{padding:14px 12px}
+ .badge-card .badge-art{margin-bottom:10px}
+ .badge-card h2{margin-bottom:6px}
+ .badge-card p{font-size:12px;padding-bottom:12px}
+ .badge-card small{margin-top:6px;font-size:12px}
+}
+
+/* Appearance is a choice between two visual worlds; reduced motion remains a switch. */
+.theme-options{margin:0;padding:0;border:0;min-width:0;display:grid;gap:7px}
+.theme-options legend{font-weight:850;font-size:15px;padding:0}
+.theme-options>p{font-size:13px;color:var(--muted);line-height:1.4;margin-bottom:5px}
+.theme-option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.theme-option{min-width:0;position:relative;display:grid;gap:9px;background:var(--surface);border:2px solid var(--line2);border-radius:14px;padding:7px;cursor:pointer;transition:border-color .17s,box-shadow .17s}
+.theme-option.chosen{border-color:var(--teal);box-shadow:0 2px 0 var(--teal-dark)}
+.theme-option:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
+.theme-option input{position:absolute;opacity:0;inset:auto;pointer-events:none}
+.theme-swatch{height:79px;position:relative;overflow:hidden;border-radius:9px;isolation:isolate;background:#c5dafa}
+.theme-swatch.night{background:#344a83}
+.swatch-orb{position:absolute;top:9px;right:12px;z-index:2}
+.swatch-cloud{position:absolute;top:20px;left:13px;width:36px;height:13px;border-radius:12px;background:#ffffff98}
+.night .swatch-cloud{width:3px;height:3px;box-shadow:14px -7px 0 #ffffffa0,40px 3px 0 #ffffffa0,54px -11px 0 #ffffff90;background:#fff}
+.swatch-hill{position:absolute;bottom:-14px;left:-15%;height:40px;width:88%;background:#8fc4a6;border-radius:50% 50% 0 0;transform:rotate(7deg)}
+.swatch-hill.second{left:45%;background:#a8d0b1;transform:rotate(-11deg);bottom:-16px}
+.night .swatch-hill{background:#263765}.night .swatch-hill.second{background:#445d97}
+.swatch-tile{position:absolute;left:10px;bottom:9px;width:38px;height:32px;border:1px solid #fff;box-shadow:0 2px 0 #34467e24;border-radius:7px;background:#f9fafb;display:grid;align-content:center;gap:3px;padding:6px}
+.swatch-tile i{height:3px;background:#728ac7;border-radius:3px}.swatch-tile i:nth-child(2){width:74%;background:#bccbe7}.swatch-tile i:nth-child(3){width:49%;background:#edbc59}
+.night .swatch-tile{background:#252e47;border-color:#6678a7}.night .swatch-tile i:first-child{background:#c7d3ff}
+.theme-option-caption{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:0 4px 3px;font-size:14px}
+.theme-selected-mark{width:20px;height:20px;display:grid;place-items:center;border:1.5px solid var(--line2);border-radius:50%;color:#fff}
+.theme-option.chosen .theme-selected-mark{background:var(--teal);border-color:var(--teal-dark)}
+:root[data-theme=dark] .theme-option.chosen .theme-selected-mark{color:#25345c}
+.profile-settings .theme-options{margin:9px 0 12px}
+@media(max-width:760px){.theme-swatch{height:82px}.theme-option-caption{font-size:14px}.theme-option{padding:7px}.theme-options>p{font-size:13px}}
+/* On wide screens the overview and actual quests share the same row. Avoid a
+   banner whose two content groups drift far apart as the viewport widens. */
+.mission-layout{display:grid;gap:16px;min-width:0}
+@media(min-width:1101px){
+ .mission-layout{grid-template-columns:minmax(260px,.8fr) minmax(0,1.65fr);align-items:stretch;gap:18px}
+ .mission-layout .mission-hero{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:16px;align-content:start;align-items:start;padding:24px;min-height:0}
+ .mission-layout .mission-hero h2{font-size:30px;max-width:12ch}
+ .mission-layout .mission-hero>div:first-of-type{gap:12px}
+ .mission-layout .mission-hero .progress-track{width:100%}
+ .mission-layout .mission-hero-art{height:190px;width:100%;max-width:255px;align-self:center;justify-self:center}
+ .mission-layout .mission-hero-art .piko-wrap{width:min(75%,170px);right:6%;bottom:9px}
+ .mission-layout .mission-hero-art>img{width:min(44%,105px);left:9%;bottom:4px}
+ .mission-layout .mission-cards{grid-auto-rows:1fr;gap:12px}
+ .mission-layout .mission-card{grid-template-columns:70px minmax(0,1fr) auto;gap:13px;padding:14px}
+ .mission-layout .mission-art{width:70px;height:70px}
+ .mission-layout .mission-card .game-btn{min-width:0;padding:9px 12px;font-size:13px}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .mission-hero{grid-template-columns:minmax(0,1fr) minmax(200px,.8fr)}
+ .mission-hero-art{justify-self:center}
+}
+.mission-hero{position:relative;isolation:isolate}
+.mission-landscape{position:absolute;inset:0;width:100%;height:100%;color:var(--gold-ink);opacity:.82;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,transparent 8%,#000 72%)}
+.mission-hero-art{isolation:isolate}
+.mission-hero-art::before{content:'';position:absolute;inset:18% 0 2%;border-radius:50%;background:radial-gradient(ellipse,#f6bc4b42 0%,transparent 70%);z-index:-1}
+@media(min-width:1101px){.mission-layout .mission-landscape{mask-image:linear-gradient(180deg,transparent 15%,#000 73%)}.mission-layout .mission-hero-art::before{inset:2% 0 0}}

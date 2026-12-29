@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import {useEffect,useRef,type ReactNode,type ButtonHTMLAttributes,type CSSProperties} from 'react'
-import {Star,Check,ChevronRight,X} from 'lucide-react'
+import {Check,ChevronRight,X} from 'lucide-react'
+import {GameIcon} from './game-icons'
 const assets=import.meta.glob('./assets/*.webp',{eager:true,query:'?inline',import:'default'}) as Record<string,string>
 export type ArtName='piko-wave'|'piko-think'|'piko-jump'|'piko-cheer'|'piko-read'|'piko-star'|'math'|'language'|'science'|'medal'|'chest'|'compass'
 export function Art({name,className='',alt='',style}:{name:ArtName|string,className?:string,alt?:string,style?:CSSProperties}){return <img className={`art ${className}`} src={assets[`./assets/${name}.webp`]} alt={alt} draggable={false} style={style}/>}
@@ -8,7 +9,7 @@ export function Piko({pose='wave',className='',animated=true}:{pose?:'wave'|'thi
 export function Brand(){return <span className="brand"><svg className="brand-wordmark" viewBox="0 0 137 44" role="img" aria-label="Tunas"><g fill="none" stroke="currentColor" strokeWidth="6.4" strokeLinecap="round" strokeLinejoin="round"><path d="M13 7v20q0 9 9 9h3"/><path d="M6 16h24" stroke="var(--brand-accent)"/><path d="M36 16v13q0 7 7 7t8-8V16"/><path d="M62 36V16m0 10q0-10 9-10 8 0 8 10v10"/><path d="M101 36V16m0 10q0-10-8-10t-8 10 8 10 8-10"/><path d="M125 18q-5-4-11-1-4 3 0 6l8 4q6 4 0 8-6 4-12-1"/></g><path d="m132 28 4 5-4 5-4-5Z" fill="var(--brand-accent)"/></svg><small>KLUB BELAJAR</small></span>}
 export function GameButton({children,className='',variant='primary',...rest}:ButtonHTMLAttributes<HTMLButtonElement>&{variant?:'primary'|'secondary'|'gold'|'quiet'|'danger'}){return <button type="button" {...rest} className={`game-btn ${variant} ${className}`}>{children}</button>}
 export function Progress({value,max,label,tone='teal'}:{value:number,max:number,label:string,tone?:'teal'|'yellow'|'blue'}){return <div className={`progress-track ${tone}`} role="progressbar" aria-label={label} aria-valuenow={Math.min(value,max)} aria-valuemax={max} aria-valuemin={0}><span style={{width:`${Math.min(100,Math.max(0,value/Math.max(1,max)*100))}%`}}/></div>}
-export function Stars({count=0,size=19}:{count?:number,size?:number}){return <span className="stars" aria-label={`${count} dari 3 bintang`}>{[1,2,3].map(n=><Star size={size} key={n} strokeWidth={1.9} className={n<=count?'earned':''}/>)}</span>}
+export function Stars({count=0,size=19}:{count?:number,size?:number}){return <span className="stars" aria-label={`${count} dari 3 bintang`}>{[1,2,3].map(n=><GameIcon name="star" size={size} key={n} earned={n<=count} className={n<=count?'earned':''}/>)}</span>}
 export function CardHeading({title,subtitle,action}:{title:string;subtitle?:string;action?:ReactNode}){return <div className="card-heading"><div><h2>{title}</h2>{subtitle&&<p>{subtitle}</p>}</div>{action}</div>}
 export function PageTitle({title,subtitle,eyebrow}:{title:string;subtitle:string;eyebrow?:string}){return <header className="page-title">{eyebrow&&<span className="eyebrow">{eyebrow}</span>}<h1>{title}</h1><p>{subtitle}</p></header>}
 export function Dialog({title,children,onClose}:{title:string;children:ReactNode;onClose:()=>void}){
