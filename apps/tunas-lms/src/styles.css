@@ -695,3 +695,22 @@ h1,h2,h3,.hero-copy h2,.world-header h2,.page-title h1,.welcome-head h1,.result-
 .mission-hero-art{isolation:isolate}
 .mission-hero-art::before{content:'';position:absolute;inset:18% 0 2%;border-radius:50%;background:radial-gradient(ellipse,#f6bc4b42 0%,transparent 70%);z-index:-1}
 @media(min-width:1101px){.mission-layout .mission-landscape{mask-image:linear-gradient(180deg,transparent 15%,#000 73%)}.mission-layout .mission-hero-art::before{inset:2% 0 0}}
+
+/* The album remains a horizontal card on phones. Wide screens balance a
+   compact illustrated overview against the six earned/locked rewards. */
+.collection-layout{display:grid;gap:16px;min-width:0}
+.collection-hero>div:first-of-type{display:grid;justify-items:start;position:relative;z-index:1;min-width:0}
+.collection-hero>.piko-wrap{margin:0;justify-self:center;width:min(100%,205px)}
+@media(max-width:760px){.collection-hero>.piko-wrap{width:100%;max-width:145px;margin:0;justify-self:center}}
+@media(min-width:1101px){
+ .collection-layout{grid-template-columns:minmax(260px,.8fr) minmax(0,1.65fr);align-items:stretch;gap:18px}
+ .collection-layout .collection-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .collection-layout .collection-hero{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;gap:20px;padding:24px;min-height:0}
+ .collection-layout .collection-hero h2{font-size:29px}
+ .collection-layout .collection-hero>.piko-wrap{max-width:230px;width:min(100%,230px);margin:10px 0;align-self:center;justify-self:center}
+ .collection-layout .collection-landscape{mask-image:linear-gradient(180deg,transparent 12%,#000 62%)}
+ .collection-layout .album-progress{width:100%}
+ .collection-layout .badge-card{padding:14px 12px}
+ .collection-layout .badge-card h2{font-size:17px}
+ .collection-layout .badge-card .badge-art{width:86px;height:86px}
+}
