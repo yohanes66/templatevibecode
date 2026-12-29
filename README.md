@@ -21,6 +21,10 @@ Each template is a **standalone app** in `apps/` with its own dependencies, font
 <td width="50%"><a href="https://yohanesnickmiradating.vercel.app"><img src="apps/mira-dating/cover.jpg" alt="Mira" /></a><br /><b>Mira</b> · <a href="apps/mira-dating">apps/mira-dating</a></td>
 <td width="50%"><a href="https://pagesandparts.yohanesnico50.workers.dev/previews/grove-hris"><img src="apps/grove-hris/cover.jpg" alt="Grove HR" /></a><br /><b>Grove HR</b> · <a href="apps/grove-hris">apps/grove-hris</a></td>
 </tr>
+<tr>
+<td width="50%"><a href="https://pagesandparts.yohanesnico50.workers.dev/previews/tunas"><img src="apps/tunas-lms/cover.jpg" alt="Tunas Learning Adventure" /></a><br /><b>Tunas</b> · <a href="apps/tunas-lms">apps/tunas-lms</a></td>
+<td width="50%"></td>
+</tr>
 </table>
 
 | Template | Description | Live demo | Folder |
@@ -31,6 +35,7 @@ Each template is a **standalone app** in `apps/` with its own dependencies, font
 | Sorrel Studio | Company profile for an interior & hospitality design studio | [yohanesnicksorrel.vercel.app](https://yohanesnicksorrel.vercel.app) | [`apps/sorrel-studio`](apps/sorrel-studio) |
 | Mira | AI dating coach landing page with GSAP motion and an interactive app demo | [yohanesnickmiradating.vercel.app](https://yohanesnickmiradating.vercel.app) | [`apps/mira-dating`](apps/mira-dating) |
 | Grove HR | HRIS dashboard with working people, leave, attendance, payroll, documents and settings | [Pages & Parts live demo](https://pagesandparts.yohanesnico50.workers.dev/previews/grove-hris) | [`apps/grove-hris`](apps/grove-hris) |
+| Tunas | Playful elementary learning app with original mascot, lessons, interactive quizzes, progress and rewards | [Pages & Parts live demo](https://pagesandparts.yohanesnico50.workers.dev/previews/tunas) | [`apps/tunas-lms`](apps/tunas-lms) |
 
 Each template's README covers its stack, local port, design resources, and where to edit content. The full showcase lives on my portfolio: [yohanesnick.site/work](https://yohanesnick.site/work) (Vibe Code section).
 
@@ -77,7 +82,8 @@ templatevibecode/
 │   ├── norte-studio/
 │   ├── sorrel-studio/
 │   ├── mira-dating/
-│   └── grove-hris/
+│   ├── grove-hris/
+│   └── tunas-lms/
 │
 ├── docs/
 │   ├── ADD_NEW_PROJECT.md    # How to add a new template
@@ -119,6 +125,7 @@ All templates deploy from this one GitHub repo. Each Vercel project uses a diffe
 | `sorrel-studio` | `apps/sorrel-studio` |
 | `mira-dating` | `apps/mira-dating` |
 | `grove-hris` (Vercel-ready) | `apps/grove-hris` |
+| `tunas-lms` (Vercel-ready) | `apps/tunas-lms` |
 
 Pushing to `main` deploys to production. Don't move or rename an app folder without updating its Root Directory in Vercel. Setup details: [`docs/VERCEL_SETUP.md`](docs/VERCEL_SETUP.md).
 
