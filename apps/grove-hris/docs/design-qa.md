@@ -23,3 +23,5 @@ Employee portraits are original generated images of fictional people; two sample
 Mobile attendance rendering uses rounded annular SVG sectors with consistent radial seams, no overlapping round-cap strokes or filter compositing. The ring remains square at 320, 360, 393, 768 and 1440px viewport widths.
 
 Mobile calendar uses spaced date tiles and an accessible, selectable day agenda with complete employee names and request status. Month navigation stays on one row. Three-metric screens avoid a stranded half-width third card. Responsive audit covered all seven routes plus date selection, leave details and month navigation at 320, 360, 393, 768, and 1440px; no horizontal overflow.
+
+Theme-parity regression checks render all seven routes at 320, 360, 393, 768 and 1440px in both light and dark themes. Department rows use transparent surfaces, equal inset padding and clear tracks without legacy gradient/shadow overrides; mobile calendar agenda remains accessible. Dark notice borders and logo contrast use theme-aware tokens.
