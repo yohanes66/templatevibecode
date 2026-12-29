@@ -19,3 +19,7 @@ An original light editorial material system: Inter, layered neutral surfaces, a 
 Vite build outputs to `dist/`. Hash history supports standalone root or subdirectory static deployments. Pages & Parts hosts an optimized self-contained preview; the source of truth is this folder. For Vercel, create a Vite project using root directory `apps/grove-hris`.
 
 Employee portraits are original generated images of fictional people; two sample records and new users use initials. No actual employee images are used.
+
+Mobile attendance rendering uses rounded annular SVG sectors with consistent radial seams, no overlapping round-cap strokes or filter compositing. The ring remains square at 320, 360, 393, 768 and 1440px viewport widths.
+
+Mobile calendar uses spaced date tiles and an accessible, selectable day agenda with complete employee names and request status. Month navigation stays on one row. Three-metric screens avoid a stranded half-width third card. Responsive audit covered all seven routes plus date selection, leave details and month navigation at 320, 360, 393, 768, and 1440px; no horizontal overflow.
