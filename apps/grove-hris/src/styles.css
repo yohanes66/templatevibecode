@@ -229,7 +229,7 @@ kbd{font:500 10px 'Inter Variable',sans-serif;border:1px solid var(--line);backg
 .mini-calendar-day:hover{border-color:var(--accent)}.mini-calendar-day.selected{background:linear-gradient(155deg,#a694f3,#6f57d3);border-color:#a08bed;color:#fff;box-shadow:inset 0 1px 0 #ffffff50,0 2px 5px #6850c744}
 .mini-calendar-day i{position:absolute;bottom:2px;left:50%;margin-left:-2px;width:4px;height:4px;background:#67bcab;border-radius:50%}.mini-calendar-day.selected i{background:white}
 .mini-calendar-caption{display:flex;justify-content:space-between;padding:10px 2px 0;font-size:11px;color:var(--muted)}.mini-calendar-caption b{color:var(--green)}
-:root[data-theme=dark] .calendar-tile,:root[data-theme=dark] .department-entry{background:linear-gradient(150deg,#28282d,#1b1b1f);box-shadow:inset 0 1px 1px #ffffff0d}
+:root[data-theme=dark] .calendar-tile{background:linear-gradient(150deg,#28282d,#1b1b1f);box-shadow:inset 0 1px 1px #ffffff0d}
 @media(min-width:1001px){.dashboard-bottom>.card:first-child{align-self:start}.dashboard-bottom>.card:last-child{grid-column:2;grid-row:1 / span 2}.department-card{margin-top:-3px}}
 @media(max-width:1000px){.dashboard-bottom{grid-template-columns:1fr}.dashboard-charts{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.dashboard-charts{grid-template-columns:1fr}.page-heading h1{font-size:28px}.chart-bar{border-radius:7px}.mini-calendar{margin-inline:14px}.mini-calendar-day,.mini-calendar-empty{aspect-ratio:1.7}}
@@ -374,12 +374,14 @@ input[type=checkbox]{accent-color:#3f785e}
 @media(min-width:1001px){.dashboard-charts .attendance-chart{min-height:157px}}
 /* Compact operational widgets; don't stretch tiny cards into empty panels. */
 .dashboard-foot{align-items:start}
-.dashboard-foot .department-grid{display:grid;grid-template-columns:1fr;gap:0;padding:0 17px 12px}
-.dashboard-foot .department-entry{display:grid;grid-template-columns:1.05fr 1fr 24px;align-items:center;gap:9px;background:transparent;border:0;border-radius:0;border-top:1px solid var(--line);box-shadow:none;padding:9px 0}
-.dashboard-foot .department-entry .department-label{min-width:0;white-space:nowrap;font-size:11px}
+.dashboard-foot .department-grid{display:grid;grid-template-columns:1fr;gap:4px;padding:0 16px 15px}
+.dashboard-foot .department-entry{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(32px,1fr) 24px;align-items:center;gap:12px;min-height:40px;background:transparent;border:0;border-radius:8px;box-shadow:none;padding:9px 9px}
+.dashboard-foot .department-entry .department-label{min-width:0;white-space:nowrap;font-size:12px}
 .dashboard-foot .department-entry b{font-size:13px;grid-column:3;grid-row:1;text-align:right}
-.dashboard-foot .department-entry .mini-track{grid-column:2;grid-row:1;height:6px}
-.dashboard-foot .department-entry:hover{background:var(--hover)}
+.dashboard-foot .department-entry .mini-track{grid-column:2;grid-row:1;height:7px;background:var(--line)}
+@media(hover:hover) and (pointer:fine){.dashboard-foot .department-entry:hover{background:var(--hover)}}
+.dashboard-foot .department-entry:active{background:var(--hover)}
+.dashboard-foot .department-entry:focus-visible{outline-offset:-2px}
 .recent-hires{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 15px 14px;gap:7px}
 .recent-hire{grid-template-columns:38px minmax(0,1fr);grid-template-rows:auto auto;gap:0 7px;justify-items:start;text-align:left;padding:7px 4px}
 .recent-hire>.avatar{grid-row:1/3;width:38px!important;height:38px!important}.recent-hire b{align-self:end;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.recent-hire>span:last-child{align-self:start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -482,4 +484,28 @@ input[type=checkbox]{accent-color:#3f785e}
  .topbar{padding-inline:12px}.topbar-right{gap:3px}
  .dialog .form-two{grid-template-columns:1fr}
  .people-table tr{padding-inline:12px}
+}
+
+/* Theme parity: the department is a plain, padded list in both themes.
+   Do not reapply the former full-bleed card gradient/shadow to its rows. */
+:root[data-theme=dark] .dashboard-foot .department-entry{background:transparent;border:0;box-shadow:none}
+@media(hover:hover) and (pointer:fine){:root[data-theme=dark] .dashboard-foot .department-entry:hover{background:var(--hover)}}
+:root[data-theme=dark] .dashboard-foot .department-entry:active{background:var(--hover)}
+:root[data-theme=dark] .dashboard-foot .department-entry .mini-track{background:#34353b}
+:root[data-theme=dark] .dashboard-foot .department-label i,:root[data-theme=dark] .dashboard-foot .mini-track span{filter:brightness(1.16)}
+:root[data-theme=dark] .inline-alert{border-color:color-mix(in srgb,var(--accent) 30%,var(--line));background:var(--accent-soft);color:var(--purple-ink)}
+:root[data-theme=dark] .brand-mark{color:var(--purple-ink)}
+:root[data-theme=dark] .calendar-today>span{background:var(--accent-soft);color:var(--purple-ink);box-shadow:inset 0 0 0 1px var(--accent)}
+:root[data-theme=dark] .button-secondary:hover{background:var(--hover)}
+.department-card .card-head{align-items:flex-start}
+@media(max-width:900px){
+ .dashboard-foot .department-grid{padding:0 13px 14px;gap:3px}
+ .dashboard-foot .department-entry{gap:10px;padding:9px 8px;min-height:40px}
+ .department-card .card-head{flex-wrap:wrap;gap:8px 12px}
+ :root[data-theme=dark] .topbar .global-search{background:transparent;border-color:transparent;box-shadow:none}
+ :root[data-theme=dark] .topbar .global-search:hover{background:var(--hover)}
+}
+@media(max-width:360px){
+ .dashboard-foot .department-entry{grid-template-columns:minmax(0,1.38fr) minmax(24px,1fr) 22px;gap:8px;padding-inline:7px}
+ .dashboard-foot .department-entry .department-label{font-size:11.5px}
 }
