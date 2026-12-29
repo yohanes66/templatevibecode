@@ -1,6 +1,6 @@
 # Template Vibe Code
 
-Free website templates (landing pages, company profiles, storefronts) you can grab and use for your own projects. [MIT licensed](LICENSE).
+Free website and application templates (landing pages, company profiles, storefronts, dashboards) you can grab and use for your own projects. [MIT licensed](LICENSE).
 
 Each template is a **standalone app** in `apps/` with its own dependencies, fonts, and assets. Take one folder and it builds on its own.
 
@@ -19,7 +19,7 @@ Each template is a **standalone app** in `apps/` with its own dependencies, font
 </tr>
 <tr>
 <td width="50%"><a href="https://yohanesnickmiradating.vercel.app"><img src="apps/mira-dating/cover.jpg" alt="Mira" /></a><br /><b>Mira</b> · <a href="apps/mira-dating">apps/mira-dating</a></td>
-<td width="50%"></td>
+<td width="50%"><a href="https://pagesandparts.yohanesnico50.workers.dev/previews/grove-hris"><img src="apps/grove-hris/cover.jpg" alt="Grove HR" /></a><br /><b>Grove HR</b> · <a href="apps/grove-hris">apps/grove-hris</a></td>
 </tr>
 </table>
 
@@ -30,8 +30,9 @@ Each template is a **standalone app** in `apps/` with its own dependencies, font
 | Norte Studio | Editorial landing page for a fashion, beauty & lifestyle studio | [yohanesnicknorte.vercel.app](https://yohanesnicknorte.vercel.app) | [`apps/norte-studio`](apps/norte-studio) |
 | Sorrel Studio | Company profile for an interior & hospitality design studio | [yohanesnicksorrel.vercel.app](https://yohanesnicksorrel.vercel.app) | [`apps/sorrel-studio`](apps/sorrel-studio) |
 | Mira | AI dating coach landing page with GSAP motion and an interactive app demo | [yohanesnickmiradating.vercel.app](https://yohanesnickmiradating.vercel.app) | [`apps/mira-dating`](apps/mira-dating) |
+| Grove HR | HRIS dashboard with working people, leave, attendance, payroll, documents and settings | [Pages & Parts live demo](https://pagesandparts.yohanesnico50.workers.dev/previews/grove-hris) | [`apps/grove-hris`](apps/grove-hris) |
 
-Each template's README covers its stack, local port, Figma file, and where to edit content. The full showcase lives on my portfolio: [yohanesnick.site/work](https://yohanesnick.site/work) (Vibe Code section).
+Each template's README covers its stack, local port, design resources, and where to edit content. The full showcase lives on my portfolio: [yohanesnick.site/work](https://yohanesnick.site/work) (Vibe Code section).
 
 ---
 
@@ -75,7 +76,8 @@ templatevibecode/
 │   ├── maren-botanical/
 │   ├── norte-studio/
 │   ├── sorrel-studio/
-│   └── mira-dating/
+│   ├── mira-dating/
+│   └── grove-hris/
 │
 ├── docs/
 │   ├── ADD_NEW_PROJECT.md    # How to add a new template
@@ -116,6 +118,7 @@ All templates deploy from this one GitHub repo. Each Vercel project uses a diffe
 | `norte` | `apps/norte-studio` |
 | `sorrel-studio` | `apps/sorrel-studio` |
 | `mira-dating` | `apps/mira-dating` |
+| `grove-hris` (Vercel-ready) | `apps/grove-hris` |
 
 Pushing to `main` deploys to production. Don't move or rename an app folder without updating its Root Directory in Vercel. Setup details: [`docs/VERCEL_SETUP.md`](docs/VERCEL_SETUP.md).
 
