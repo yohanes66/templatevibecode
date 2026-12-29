@@ -40,6 +40,7 @@ Each app uses a fixed port (`--strictPort`) so they can run side by side:
 | sorrel-studio | 3400 |
 | mira-dating | 3500 |
 | grove-hris | 3600 |
+| tunas-lms | 3700 |
 
 New apps take the next free port: 3600, 3700, and so on. Add them to this table.
 
