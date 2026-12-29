@@ -2,7 +2,7 @@
 
 ## Art direction
 
-Original explorer Piko with six expressive poses, cohesive matte-clay object art, a cool paper-like canvas, custom wordmark, cobalt controls and amber primary hero action, and subject-specific accent hues. Generated illustrations were cropped, alpha-cleaned, and optimized as WebP sprites. Piko is not based on an existing branded mascot. The Indonesian UI uses Bricolage Grotesque for headlines and Nunito for body text, readable type, substantial hit targets, clear selection and feedback, and no punitive countdown or heart-loss mechanics.
+Original explorer Piko with six expressive poses, cohesive matte-clay object art, a cool paper-like canvas, custom wordmark, cobalt controls and amber primary hero action, subject-specific accent hues, and hand-drawn faceted XP and star tokens with illustrated navigation. Generated illustrations were cropped, alpha-cleaned, and optimized as WebP sprites. Piko is not based on an existing branded mascot. The Indonesian UI uses Bricolage Grotesque for headlines and Nunito for body text, readable type, substantial hit targets, clear selection and feedback, and no punitive countdown or heart-loss mechanics.
 
 ## Motion
 
