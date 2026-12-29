@@ -5,6 +5,28 @@ import {useStore} from './store'
 import {attendanceFor,dateLabel,departments,departmentColors,today,type Leave} from './data'
 import {PageHeading,Metric,SectionCard,Select,Avatar,Badge,Button,Person,Empty} from './ui'
 
+const TAU=2*Math.PI
+const ringPoint=(radius:number,angle:number)=>`${(64+radius*Math.cos(angle)).toFixed(4)} ${(64+radius*Math.sin(angle)).toFixed(4)}`
+// Rounded annular sectors, not overlapping capsule strokes. The inner and
+// outer arcs use the same angle, so the seams stay radial at any CSS size.
+function attendanceSector(start:number,sweep:number){
+ const outer=58,inner=43
+ const gap=Math.min(0.027,sweep*0.09)
+ const a=start+gap,b=start+sweep-gap
+ const corner=Math.min(2.2,(b-a)*inner/5)
+ const od=corner/outer,id=corner/inner
+ const outerLarge=b-a-2*od>Math.PI?1:0,innerLarge=b-a-2*id>Math.PI?1:0
+ return `M ${ringPoint(outer,a+od)}
+  A ${outer} ${outer} 0 ${outerLarge} 1 ${ringPoint(outer,b-od)}
+  Q ${ringPoint(outer,b)} ${ringPoint(outer-corner,b)}
+  L ${ringPoint(inner+corner,b)}
+  Q ${ringPoint(inner,b)} ${ringPoint(inner,b-id)}
+  A ${inner} ${inner} 0 ${innerLarge} 0 ${ringPoint(inner,a+id)}
+  Q ${ringPoint(inner,a)} ${ringPoint(inner+corner,a)}
+  L ${ringPoint(outer-corner,a)}
+  Q ${ringPoint(outer,a)} ${ringPoint(outer,a+od)} Z`
+}
+
 export function Overview(){
  const {employees,leaves,attendance,settings,setLeaves,toast,setFocusedDept,setFocused,setTimeOffView}=useStore()
  const [period,setPeriod]=useState('6'),[calendarMonth,setCalendarMonth]=useState(new Date(today+'T00:00:00Z')),[selectedDay,setSelectedDay]=useState(today),[selectedBar,setSelectedBar]=useState<number|null>(null)
@@ -16,9 +38,9 @@ export function Overview(){
  const max=Math.max(20,...months.map(m=>m.value)),barIndex=selectedBar===null?months.length-1:Math.min(selectedBar,months.length-1)
  const percentage=active.length?Math.round(present/active.length*100):0
  const segments=[{n:onsite,color:'#5280bd'},{n:remote,color:'#73b79d'},{n:late,color:'#e4ae75'},{n:away+absent,color:'#c0b3dd'}]
- const circumference=2*Math.PI*54
- let cumulative=0
- const ring=segments.map(segment=>{const length=active.length?segment.n/active.length*circumference:0;const offset=cumulative;cumulative+=length;return {...segment,length,offset}})
+ const total=segments.reduce((sum,s)=>sum+s.n,0)
+ let cumulative=-Math.PI/2
+ const ring=segments.filter(s=>s.n>0).map(segment=>{const sweep=total?segment.n/total*TAU:0;const start=cumulative;cumulative+=sweep;return {...segment,start,sweep}})
  const approve=(l:Leave,status:'Approved'|'Declined')=>{setLeaves(list=>list.map(x=>x.id===l.id?{...x,status}:x));toast(`Request ${status.toLowerCase()}`)}
  const first=settings.name.trim().split(' ')[0]||'there'
  const upcoming=leaves.filter(l=>l.status==='Approved'&&l.end>=today).sort((a,b)=>a.start.localeCompare(b.start))
@@ -44,7 +66,7 @@ export function Overview(){
     </div>
    </SectionCard>
    <SectionCard title="Attendance today" subtitle="Today’s team snapshot" action={<Link to="/attendance" className="text-button">View report <ArrowRight size={15}/></Link>}>
-    <div className="attendance-chart"><div className="donut" role="img" aria-label={`${percentage}% attendance`}><svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="54" fill="none" stroke="var(--line)" strokeWidth="17"/>{ring.filter(s=>s.length>2).map((s,i)=><circle key={i} cx="64" cy="64" r="54" fill="none" stroke={s.color} strokeWidth="17" strokeLinecap="round" strokeDasharray={`${Math.max(0,s.length-17)} ${circumference-Math.max(0,s.length-17)}`} strokeDashoffset={-s.offset-8.5} transform="rotate(-90 64 64)"/>)}</svg><div><span>Attendance</span><strong>{percentage}%</strong></div></div><div className="donut-legend">{[['On site',onsite,'#5280bd'],['Remote',remote,'#73b79d'],['Late',late,'#e4ae75'],['Away',away+absent,'#c0b3dd']].map(([label,num,color])=><div key={String(label)}><span><i style={{background:String(color)}}/>{label}</span><strong>{num}</strong></div>)}</div></div>
+    <div className="attendance-chart"><div className="donut" role="img" aria-label={`${percentage}% attendance`}><svg viewBox="0 0 128 128" width="128" height="128" preserveAspectRatio="xMidYMid meet" aria-hidden="true">{ring.length<=1?<circle cx="64" cy="64" r="50.5" fill="none" stroke={ring[0]?.color??"var(--line)"} strokeWidth="15"/>:ring.map(s=><path key={s.color} d={attendanceSector(s.start,s.sweep)} fill={s.color}/>)}</svg><div><span>Attendance</span><strong>{percentage}%</strong></div></div><div className="donut-legend">{[['On site',onsite,'#5280bd'],['Remote',remote,'#73b79d'],['Late',late,'#e4ae75'],['Away',away+absent,'#c0b3dd']].map(([label,num,color])=><div key={String(label)}><span><i style={{background:String(color)}}/>{label}</span><strong>{num}</strong></div>)}</div></div>
     <div className="insight-strip"><UserRoundCheck size={17}/><span><b>{present} of {active.length}</b> employees checked in today.</span></div>
    </SectionCard>
   </div>

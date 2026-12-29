@@ -384,3 +384,102 @@ input[type=checkbox]{accent-color:#3f785e}
 .recent-hire{grid-template-columns:38px minmax(0,1fr);grid-template-rows:auto auto;gap:0 7px;justify-items:start;text-align:left;padding:7px 4px}
 .recent-hire>.avatar{grid-row:1/3;width:38px!important;height:38px!important}.recent-hire b{align-self:end;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.recent-hire>span:last-child{align-self:start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:1050px){.dashboard-foot .department-grid{grid-template-columns:1fr}}
+
+/* Keep the attendance ring vector-sharp on narrow screens, without
+   compositing filters or a center plate overlapping the inner edge. */
+.donut{height:auto;aspect-ratio:1/1;border-radius:0}
+.donut>svg{display:block;filter:none!important;overflow:visible;shape-rendering:geometricPrecision}
+.donut>div{width:64%;height:64%;background:transparent;box-shadow:none;text-align:center}
+@media(max-width:900px){.donut{width:clamp(124px,36vw,150px)}.donut strong{font-size:24px}.donut span{font-size:10px}.attendance-chart{gap:16px;padding-inline:16px}}
+
+/* Calendar dates become comfortable, independent touch targets on phones.
+   Keep full event titles available below the month rather than truncating
+   labels into the narrow seven-column cells. */
+.calendar-day-select,.calendar-mobile-agenda{display:none}
+@media(max-width:900px){
+ .mini-calendar{margin:2px 14px 16px;padding:0 2px}
+ .mini-calendar-grid{gap:6px;align-items:center}
+ .mini-calendar-day,.mini-calendar-empty{min-height:34px;aspect-ratio:1.18;max-height:none;border-radius:8px}
+ .mini-calendar-day i{bottom:4px}
+ .mini-calendar-caption{padding-top:12px}
+ .month-calendar-card .card-head{display:grid;gap:12px;padding:16px}
+ .month-calendar-card .calendar-nav{width:100%;justify-content:space-between;flex-wrap:nowrap;gap:8px}
+ .month-calendar-card .calendar-nav>.button{min-height:39px;min-width:40px}
+ .month-calendar-card .calendar-week{background:transparent;border:0;gap:5px;padding:0 14px 8px}
+ .month-calendar-card .calendar-week b{font-size:10px;padding:5px 0}
+ .month-calendar-card .calendar-grid{padding:0 14px 15px;gap:5px}
+ .month-calendar-card .calendar-day{min-height:0;padding:0;border:0;border-radius:9px;display:block;background:transparent}
+ .month-calendar-card .calendar-out{background:repeating-linear-gradient(135deg,transparent 0 3px,var(--line) 3px 4px);opacity:.65}
+ .month-calendar-card .calendar-day>.calendar-desktop-day,.month-calendar-card .calendar-event{display:none}
+ .calendar-day-select{display:grid;grid-template-rows:1fr 7px;place-items:center;width:100%;min-height:43px;aspect-ratio:1/1.15;border:1px solid var(--line);border-radius:9px;padding:4px 0 3px;background:var(--soft);font-size:12px;font-weight:560;transition:background .15s,border-color .15s,transform .15s}
+ .calendar-day-select:active{transform:scale(.96)}
+ .calendar-day-select[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--purple-ink);box-shadow:0 1px 2px #0001}
+ .calendar-today .calendar-day-select>span:first-child{font-weight:750}
+ .calendar-day-dots{display:flex;gap:3px;align-items:center;justify-content:center;min-height:6px}
+ .calendar-day-dots i,.calendar-legend i{width:5px;height:5px;display:inline-block;border-radius:50%;background:var(--green)}
+ .calendar-day-dots .pending,.calendar-legend .pending{background:#d4a35b}
+ .calendar-mobile-agenda{display:grid;gap:10px;margin:0 14px 15px;border-top:1px solid var(--line);padding-top:14px}
+ .calendar-agenda-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+ .calendar-agenda-heading h3{font-size:13px}
+ .calendar-agenda-heading>div:first-child>span{font-size:11px;color:var(--muted)}
+ .calendar-legend{display:flex;gap:8px;flex-wrap:wrap;font-size:10px;color:var(--muted)}
+ .calendar-legend span{display:flex;align-items:center;gap:4px}
+ .calendar-agenda-list{display:grid;gap:7px}
+ .calendar-agenda-item{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:9px;min-width:0;transition:background .15s}
+ .calendar-agenda-item:hover{background:var(--hover)}
+ .calendar-agenda-item .person{flex:1;min-width:0}
+ .calendar-agenda-item .person-info{min-width:0;overflow:hidden}
+ .calendar-agenda-item .person-info strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .calendar-agenda-item>svg{color:var(--muted2)}
+ .calendar-agenda-empty{min-height:50px;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;background:var(--soft);border-radius:9px;padding:12px}
+ .metric-grid.metric-three>.metric:last-child{grid-column:1/-1;min-height:78px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:12px}
+ .metric-grid.metric-three>.metric:last-child .metric-top{grid-column:1;grid-row:1;justify-content:flex-start;gap:6px}
+ .metric-grid.metric-three>.metric:last-child .metric-icon{order:-1}
+ .metric-grid.metric-three>.metric:last-child .metric-figure{grid-column:2;grid-row:1/3;margin:0}
+ .metric-grid.metric-three>.metric:last-child .metric-detail{grid-column:1;grid-row:2;padding-left:0}
+ .page-actions>.button{min-height:41px}
+ .page-view-switch button{min-height:39px}
+}
+@media(max-width:360px){.mini-calendar-grid{gap:5px}.mini-calendar-day,.mini-calendar-empty{min-height:32px}.month-calendar-card .calendar-grid,.month-calendar-card .calendar-week{padding-inline:11px;gap:4px}.calendar-day-select{min-height:38px}.calendar-agenda-item{gap:6px;padding:8px}.calendar-agenda-item .badge{font-size:10px}}
+@media(max-width:900px){.month-calendar-card .card-head{grid-template-columns:minmax(0,1fr);justify-content:stretch}}
+
+/* Shared mobile spacing rhythm: 8px between adjacent controls, 12px within
+   compact panels, and 16px between independent content sections. */
+@media(max-width:900px){
+ .page-content{gap:16px}
+ .page-heading{gap:14px}
+ .page-actions{gap:8px}
+ .button{min-height:42px}
+ .button-small,.pagination .button,.calendar-nav .button{min-height:38px}
+ .icon-button:not(.mini){width:40px;height:40px}
+ .topbar .icon-button,.global-search{width:38px;height:40px}
+ .topbar .profile-button{min-height:40px;min-width:40px;justify-content:center;padding:2px}
+ .topbar-right{gap:4px}
+ .metric-grid,.metric-grid.overview-metrics{gap:10px}
+ .metric-grid.overview-metrics .metric{padding:12px}
+ .card-head{gap:12px;padding:16px 14px 13px}
+ .table-card-heading{padding:17px 14px 13px}
+ .table-tools{padding:12px 14px;gap:10px}
+ .search-input,.select-wrap select,.date-input{min-height:40px}
+ .filter-tools,.calendar-nav{gap:8px}
+ .cell-actions{gap:6px}
+ .data-table:not(.people-table) tbody tr{gap:10px;padding-block:16px}
+ .dashboard-bottom .data-table tbody tr{gap:7px 9px;padding-block:14px}
+ .pagination{gap:10px;padding:12px 14px}
+ .settings-body{gap:18px}
+ .toggle-row{gap:14px}
+ .dialog-body{gap:16px}
+ .dialog .form-grid{gap:16px}
+ .dialog .form-two{gap:10px}
+ .dialog .form-footer{gap:8px;padding:14px 17px 17px}
+ .field input,.field textarea,.field select{min-height:42px}
+ .calendar-agenda-item{min-height:54px}
+ .month-calendar-card .card-head{padding:16px}
+ .month-calendar-card .calendar-nav>.button{min-height:40px}
+}
+@media(max-width:360px){
+ .metric-grid.overview-metrics{gap:8px}.metric-grid.overview-metrics .metric{padding:10px}
+ .topbar{padding-inline:12px}.topbar-right{gap:3px}
+ .dialog .form-two{grid-template-columns:1fr}
+ .people-table tr{padding-inline:12px}
+}
