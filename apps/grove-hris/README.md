@@ -6,7 +6,7 @@ A clean, responsive people-operations workspace template with working employee, 
 
 | | |
 |---|---|
-| Live demo | [Pages & Parts live preview](https://pagesandparts.yohanesnico50.workers.dev/previews/grove-hris) |
+| Live demo | [Pages & Parts live preview](https://pagesandparts.web.id/previews/grove-hris) |
 | Type | Dashboard / HRIS |
 | Stack | React 19, TypeScript, Vite, TanStack Router, Lucide, CSS |
 | Design | Original Original editorial Grove visual system; softly colored data cards, ink-blue controls, and fictional generated employee portraits |
