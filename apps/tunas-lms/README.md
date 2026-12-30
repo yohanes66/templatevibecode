@@ -7,7 +7,7 @@ An original, playful Bahasa Indonesia elementary-school LMS template. Children e
 | | |
 |---|---|
 | Type | Learning management / educational game |
-| Live demo | [Pages & Parts preview](https://pagesandparts.yohanesnico50.workers.dev/previews/tunas) |
+| Live demo | [Pages & Parts preview](https://pagesandparts.web.id/previews/tunas) |
 | Stack | React 19, TypeScript, Vite, TanStack Router, Bricolage Grotesque, Nunito, Lucide |
 | Vercel | Project `tunas-lms`, Root Directory `apps/tunas-lms` |
 | Local port | 3700 |
