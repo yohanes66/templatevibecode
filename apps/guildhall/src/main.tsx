@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowDownUp,
@@ -48,8 +48,13 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import "@fontsource-variable/inter";
-import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/alegreya";
+import "@fontsource/barlow-condensed/600.css";
+import "@fontsource/barlow-condensed/700.css";
 import "./styles.css";
+import "./field.css";
+import { Seal } from "./seals";
+import type { SealName } from "./seals";
 import { items, slots, slotNames, quests, members, skills } from "./content";
 import type { Item, Slot, SkillId } from "./content";
 
@@ -72,6 +77,7 @@ type State = {
   skillPoints: number;
   unlocked: SkillId[];
   questSteps: Record<string, number>;
+  expeditionBonus: Record<string, { gold: number; xp: number }>;
   claimed: string[];
   tracked: string;
   party: string[];
@@ -90,6 +96,7 @@ const initial: State = {
   skillPoints: 4,
   unlocked: ["foundation", "strike"],
   questSteps: { beacon: 1, forest: 0, ruins: 0, harbor: 0 },
+  expeditionBonus: {},
   claimed: [],
   tracked: "beacon",
   party: ["arven", "torren", "miri"],
@@ -119,6 +126,18 @@ const slotIcon: Record<Slot, LucideIcon> = {
   cloak: Wind,
   ring: CircleDot,
 };
+function ArtSeal({ name, size = 32 }: { name: string; size?: number }) {
+  return (
+    <img
+      className="art-seal"
+      alt=""
+      draggable={false}
+      src={art("seal-" + name)}
+      width={size}
+      height={size}
+    />
+  );
+}
 function Glyph({
   icon: Icon,
   size = 18,
@@ -215,7 +234,16 @@ function App() {
     [settings, setSettings] = useState(false),
     [slotFilter, setSlotFilter] = useState<Slot | null>(null),
     [dragSlot, setDragSlot] = useState<Slot | null>(null),
-    [equipFlash, setEquipFlash] = useState<Slot | null>(null);
+    [equipFlash, setEquipFlash] = useState<Slot | null>(null),
+    [approach, setApproach] = useState<"power" | "guard" | "agility">("guard"),
+    [expedition, setExpedition] = useState<{
+      quest: string;
+      step: number;
+      cost: number;
+      style: string;
+      gold: number;
+      xp: number;
+    } | null>(null);
   useEffect(() => {
     try {
       localStorage.setItem(KEY, JSON.stringify(state));
@@ -253,6 +281,33 @@ function App() {
       window.scrollTo(0, 0);
     }
   };
+  const orderRequested = useRef(false);
+  function focusOrder() {
+    if (!window.matchMedia("(max-width: 920px)").matches) return;
+    const target = document.querySelector<HTMLElement>(".field-order");
+    if (target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({
+        block: "start",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+    }
+  }
+  function selectExpedition(id: string, fromCamp = false) {
+    setQuest(id);
+    if (fromCamp) {
+      orderRequested.current = true;
+      navigate("quests");
+    } else requestAnimationFrame(focusOrder);
+  }
+  useEffect(() => {
+    if (page === "quests" && orderRequested.current) {
+      orderRequested.current = false;
+      requestAnimationFrame(focusOrder);
+    }
+  }, [page, quest]);
   const equipped = Object.values(state.equipment);
   const level = 12 + Math.floor(state.xp / 1200),
     levelXP = state.xp % 1200;
@@ -281,6 +336,109 @@ function App() {
     });
     return s;
   }, [state.equipment, state.unlocked]);
+  const approaches = [
+    {
+      id: "power" as const,
+      name: "Press on",
+      verb: "Fight for +20 gold",
+      gold: 20,
+      xp: 0,
+      bonus: state.party.includes("arven") ? 6 : 0,
+    },
+    {
+      id: "guard" as const,
+      name: "Hold formation",
+      verb: "Shield the company",
+      gold: 0,
+      xp: 0,
+      bonus: state.party.includes("torren") ? 12 : 0,
+    },
+    {
+      id: "agility" as const,
+      name: "Find a detour",
+      verb: "Explore for +30 XP",
+      gold: 0,
+      xp: 30,
+      bonus: state.party.includes("miri") ? 12 : 0,
+    },
+  ];
+  function travelCost(q: (typeof quests)[number], key: typeof approach) {
+    const a = approaches.find((x) => x.id === key)!;
+    const terrain: Record<string, Record<typeof approach, number>> = {
+      beacon: { power: 0, guard: -14, agility: 6 },
+      forest: { power: 14, guard: 9, agility: -18 },
+      ruins: { power: -17, guard: 5, agility: 15 },
+      harbor: { power: 16, guard: 0, agility: -13 },
+    };
+    const obstacle =
+      q.level * 5 +
+      (state.questSteps[q.id] ?? 0) * 6 +
+      terrain[q.id][key] -
+      (state.party.includes("sera") ? 4 : 0);
+    return Math.max(
+      2,
+      Math.min(30, Math.round(13 + (obstacle - stats[key] - a.bonus) / 3)),
+    );
+  }
+  function embark(q: (typeof quests)[number]) {
+    if (
+      expedition ||
+      state.claimed.includes(q.id) ||
+      (state.questSteps[q.id] ?? 0) >= q.steps.length
+    )
+      return;
+    const cost = travelCost(q, approach);
+    if (state.health <= cost) {
+      setToast("Rest or use a tonic before departure");
+      return;
+    }
+    const tactic = approaches.find((x) => x.id === approach)!;
+    const next = {
+      quest: q.id,
+      step: state.questSteps[q.id] ?? 0,
+      cost,
+      style: tactic.name,
+      gold: tactic.gold,
+      xp: tactic.xp,
+    };
+    setExpedition(next);
+  }
+  useEffect(() => {
+    if (!expedition) return;
+    const timer = setTimeout(
+      () => {
+        setState((v) => ({
+          ...v,
+          health: Math.max(1, v.health - expedition.cost),
+          questSteps: {
+            ...v.questSteps,
+            [expedition.quest]: Math.min(
+              quests.find((q) => q.id === expedition.quest)!.steps.length,
+              expedition.step + 1,
+            ),
+          },
+          expeditionBonus: {
+            ...v.expeditionBonus,
+            [expedition.quest]: {
+              gold:
+                (v.expeditionBonus[expedition.quest]?.gold ?? 0) +
+                expedition.gold,
+              xp:
+                (v.expeditionBonus[expedition.quest]?.xp ?? 0) + expedition.xp,
+            },
+          },
+        }));
+        setToast(
+          `${expedition.style} · Objective reached · −${expedition.cost} HP${expedition.gold ? "; +" + expedition.gold + " gold" : expedition.xp ? "; +" + expedition.xp + " XP" : ""}`,
+        );
+        setExpedition(null);
+      },
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? 100
+        : 1100,
+    );
+    return () => clearTimeout(timer);
+  }, [expedition]);
   const comparison = (() => {
     if (!item.slot || !item.stat || equipped.includes(item.id)) return [];
     const current = items.find((i) => i.id === state.equipment[item.slot!]);
@@ -319,18 +477,6 @@ function App() {
     }));
     setToast("Health restored");
   }
-  function completeStep(id: string) {
-    const q = quests.find((q) => q.id === id)!;
-    if (state.claimed.includes(id)) return;
-    setState((v) => ({
-      ...v,
-      questSteps: {
-        ...v.questSteps,
-        [id]: Math.min(q.steps.length, (v.questSteps[id] ?? 0) + 1),
-      },
-    }));
-    setToast("Objective completed");
-  }
   function claim(id: string) {
     const q = quests.find((q) => q.id === id)!;
     if (
@@ -341,11 +487,17 @@ function App() {
     setState((v) => ({
       ...v,
       claimed: [...v.claimed, id],
-      gold: v.gold + q.reward,
-      xp: v.xp + 180,
+      gold: v.gold + q.reward + (v.expeditionBonus[id]?.gold ?? 0),
+      xp: v.xp + 180 + (v.expeditionBonus[id]?.xp ?? 0),
       skillPoints: v.skillPoints + 1,
     }));
-    setToast("Reward claimed · +" + q.reward + " gold");
+    setToast(
+      "Reward claimed · +" +
+        (q.reward + (state.expeditionBonus[id]?.gold ?? 0)) +
+        " gold · +" +
+        (180 + (state.expeditionBonus[id]?.xp ?? 0)) +
+        " XP",
+    );
   }
   function unlock() {
     if (
@@ -381,7 +533,7 @@ function App() {
           ] as const
         ).map((s) => (
           <div className="stat" key={s.id}>
-            <Glyph icon={s.icon} />
+            <ArtSeal name={s.id} size={27} />
             <div>
               <span>{s.label}</span>
               <strong>{stats[s.id]}</strong>
@@ -389,35 +541,6 @@ function App() {
           </div>
         ))}
       </div>
-    );
-  }
-  function questProgress(q: (typeof quests)[number]) {
-    return (
-      <>
-        <div className="progress-copy">
-          <span>Objectives</span>
-          <b>
-            {state.questSteps[q.id] ?? 0} / {q.steps.length}
-          </b>
-        </div>
-        <Bar value={state.questSteps[q.id] ?? 0} max={q.steps.length} />
-      </>
-    );
-  }
-  function questAction(q: (typeof quests)[number]) {
-    let done = (state.questSteps[q.id] ?? 0) >= q.steps.length;
-    return state.claimed.includes(q.id) ? (
-      <button className="button soft" disabled>
-        <Check size={16} /> Reward claimed
-      </button>
-    ) : done ? (
-      <button className="button gold" onClick={() => claim(q.id)}>
-        <Gem size={16} /> Claim {q.reward} gold
-      </button>
-    ) : (
-      <button className="button gold" onClick={() => completeStep(q.id)}>
-        Complete next objective
-      </button>
     );
   }
   useEffect(() => {
@@ -501,6 +624,83 @@ function App() {
       </button>
     );
   }
+  function renderAtlas(q: (typeof quests)[number], fromCamp: boolean) {
+    const paths: Record<string, string> = {
+      beacon: "M14 75 Q20 63 35 62 T52 54 T56 37 T62 20",
+      forest: "M14 75 Q10 60 20 51 T22 35",
+      ruins: "M14 75 Q35 66 49 66 T66 57 T82 46",
+      harbor: "M14 75 Q27 68 37 73 T44 77",
+    };
+    const path = paths[q.id];
+    const progress = ((state.questSteps[q.id] ?? 0) / q.steps.length) * 100;
+    const next = Math.min(100, progress + 100 / q.steps.length);
+
+    return (
+      <>
+        <img
+          className="atlas-art"
+          src={art("atlas")}
+          alt="Engraved atlas of the Ashen Marches"
+        />
+        <svg
+          className="atlas-route"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d={path}
+            className="route-dotted"
+            strokeWidth=".45"
+            pathLength="100"
+          />
+          <path
+            d={path}
+            className={
+              "route-traveled " +
+              (expedition?.quest === q.id ? "traveling" : "")
+            }
+            pathLength="100"
+            strokeWidth=".6"
+            style={
+              {
+                strokeDasharray: `${progress} 100`,
+                "--route-end": `${next} 100`,
+              } as React.CSSProperties
+            }
+          />
+        </svg>
+        {quests.map((loc) => (
+          <button
+            key={loc.id}
+            className={`atlas-marker ${loc.id === q.id ? "active" : ""} ${state.claimed.includes(loc.id) ? "cleared" : ""}`}
+            style={{ left: loc.x + "%", top: loc.y + "%" }}
+            aria-label={loc.title}
+            aria-pressed={loc.id === q.id}
+            disabled={!!expedition}
+            onClick={() => selectExpedition(loc.id, fromCamp)}
+          >
+            <span className="map-seal">
+              <Seal
+                name={
+                  state.claimed.includes(loc.id)
+                    ? "stamp"
+                    : (loc.id as SealName)
+                }
+                size={24}
+              />
+            </span>
+            <span className="marker-label">{loc.region}</span>
+          </button>
+        ))}
+        <div className="atlas-origin">
+          <Seal name="camp" size={19} />
+          <span>LODGE</span>
+        </div>
+        <span className="atlas-scale">0 ─── 10 LEAGUES</span>
+      </>
+    );
+  }
   return (
     <div className="app">
       <header className="game-hud">
@@ -509,7 +709,9 @@ function App() {
           onClick={() => navigate("camp")}
           aria-label="Guildhall home"
         >
-          <img src={import.meta.env.BASE_URL + "mark.svg"} alt="" />
+          <span className="guild-mark">
+            <Seal name="quests" size={32} />
+          </span>
           <span>
             GUILDHALL<small>THE ASHEN MARCHES</small>
           </span>
@@ -522,7 +724,7 @@ function App() {
               onClick={() => navigate(p.id)}
               aria-current={p.id === page ? "page" : undefined}
             >
-              <Glyph icon={p.icon} size={19} />
+              <ArtSeal name={p.id} size={34} />
               <span>{p.name}</span>
               {p.id === "skills" && state.skillPoints > 0 && (
                 <span className="nav-count">{state.skillPoints}</span>
@@ -532,7 +734,7 @@ function App() {
         </nav>
         <div className="header-actions">
           <span className="currency" title="Gold">
-            <Coins size={18} />
+            <Seal name="coin" size={21} />
             <b>{fmt(state.gold)}</b>
           </span>
           <button
@@ -557,246 +759,136 @@ function App() {
       <div className="workspace">
         <main className={"main " + page}>
           {page === "camp" && (
-            <>
-              <div className="camp-location">
-                <span className="location-medal">
-                  <Flame size={20} />
-                </span>
-                <div>
-                  <b>Emberwatch</b>
-                  <small>Safe zone · Lantern Festival</small>
-                </div>
-                <button
-                  className="button ghost"
-                  onClick={() => navigate("quests")}
-                >
-                  <MapIcon size={17} /> World map
-                </button>
-              </div>
-              <section className="camp-stage">
-                <img
-                  className="camp-scenery"
-                  src={art("camp")}
-                  alt="A colorful mountain guild during the lantern festival"
-                />
-                <div className="stage-shade" />
-                <div className="camp-title">
-                  <span className="season-ticket">
-                    <span className="season-star">✦</span> SEASON 01{" "}
-                    <span> / </span> THE NORTHERN WATCH
+            <div className="field-lodge">
+              <section className="lodge-brief">
+                <div className="lodge-kicker">
+                  <Seal name="camp" size={25} />{" "}
+                  <span>
+                    THE NORTHERN WATCH
+                    <br />
+                    <b>EMBERWATCH · SAFE HAVEN</b>
                   </span>
-                  <h1>
-                    Ready, <span>Arven?</span>
-                  </h1>
-                  <p>The Marches are yours to explore.</p>
-                  <div className="hero-ident">
-                    <span className="level-crest">
-                      <small>LV</small>
-                      <b>{level}</b>
-                    </span>
-                    <div>
-                      <strong>Arven</strong>
-                      <span>
-                        <Swords size={15} /> Vanguard
-                      </span>
-                    </div>
+                </div>
+                <div className="lodge-hero">
+                  <span className="hero-plate">WARDEN / 01</span>
+                  <img
+                    src={art("warden")}
+                    alt="Arven, silver-haired vanguard"
+                  />
+                </div>
+                <div className="lodge-ident">
+                  <div>
+                    <span>VANGUARD · LV {level}</span>
+                    <h1>Arven</h1>
                   </div>
-                  <div className="hero-meter">
-                    <div className="progress-copy">
-                      <span>EXP</span>
-                      <b>{levelXP} / 1,200</b>
-                    </div>
-                    <Bar value={levelXP} max={1200} />
-                  </div>
-                  <div className="hero-meter">
-                    <div className="progress-copy">
-                      <span>
-                        <Heart size={13} /> HP
-                      </span>
-                      <b>{state.health} / 100</b>
+                  <button
+                    className="field-seal"
+                    onClick={() => navigate("loadout")}
+                    aria-label="Open loadout"
+                  >
+                    <ArtSeal name="loadout" size={36} />
+                  </button>
+                </div>
+                <div className="field-health">
+                  <Seal name="heart" size={20} />
+                  <div>
+                    <div className="meter-label">
+                      <span>Vitality</span>
+                      <b>{state.health}/100</b>
                     </div>
                     <Bar value={state.health} className="health" />
                   </div>
-                  <div className="stage-actions">
-                    <button
-                      className="button gold"
-                      onClick={() => navigate("loadout")}
-                    >
-                      <Backpack size={19} /> Manage loadout
-                    </button>
-                    <button
-                      className="mini-button heal-chip"
-                      disabled={state.health === 100 || state.tonics === 0}
-                      onClick={useTonic}
-                      title="Use an amber tonic"
-                    >
-                      <img src={art("item-5")} alt="" />
-                      Heal <small>×{state.tonics}</small>
-                    </button>
-                  </div>
+                  <button
+                    className="tonic-tab"
+                    disabled={state.health === 100 || state.tonics === 0}
+                    onClick={useTonic}
+                    aria-label="Heal with tonic"
+                  >
+                    <img src={art("item-5")} alt="" />×{state.tonics}
+                  </button>
                 </div>
-                <div className="stage-hero">
-                  <div className="stage-ring" />
-                  <img
-                    className="hero-art"
-                    src={art("character")}
-                    alt="Arven, silver-haired vanguard"
-                  />
-                  <span className="stage-character-label">
-                    VANGUARD <span>01</span>
-                  </span>
-                </div>
-                <div className="quest-ticket">
-                  <div className="ticket-top">
-                    <Flag size={17} />
-                    <span>ACTIVE QUEST</span>
-                    <span className="ticket-dot" />
-                  </div>
-                  <div className="quest-preview">
-                    <img src={art("world")} alt="Map of the Ashen Marches" />
-                    <span>
-                      <MapPin size={13} />
-                      {tracked.region}
-                    </span>
-                  </div>
-                  <div className="ticket-body">
-                    <span className="eyebrow">
-                      {tracked.kind} · LVL {tracked.level}
-                    </span>
-                    <h2>{tracked.title}</h2>
-                    <p>{tracked.description}</p>
-                    <div className="quest-chips" aria-label="Objectives">
-                      {tracked.steps.map((step, i) => (
-                        <span
-                          key={step}
-                          className={
-                            i < (state.questSteps[tracked.id] ?? 0)
-                              ? "done"
-                              : ""
-                          }
-                        >
-                          {i < (state.questSteps[tracked.id] ?? 0) ? (
-                            <Check size={14} />
-                          ) : (
-                            <Flag size={13} />
-                          )}
-                        </span>
-                      ))}
-                      <b>
-                        {state.questSteps[tracked.id] ?? 0}/
-                        {tracked.steps.length}
-                      </b>
+                <div className="field-health">
+                  <Seal name="skills" size={20} />
+                  <div>
+                    <div className="meter-label">
+                      <span>Mastery</span>
+                      <b>{levelXP}/1200</b>
                     </div>
-                    <div className="ticket-reward">
-                      <Coins size={17} /> <b>{tracked.reward}</b>
-                      <small>gold reward</small>
-                    </div>
-                    <button
-                      className="button blue full"
-                      onClick={() => {
-                        setQuest(tracked.id);
-                        navigate("quests");
-                      }}
-                    >
-                      View quest <ChevronRight size={17} />
-                    </button>
+                    <Bar value={levelXP} max={1200} />
                   </div>
+                  <button
+                    className="field-seal small-seal"
+                    onClick={() => navigate("skills")}
+                    aria-label="Open skill tree"
+                  >
+                    {state.skillPoints}
+                  </button>
                 </div>
-              </section>
-              <div className="camp-lower">
-                <section className="game-sheet stash">
-                  <SectionTitle
-                    eyebrow="GEAR & LOOT"
-                    title="Your bag"
-                    right={
-                      <button
-                        className="text-button"
-                        onClick={() => navigate("loadout")}
-                      >
-                        Inventory <ChevronRight size={16} />
-                      </button>
-                    }
-                  />
-                  <div className="stash-grid">
-                    {items
-                      .filter(
-                        (i) =>
-                          [
-                            "cloak",
-                            "potion",
-                            "crystal",
-                            "key",
-                            "ring",
-                            "lantern",
-                          ].includes(i.id) &&
-                          (i.id !== "potion" || state.tonics > 0),
-                      )
-                      .map((i) => (
-                        <button
-                          key={i.id}
-                          className="stash-item"
-                          onClick={() => {
-                            setSelected(i.id);
-                            setSlotFilter(null);
-                            setFilter("All");
-                            setQuery("");
-                            navigate("loadout");
-                          }}
-                        >
-                          <ItemArt item={i} />
-                          <span>{i.name}</span>
-                          <small>{i.rarity}</small>
-                        </button>
-                      ))}
-                  </div>
-                </section>
-                <section className="game-sheet party-short">
-                  <SectionTitle
-                    eyebrow="FORMATION"
-                    title="Your party"
-                    right={
-                      <button
-                        className="text-button"
-                        onClick={() => navigate("party")}
-                      >
-                        Manage <ChevronRight size={16} />
-                      </button>
-                    }
-                  />
-                  <div className="party-roster">
+                <button
+                  className="field-party"
+                  onClick={() => navigate("party")}
+                >
+                  <div className="party-banners">
                     {members
                       .filter((m) => state.party.includes(m.id))
                       .map((m) => (
-                        <button
-                          key={m.id}
-                          className={"roster-card role-" + m.portrait}
-                          onClick={() => navigate("party")}
-                        >
-                          <Portrait index={m.portrait} name={m.name} />
-                          <span>
-                            {m.name}
-                            <small>
-                              Lv. {m.id === "arven" ? level : m.level}
-                            </small>
-                          </span>
-                        </button>
+                        <Portrait key={m.id} index={m.portrait} name={m.name} />
                       ))}
-                    {state.party.length < 4 && (
-                      <button
-                        className="roster-empty"
-                        onClick={() => navigate("party")}
-                      >
-                        <Plus size={24} />
-                        <span>Invite</span>
-                      </button>
-                    )}
                   </div>
-                  <div className="party-caption">
-                    <Users size={14} /> {state.party.length} / 4 members
+                  <span>
+                    Company
+                    <br />
+                    <b>{state.party.length} of 4</b>
+                  </span>
+                  <ArtSeal name="party" size={26} />
+                </button>
+              </section>
+              <section className="field-table">
+                <div className="atlas-header">
+                  <div>
+                    <span className="atlas-index">GUILD ATLAS / CHAPTER I</span>
+                    <h2>The Ashen Marches</h2>
                   </div>
-                </section>
-              </div>
-            </>
+                  <div className="atlas-compass">
+                    <Seal name="quests" size={46} />
+                    <span>N</span>
+                  </div>
+                </div>
+                <div className="atlas-map">{renderAtlas(tracked, true)}</div>
+                <div className="atlas-bottom">
+                  <div className="atlas-quest">
+                    <span className="route-number">
+                      {String(quests.indexOf(tracked) + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <span className="atlas-index">
+                        {state.claimed.includes(tracked.id)
+                          ? "COMPLETED"
+                          : "TRACKED EXPEDITION"}
+                      </span>
+                      <h2>{tracked.title}</h2>
+                      <p>
+                        {
+                          tracked.steps[
+                            Math.min(
+                              state.questSteps[tracked.id] ?? 0,
+                              tracked.steps.length - 1,
+                            )
+                          ]
+                        }
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    className="field-action"
+                    onClick={() => selectExpedition(tracked.id, true)}
+                  >
+                    <Seal name="route" size={24} />
+                    <span>Plan expedition</span>
+                  </button>
+                </div>
+              </section>
+            </div>
           )}
           {page === "loadout" && (
             <>
@@ -829,7 +921,7 @@ function App() {
                     <div className="doll-platform" />
                     <img
                       className="doll-image"
-                      src={art("character")}
+                      src={art("warden")}
                       alt="Arven wearing the warden’s armor"
                     />
                     <div className="doll-slots left">
@@ -1156,161 +1248,200 @@ function App() {
             </>
           )}
           {page === "quests" && (
-            <>
-              <div className="page-heading">
-                <div>
-                  <span className="eyebrow">THE ASHEN MARCHES</span>
-                  <h1>Quest journal</h1>
-                  <p>
-                    Follow a quest, explore the map, and collect your rewards.
-                  </p>
-                </div>
-                <div className="point-badge">
-                  <Flag size={20} />
+            <div className="expedition-desk">
+              <section className="field-table expedition-atlas">
+                <div className="atlas-header">
                   <div>
-                    <b>
-                      {state.claimed.length} / {quests.length}
-                    </b>
-                    <small>Quests completed</small>
+                    <span className="atlas-index">GUILD ATLAS / CHAPTER I</span>
+                    <h1>The Ashen Marches</h1>
+                  </div>
+                  <div className="atlas-compass">
+                    <Seal name="quests" size={46} />
+                    <span>N</span>
                   </div>
                 </div>
-              </div>
-              <div className="quest-layout">
-                <section className="panel map-panel">
-                  <SectionTitle
-                    eyebrow="WORLD MAP"
-                    title="The northern territories"
-                    right={
-                      <span className="map-compass">
-                        <Compass size={22} />
-                      </span>
-                    }
-                  />
-                  <div className="world-map">
-                    <img
-                      src={art("world")}
-                      alt="Illustrated regional map with mountains, villages and a river"
-                    />
-                    {quests.map((q) => (
-                      <button
-                        key={q.id}
-                        aria-label={q.title}
-                        className={
-                          "map-pin " +
-                          (q.id === activeQuest.id ? "active " : "") +
-                          (state.claimed.includes(q.id) ? "complete" : "")
-                        }
-                        style={{ left: q.x + "%", top: q.y + "%" }}
-                        onClick={() => setQuest(q.id)}
-                      >
-                        <span>
-                          {state.claimed.includes(q.id) ? (
-                            <Check size={18} />
-                          ) : (
-                            <Flag size={18} />
-                          )}
-                        </span>
-                        <small>{q.region}</small>
-                      </button>
-                    ))}
-                    <span className="map-north">N</span>
-                    <div className="map-credit">THE ASHEN MARCHES · I</div>
+                <div className="atlas-map">
+                  {renderAtlas(activeQuest, false)}
+                </div>
+                <div className="quest-stamps">
+                  {quests.map((q) => (
+                    <button
+                      key={q.id}
+                      disabled={!!expedition}
+                      onClick={() => selectExpedition(q.id)}
+                      aria-pressed={q.id === activeQuest.id}
+                      className={q.id === activeQuest.id ? "active" : ""}
+                    >
+                      <Seal name={q.id as SealName} size={24} />
+                      <span>{q.region}</span>
+                      <small>
+                        {state.questSteps[q.id] ?? 0}/{q.steps.length}
+                      </small>
+                    </button>
+                  ))}
+                </div>
+              </section>
+              <section
+                className="field-order"
+                tabIndex={-1}
+                aria-label="Expedition order"
+              >
+                <div className="order-head">
+                  <Seal name={activeQuest.id as SealName} size={34} />
+                  <div>
+                    <span className="atlas-index">
+                      {activeQuest.kind} / LV {activeQuest.level}
+                    </span>
+                    <h2>{activeQuest.title}</h2>
                   </div>
-                  <div className="quest-list">
-                    {quests.map((q) => (
-                      <button
-                        key={q.id}
-                        className={q.id === activeQuest.id ? "active" : ""}
-                        onClick={() => setQuest(q.id)}
-                      >
-                        <span className="quest-list-icon">
-                          {state.claimed.includes(q.id) ? (
-                            <Check size={18} />
-                          ) : (
-                            <Flag size={18} />
-                          )}
-                        </span>
-                        <span>
-                          <b>{q.title}</b>
-                          <small>
-                            {q.region} · LVL {q.level}
-                          </small>
-                        </span>
-                        <span className="small muted">
-                          {state.questSteps[q.id] ?? 0}/{q.steps.length}
-                        </span>
-                        <ChevronRight size={16} />
-                      </button>
-                    ))}
-                  </div>
-                </section>
-                <section className="panel journal">
-                  <span className="badge">{activeQuest.kind}</span>
-                  <h2>{activeQuest.title}</h2>
-                  <span className="eyebrow">
-                    <MapPin size={13} /> {activeQuest.region} · LVL{" "}
-                    {activeQuest.level}
-                  </span>
-                  <p>{activeQuest.description}</p>
-                  {questProgress(activeQuest)}
-                  <div className="objective-list">
-                    {activeQuest.steps.map((s, i) => (
-                      <div
-                        key={s}
-                        className={
-                          i < (state.questSteps[activeQuest.id] ?? 0)
-                            ? "done"
+                </div>
+                <p>{activeQuest.description}</p>
+                <div className="route-steps">
+                  {activeQuest.steps.map((s, i) => (
+                    <div
+                      key={s}
+                      className={
+                        i < (state.questSteps[activeQuest.id] ?? 0)
+                          ? "done"
+                          : i === (state.questSteps[activeQuest.id] ?? 0)
+                            ? "current"
                             : ""
-                        }
-                      >
-                        <span>
-                          {i < (state.questSteps[activeQuest.id] ?? 0) ? (
-                            <Check size={14} />
-                          ) : (
-                            i + 1
-                          )}
-                        </span>
-                        {s}
-                      </div>
-                    ))}
-                  </div>
-                  <div className="reward">
-                    <Coins size={20} />
-                    <div>
-                      <span>Quest reward</span>
-                      <b>{activeQuest.reward} gold · 180 XP</b>
+                      }
+                    >
+                      <span>
+                        {i < (state.questSteps[activeQuest.id] ?? 0) ? (
+                          <Seal name="stamp" size={22} />
+                        ) : (
+                          String(i + 1).padStart(2, "0")
+                        )}
+                      </span>
+                      <b>{s}</b>
                     </div>
-                  </div>
-                  {questAction(activeQuest)}
-                  <button
-                    className="button outline full"
-                    disabled={activeQuest.id === state.tracked}
-                    onClick={() => {
-                      setState((v) => ({ ...v, tracked: activeQuest.id }));
-                      setToast("Now tracking " + activeQuest.title);
-                    }}
-                  >
-                    {activeQuest.id === state.tracked ? (
-                      <>
-                        <Check size={16} /> Tracking quest
-                      </>
-                    ) : (
-                      <>
-                        <Flag size={16} /> Track quest
-                      </>
-                    )}
-                  </button>
-                </section>
-              </div>
-            </>
+                  ))}
+                </div>
+                {(state.questSteps[activeQuest.id] ?? 0) <
+                  activeQuest.steps.length &&
+                  !state.claimed.includes(activeQuest.id) && (
+                    <>
+                      <div className="order-label">
+                        CHOOSE YOUR APPROACH{" "}
+                        <span>{state.health} HP REMAINING</span>
+                      </div>
+                      <div className="approach-options">
+                        {approaches.map((a) => (
+                          <button
+                            key={a.id}
+                            aria-pressed={a.id === approach}
+                            className={a.id === approach ? "active" : ""}
+                            disabled={!!expedition}
+                            onClick={() => setApproach(a.id)}
+                          >
+                            <ArtSeal name={a.id} size={36} />
+                            <span>
+                              {a.name}
+                              <small>{a.verb}</small>
+                            </span>
+                            <b>
+                              −{travelCost(activeQuest, a.id)}
+                              <small>HP</small>
+                            </b>
+                          </button>
+                        ))}
+                      </div>
+                      <button
+                        className={
+                          "field-action full " +
+                          (expedition?.quest === activeQuest.id
+                            ? "departing"
+                            : "")
+                        }
+                        disabled={
+                          !!expedition ||
+                          state.health <= travelCost(activeQuest, approach)
+                        }
+                        onClick={() => embark(activeQuest)}
+                      >
+                        <Seal name="route" size={24} />
+                        {expedition
+                          ? "On expedition…"
+                          : "Depart · " +
+                            travelCost(activeQuest, approach) +
+                            " HP"}
+                      </button>
+                      {state.health <= travelCost(activeQuest, approach) && (
+                        <button
+                          className="text-button"
+                          onClick={useTonic}
+                          disabled={state.tonics === 0}
+                        >
+                          Use tonic first · {state.tonics} left
+                        </button>
+                      )}
+                    </>
+                  )}
+                <div className="order-reward">
+                  <Seal name="coin" size={25} />
+                  <span>
+                    {activeQuest.reward +
+                      (state.expeditionBonus[activeQuest.id]?.gold ?? 0)}{" "}
+                    gold{" "}
+                    <small>
+                      +{180 + (state.expeditionBonus[activeQuest.id]?.xp ?? 0)}{" "}
+                      XP · +1 mastery
+                    </small>
+                  </span>
+                  {state.claimed.includes(activeQuest.id) ? (
+                    <span className="claimed-stamp">
+                      <Seal name="stamp" size={27} /> CLAIMED
+                    </span>
+                  ) : (
+                    <button
+                      className="field-stamp"
+                      disabled={
+                        (state.questSteps[activeQuest.id] ?? 0) <
+                        activeQuest.steps.length
+                      }
+                      onClick={() => claim(activeQuest.id)}
+                      aria-label={`Claim ${activeQuest.reward + (state.expeditionBonus[activeQuest.id]?.gold ?? 0)} gold`}
+                    >
+                      CLAIM
+                    </button>
+                  )}
+                </div>
+                <button
+                  className="track-order"
+                  disabled={activeQuest.id === state.tracked}
+                  onClick={() => {
+                    setState((v) => ({ ...v, tracked: activeQuest.id }));
+                    setToast("Now tracking " + activeQuest.title);
+                  }}
+                >
+                  {activeQuest.id === state.tracked ? (
+                    <>
+                      <Seal name="stamp" size={18} /> Tracking quest
+                    </>
+                  ) : (
+                    <>
+                      <Seal name="quests" size={18} /> Track quest
+                    </>
+                  )}
+                </button>
+                <div className="order-foot">
+                  Terrain, gear, masteries and your company change the cost.
+                  Some approaches bring extra loot.
+                </div>
+              </section>
+            </div>
           )}
           {page === "party" && (
             <>
               <div className="page-heading">
                 <div>
                   <span className="eyebrow">YOUR FELLOWSHIP</span>
-                  <h1>Party formation</h1>
-                  <p>Choose the adventurers you want at your side.</p>
+                  <h1>The Northern Watch</h1>
+                  <p>
+                    Raise a companion’s standard to take them on an expedition.
+                  </p>
                 </div>
                 <div className="point-badge">
                   <Users size={20} />
@@ -1318,20 +1449,6 @@ function App() {
                     <b>{state.party.length} / 4</b>
                     <small>Party members</small>
                   </div>
-                </div>
-              </div>
-              <div className="party-banner">
-                <div>
-                  <span className="eyebrow">THE NORTHERN WATCH</span>
-                  <h2>Northern Watch</h2>
-                  <p>Balance your party with four distinct roles.</p>
-                </div>
-                <div className="party-banner-avatars">
-                  {members
-                    .filter((m) => state.party.includes(m.id))
-                    .map((m) => (
-                      <Portrait key={m.id} index={m.portrait} name={m.name} />
-                    ))}
                 </div>
               </div>
               <div className="party-grid">
@@ -1364,6 +1481,29 @@ function App() {
                         </span>
                         <h2>{m.name}</h2>
                         <p>{m.detail}</p>
+                        <div className="role-perk">
+                          <ArtSeal
+                            name={
+                              m.id === "arven"
+                                ? "power"
+                                : m.id === "torren"
+                                  ? "guard"
+                                  : m.id === "miri"
+                                    ? "agility"
+                                    : "skills"
+                            }
+                            size={25}
+                          />
+                          <span>
+                            {m.id === "arven"
+                              ? "Power +6"
+                              : m.id === "torren"
+                                ? "Formation +12"
+                                : m.id === "miri"
+                                  ? "Scouting +12"
+                                  : "All approaches +4"}
+                          </span>
+                        </div>
                         <div className="progress-copy">
                           <span>Health</span>
                           <b>{m.id === "arven" ? state.health : m.health}%</b>
@@ -1424,7 +1564,7 @@ function App() {
             onClick={() => navigate(p.id)}
             aria-current={page === p.id ? "page" : undefined}
           >
-            <Glyph icon={p.icon} size={20} />
+            <ArtSeal name={p.id} size={27} />
             <span>{p.name}</span>
           </button>
         ))}
@@ -1445,7 +1585,8 @@ function App() {
               <div>
                 <b>Quest reward!</b>
                 <small>
-                  {toast.split("·")[1]?.trim()} · +180 XP · +1 skill point
+                  {toast.split("·").slice(1).join(" · ").trim()} · +1 skill
+                  point
                 </small>
               </div>
             </>
@@ -1486,7 +1627,9 @@ function App() {
             <button
               className="button outline full"
               onClick={() => {
+                setExpedition(null);
                 setState(initial);
+                setQuest(initial.tracked);
                 setSettings(false);
                 setToast("Adventure reset");
               }}

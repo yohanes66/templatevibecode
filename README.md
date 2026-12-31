@@ -36,7 +36,7 @@ Each template is a **standalone app** in `apps/` with its own dependencies, font
 | Mira | AI dating coach landing page with GSAP motion and an interactive app demo | [yohanesnickmiradating.vercel.app](https://yohanesnickmiradating.vercel.app) | [`apps/mira-dating`](apps/mira-dating) |
 | Grove HR | HRIS dashboard with working people, leave, attendance, payroll, documents and settings | [Pages & Parts live demo](https://pagesandparts.web.id/previews/grove-hris) | [`apps/grove-hris`](apps/grove-hris) |
 | Tunas | Playful elementary learning app with original mascot, lessons, interactive quizzes, progress and rewards | [Pages & Parts live demo](https://pagesandparts.web.id/previews/tunas) | [`apps/tunas-lms`](apps/tunas-lms) |
-| Guildhall | Fantasy RPG companion with a character loadout, skill tree, quest map and fellowship | Review pending | [`apps/guildhall`](apps/guildhall) |
+| Guildhall | Engraved RPG expedition atlas with tactical routes, gear, mastery and company | Review pending | [`apps/guildhall`](apps/guildhall) |
 
 Each template's README covers its stack, local port, design resources, and where to edit content. The full showcase lives on my portfolio: [yohanesnick.site/work](https://yohanesnick.site/work) (Vibe Code section).
 

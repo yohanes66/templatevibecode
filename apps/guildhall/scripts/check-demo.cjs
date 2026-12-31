@@ -148,13 +148,26 @@ require("node:fs").mkdirSync("output", { recursive: true });
     );
     await p.evaluate(() => (location.hash = "quests"));
     await p.waitForFunction(() => document.querySelector("main.quests"));
-    await p.getByRole("button", { name: "Complete next objective" }).click();
-    await p.getByRole("button", { name: "Complete next objective" }).click();
-    await p.getByRole("button", { name: "Claim 240 gold" }).click();
+    const approaches = p.locator(".approach-options button");
+    assert.equal(await approaches.count(), 3);
+    const costs = await approaches.locator("b").allTextContents();
     assert.ok(
-      await p.getByRole("button", { name: "Reward claimed" }).isDisabled(),
+      new Set(costs).size > 1,
+      "Tactics should differ in expected HP cost",
     );
-    assert.ok((await p.locator(".currency").innerText()).includes("1,480"));
+    await approaches.first().click();
+    await p.getByRole("button", { name: /^Depart/ }).click();
+    await p.waitForFunction(() =>
+      document.querySelector(".field-order .route-steps .done:nth-child(2)"),
+    );
+    await approaches.nth(1).click();
+    await p.getByRole("button", { name: /^Depart/ }).click();
+    await p.waitForFunction(() =>
+      document.querySelector(".field-order .route-steps .done:nth-child(3)"),
+    );
+    await p.getByRole("button", { name: "Claim 260 gold" }).click();
+    assert.ok(await p.locator(".claimed-stamp").isVisible());
+    assert.ok((await p.locator(".currency").innerText()).includes("1,500"));
     await p
       .getByRole("button", { name: "Whispers in Blackpine", exact: true })
       .click();
@@ -184,9 +197,13 @@ require("node:fs").mkdirSync("output", { recursive: true });
         .getByRole("heading", { name: "Whispers in Blackpine" })
         .isVisible(),
     );
+    let hpBefore = await p.evaluate(
+      () => JSON.parse(localStorage.getItem("guildhall:v1")).health,
+    );
     await p.getByRole("button", { name: "Heal", exact: false }).click();
-    assert.ok(
-      await p.getByRole("button", { name: "Heal", exact: false }).isDisabled(),
+    await p.waitForFunction(
+      (hp) => JSON.parse(localStorage.getItem("guildhall:v1")).health > hp,
+      hpBefore,
     );
     assert.deepEqual(errors, []);
     console.log(

@@ -1,0 +1,2404 @@
+/* GUILDHALL / FIELD ATLAS — a tactile, game-native visual system */
+:root {
+  --ink: #1d3432;
+  --navy: #152e2d;
+  --royal: #26534c;
+  --blue: #32615b;
+  --sky: #b4bd9c;
+  --gold: #d6a352;
+  --paper: #f1e8d4;
+  --line: #b9b29e;
+  --muted: #5d6c62;
+  --heading: "Alegreya Variable", Georgia, serif;
+  --role: #34675b;
+  --shadow: none;
+  color: var(--ink);
+  background: #172f2e;
+}
+body {
+  background: #172f2e;
+}
+.app {
+  background: #e9e2ce;
+}
+.workspace {
+  background:
+    repeating-linear-gradient(118deg, #cfc8b925 0 1px, transparent 1px 5px),
+    #e9e2ce;
+  min-height: 100dvh;
+}
+.main {
+  width: 100%;
+  max-width: 1600px;
+  padding: 22px 30px 18px;
+  min-height: calc(100dvh - 66px);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--heading);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.game-hud {
+  height: 78px;
+  padding: 0 26px;
+  background: #192f2d;
+  color: #f6ecd4;
+  box-shadow: none;
+  border-bottom: 2px solid #b49358;
+  gap: 18px;
+}
+.brand {
+  gap: 12px;
+}
+.brand span:not(.guild-mark) {
+  font-family: var(--heading);
+  font-weight: 900;
+  font-size: 27px;
+  letter-spacing: 0.015em;
+  line-height: 0.95;
+}
+.brand small {
+  font-family: "Barlow Condensed", sans-serif;
+  letter-spacing: 0.2em;
+  color: #b4beab;
+  font-size: 10px;
+}
+.guild-mark {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #bb9659;
+  transform: rotate(45deg);
+  margin: 0 5px;
+  color: #e8bf75;
+}
+.guild-mark svg {
+  transform: rotate(-45deg);
+}
+.game-tabs {
+  gap: 6px;
+  margin: 0 auto;
+  align-items: center;
+}
+.nav-link {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  padding: 0 14px;
+  gap: 7px;
+  color: #cbd2bd;
+  height: 60px;
+  position: relative;
+}
+.nav-link.active {
+  background: none;
+  color: #f3ca83;
+  clip-path: none;
+  padding: 0 14px;
+  font-weight: 700;
+}
+.nav-link.active:before {
+  bottom: 0;
+  left: 9px;
+  right: 9px;
+  height: 3px;
+  background: #dbac61;
+  transform: none;
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%);
+}
+.nav-link.active:after {
+  content: "";
+  height: 7px;
+  width: 7px;
+  transform: rotate(45deg);
+  position: absolute;
+  bottom: -2px;
+  left: calc(50% - 3px);
+  background: #dbac61;
+}
+.nav-link:hover {
+  color: #fff2d0;
+}
+.nav-count {
+  background: #bb6945;
+  color: #fff3dd;
+  border-radius: 0;
+  padding: 1px 5px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 14px;
+}
+.nav-link.active .nav-count {
+  background: #bb6945;
+  color: white;
+}
+.header-actions {
+  gap: 12px;
+}
+.currency {
+  border: 0;
+  background: none;
+  color: #edc373;
+  box-shadow: none;
+}
+.profile img {
+  border: 1px solid #b99558;
+  box-shadow: none;
+  border-radius: 0;
+}
+.profile small {
+  color: #d3c4a4;
+}
+.settings-button {
+  border: 1px solid #577066;
+  background: transparent;
+  border-radius: 0;
+  color: #e7d7ad;
+}
+.field-lodge,
+.expedition-desk {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.31fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+  min-height: calc(100dvh - 140px);
+}
+.field-lodge {
+  min-height: 0;
+}
+.lodge-brief {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #1f3733;
+  color: #f9ead2;
+  border: 1px solid #8d8c70;
+  padding: 18px 19px 16px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.lodge-brief:before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid #9a926144;
+  pointer-events: none;
+  z-index: -1;
+}
+.lodge-kicker {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #d7b779;
+  line-height: 1.1;
+  font:
+    600 14px/1.15 "Barlow Condensed",
+    sans-serif;
+  letter-spacing: 0.12em;
+}
+.lodge-kicker b {
+  font-size: 11px;
+  color: #b8c6b4;
+  letter-spacing: 0.14em;
+}
+.lodge-hero {
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    #ad914050 0%,
+    transparent 64%
+  );
+}
+.lodge-hero:before {
+  content: "";
+  position: absolute;
+  inset: 14% 6%;
+  background: repeating-radial-gradient(
+    circle at center,
+    transparent 0 25px,
+    #cfb67929 26px 27px,
+    transparent 28px 40px
+  );
+  mask-image: radial-gradient(ellipse, black 15%, transparent 72%);
+}
+.lodge-hero img {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 16px #0b1d1b70);
+  animation: lodge-in 0.45s ease-out;
+}
+.hero-plate {
+  position: absolute;
+  top: 14px;
+  right: 0;
+  color: #c1b18c;
+  font:
+    600 11px "Barlow Condensed",
+    sans-serif;
+  letter-spacing: 0.14em;
+}
+.lodge-ident {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  gap: 12px;
+}
+.lodge-ident h1 {
+  font-size: 56px;
+  line-height: 0.92;
+  color: #f5e6c6;
+}
+.lodge-ident span {
+  font:
+    700 13px "Barlow Condensed",
+    sans-serif;
+  color: #c9b582;
+  letter-spacing: 0.1em;
+}
+.field-seal {
+  width: 47px;
+  height: 47px;
+  flex: 0 0 auto;
+  color: #f0d7a0;
+  background: #34524a;
+  border: 1px solid #caac70;
+  clip-path: polygon(
+    20% 0,
+    80% 0,
+    100% 20%,
+    100% 80%,
+    80% 100%,
+    20% 100%,
+    0 80%,
+    0 20%
+  );
+  display: grid;
+  place-items: center;
+}
+.field-seal:hover {
+  background: #527264;
+}
+.field-health {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 7px 0;
+  color: #c0ceb7;
+  min-height: 45px;
+}
+.field-health > div {
+  flex: 1;
+  min-width: 0;
+}
+.meter-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  font:
+    600 13px "Barlow Condensed",
+    sans-serif;
+  letter-spacing: 0.03em;
+  color: #e8dcbd;
+  margin-bottom: 6px;
+}
+.lodge-brief .progress {
+  height: 7px;
+  background: #0d201d;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+.progress > span {
+  background: #c6a063;
+  border-radius: 0;
+  box-shadow: none;
+}
+.progress.health > span {
+  background: #85ac79;
+}
+.tonic-tab {
+  width: 45px;
+  min-height: 44px;
+  display: flex;
+  gap: 1px;
+  align-items: center;
+  justify-content: center;
+  color: #f0d5a1;
+  font:
+    700 12px "Barlow Condensed",
+    sans-serif;
+}
+.tonic-tab img {
+  height: 32px;
+  width: 27px;
+  object-fit: contain;
+}
+.small-seal {
+  width: 36px;
+  height: 36px;
+  font:
+    700 18px "Barlow Condensed",
+    sans-serif;
+}
+.field-party {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  border-top: 1px solid #788b6855;
+  padding-top: 16px;
+  margin-top: 10px;
+  text-align: left;
+  color: #ead9b7;
+}
+.field-party > span {
+  font: 600 13px "Barlow Condensed";
+  letter-spacing: 0.06em;
+}
+.field-party b {
+  font: 700 15px "Barlow Condensed";
+  letter-spacing: 0.08em;
+}
+.party-banners {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.party-banners img {
+  width: 38px;
+  height: 48px;
+  border-radius: 0;
+  border: 1px solid #b6a06b;
+  object-fit: cover;
+  clip-path: polygon(0 0, 100% 0, 100% 84%, 50% 100%, 0 84%);
+  margin-right: -4px;
+}
+.field-party:hover {
+  color: #fff6d6;
+}
+.field-table {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #f2e9d3;
+  border: 1px solid #9c9279;
+  padding: 13px 15px 15px;
+  isolation: isolate;
+  overflow: hidden;
+}
+.field-table:before,
+.field-order:before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #a69b7a88;
+  pointer-events: none;
+  z-index: -1;
+}
+.atlas-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 9px 12px;
+}
+.atlas-index {
+  font:
+    700 13px "Barlow Condensed",
+    sans-serif;
+  color: #94623c;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.atlas-header h1,
+.atlas-header h2 {
+  font-size: clamp(29px, 4vw, 57px);
+  line-height: 0.96;
+  color: #263e37;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  margin-top: 4px;
+}
+.atlas-compass {
+  color: #7a6037;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.atlas-compass > span {
+  font-family: "Barlow Condensed";
+  font-size: 15px;
+  font-weight: 700;
+}
+.atlas-map {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  aspect-ratio: 1.56;
+  overflow: hidden;
+  background: #d6ccb7;
+  border: 1px solid #9a8c68;
+  flex: 1;
+}
+.atlas-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.atlas-route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.atlas-route path {
+  fill: none;
+  stroke-linecap: round;
+}
+.route-dotted {
+  stroke: #563f2c;
+  stroke-dasharray: 1.3 1.3;
+  opacity: 0.7;
+}
+.route-traveled {
+  stroke: #b34d31;
+  filter: drop-shadow(0 0 0.4px #fff3b0);
+}
+.route-traveled.traveling {
+  animation: plot-route 1.1s cubic-bezier(0.35, 0.05, 0.25, 1) both;
+}
+@keyframes plot-route {
+  to {
+    stroke-dasharray: 100 100;
+  }
+}
+.atlas-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  gap: 4px;
+  z-index: 1;
+  color: #f7e8ca;
+  outline-offset: 4px !important;
+}
+.atlas-marker:not(:disabled):active {
+  scale: 1;
+}
+.map-seal {
+  display: grid;
+  place-items: center;
+  background: #21443a;
+  border: 2px solid #d5b778;
+  color: #f5d698;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  outline: 2px solid #26463bcc;
+  outline-offset: 2px;
+  box-shadow: 0 3px 8px #2a211c55;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+  position: relative;
+}
+.map-seal:after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: inherit;
+  border-bottom: 1px solid #d5b778;
+  border-right: 1px solid #d5b778;
+}
+.atlas-marker.active {
+  z-index: 4;
+}
+.atlas-marker.active .map-seal {
+  background: #a3422f;
+  outline-color: #a3422f;
+  transform: scale(1.14);
+  box-shadow:
+    0 0 0 7px #bb5f3a35,
+    0 2px 6px #39271c77;
+}
+.atlas-marker:hover .map-seal {
+  transform: scale(1.13);
+}
+.atlas-marker.cleared .map-seal {
+  background: #557d59;
+}
+.marker-label {
+  font:
+    700 clamp(10px, 1.35vw, 17px) "Barlow Condensed",
+    sans-serif;
+  letter-spacing: 0.04em;
+  background: #f2e9d3f0;
+  color: #243931;
+  padding: 1px 6px;
+  border: 1px solid #9e967ead;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+.atlas-marker.active .marker-label {
+  background: #a3422f;
+  color: #fff1cf;
+  border-color: #ecc58d;
+}
+.atlas-origin {
+  position: absolute;
+  left: 46%;
+  top: 91%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  color: #705b38;
+  background: #efe3c7ce;
+  padding: 4px 7px;
+  font: 700 11px "Barlow Condensed";
+  border: 1px solid #b39b6f;
+  letter-spacing: 0.12em;
+}
+.atlas-scale {
+  position: absolute;
+  bottom: 7px;
+  right: 9px;
+  font:
+    600 11px "Barlow Condensed",
+    sans-serif;
+  color: #685534;
+  letter-spacing: 0.12em;
+  background: #e9e0c8ba;
+  padding: 2px 5px;
+}
+.atlas-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 8px 3px;
+  gap: 16px;
+}
+.atlas-quest {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+.atlas-quest h2 {
+  font-size: 30px;
+  line-height: 1;
+  margin: 2px 0;
+  color: #233b33;
+}
+.atlas-quest p {
+  font-size: 12px;
+  color: #5c6c5f;
+  line-height: 1.4;
+}
+.route-number {
+  font: 700 39px/1 "Barlow Condensed";
+  color: #aa593a;
+  border-right: 1px solid #b8aa8b;
+  padding-right: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.field-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 52px;
+  padding: 9px 23px;
+  border: 0;
+  position: relative;
+  isolation: isolate;
+  background: #a74a32;
+  color: #fff0d1;
+  font:
+    700 19px/1 "Barlow Condensed",
+    sans-serif;
+  letter-spacing: 0.045em;
+  text-align: center;
+  clip-path: polygon(
+    8px 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    0 calc(100% - 8px),
+    0 8px
+  );
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.field-action:before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid #edbd825e;
+  clip-path: inherit;
+  pointer-events: none;
+}
+.field-action:after {
+  content: "";
+  position: absolute;
+  inset: auto 9px 4px;
+  height: 1px;
+  background: #6e2a1b;
+  pointer-events: none;
+}
+.field-action:hover:not(:disabled) {
+  background: #bb5b37;
+}
+.field-action:focus-visible {
+  outline: none;
+  background: #c17c3e;
+  box-shadow: inset 0 0 0 4px #eac687;
+}
+.field-action:disabled {
+  opacity: 0.5;
+}
+.expedition-desk {
+  grid-template-columns: minmax(0, 1.6fr) minmax(310px, 1fr);
+  min-height: 0;
+  align-items: start;
+}
+.expedition-atlas .atlas-map {
+  flex: 0 0 auto;
+}
+.field-order {
+  position: relative;
+  isolation: isolate;
+  padding: 21px;
+  background: #f7edda;
+  border: 1px solid #a99c80;
+  min-width: 0;
+}
+.order-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #b6aa89;
+}
+.order-head > svg {
+  color: #a74a32;
+  flex-shrink: 0;
+}
+.order-head h2 {
+  font-size: 34px;
+  line-height: 0.94;
+  margin-top: 4px;
+  color: #233f36;
+}
+.field-order > p {
+  margin: 13px 0 15px;
+  font-size: 13px;
+  color: #596257;
+  line-height: 1.55;
+}
+.route-steps {
+  display: grid;
+  position: relative;
+  margin-bottom: 20px;
+  gap: 5px;
+}
+.route-steps:before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 13px;
+  bottom: 13px;
+  border-left: 1px dashed #9f9476;
+}
+.route-steps > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #777965;
+  font-size: 13px;
+  min-height: 35px;
+}
+.route-steps > div b {
+  font-weight: 600;
+}
+.route-steps > div span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: #ede0c3;
+  border: 1px solid #b8ab89;
+  font: 700 13px "Barlow Condensed";
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  flex-shrink: 0;
+}
+.route-steps .done {
+  color: #4b7651;
+}
+.route-steps .done span {
+  background: #dbe2c8;
+  color: #4e7650;
+}
+.route-steps .current {
+  color: #a34530;
+}
+.route-steps .current span {
+  background: #a34530;
+  color: #fff0d3;
+}
+.order-label {
+  font: 700 14px "Barlow Condensed";
+  letter-spacing: 0.07em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  color: #344d40;
+  margin-bottom: 7px;
+}
+.order-label span {
+  font-size: 12px;
+  color: #947c54;
+  letter-spacing: 0.04em;
+}
+.approach-options {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.approach-options > button {
+  border: 1px solid #b4aa8c;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  padding: 7px 10px;
+  gap: 10px;
+  min-height: 52px;
+  color: #405444;
+  position: relative;
+  background: transparent;
+  transition: background 0.15s;
+}
+.approach-options > button:before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: transparent;
+}
+.approach-options > button.active {
+  background: #e3e3c7;
+  border-color: #7c9476;
+  color: #354b37;
+}
+.approach-options > button.active:before {
+  background: #547b53;
+}
+.approach-options > button > span {
+  font: 700 17px "Barlow Condensed";
+  line-height: 1;
+  flex: 1;
+}
+.approach-options small {
+  display: block;
+  font:
+    400 11px/1.4 "Inter Variable",
+    sans-serif;
+  color: #6b7667;
+  margin-top: 3px;
+}
+.approach-options > button > b {
+  text-align: right;
+  font: 700 23px/1 "Barlow Condensed";
+  color: #ad4f36;
+}
+.approach-options > button > b small {
+  font: 700 10px "Barlow Condensed";
+  letter-spacing: 0.1em;
+  color: #966b4d;
+}
+.order-reward {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-top: 1px solid #bfb195;
+  padding: 12px 0 8px;
+  margin-top: 16px;
+  color: #8b652d;
+}
+.order-reward > span {
+  font: 700 18px/1 "Barlow Condensed";
+  flex: 1;
+}
+.order-reward small {
+  display: block;
+  margin-top: 4px;
+  color: #727766;
+  font: 500 11px/1.25 "Inter Variable";
+}
+.field-stamp,
+.claimed-stamp {
+  font: 700 15px "Barlow Condensed";
+  letter-spacing: 0.12em;
+  border: 2px double #a64b34;
+  color: #a64b34;
+  padding: 7px 10px;
+  transform: rotate(-4deg);
+  background: #ede1c6;
+  max-width: max-content;
+}
+.field-stamp:disabled {
+  opacity: 0.4;
+  border-style: dashed;
+  transform: none;
+}
+.claimed-stamp {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-color: #64805c;
+  color: #64805c;
+}
+.track-order {
+  font: 700 14px "Barlow Condensed";
+  letter-spacing: 0.06em;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: #446855;
+  min-height: 36px;
+}
+.track-order:disabled {
+  opacity: 0.8;
+}
+.order-foot {
+  font-size: 11px;
+  color: #677260;
+  line-height: 1.4;
+  margin-top: 5px;
+}
+.quest-stamps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 10px;
+  border: 1px solid #aea181;
+}
+.quest-stamps button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 9px 4px;
+  color: #52654e;
+  font: 700 14px/1.1 "Barlow Condensed";
+  gap: 4px;
+  border-right: 1px solid #b7ac8c;
+  text-align: center;
+}
+.quest-stamps button:last-child {
+  border-right: 0;
+}
+.quest-stamps button.active {
+  background: #dfdfc0;
+  color: #a04b31;
+  box-shadow: inset 0 -3px #a04b31;
+}
+.quest-stamps small {
+  font: 600 12px "Barlow Condensed";
+  color: #796d4d;
+}
+/* Other stations of the field kit keep their own component topology, not an admin card system. */
+.page-heading {
+  padding: 6px 0 14px;
+  align-items: end;
+  border-bottom: 1px solid #a79d80;
+  margin-bottom: 16px;
+}
+.page-heading h1 {
+  font-size: 48px;
+  line-height: 1;
+  color: #243e36;
+}
+.page-heading p {
+  font-size: 13px;
+  color: #5e6b5e;
+}
+.eyebrow {
+  font:
+    700 13px "Barlow Condensed",
+    sans-serif;
+  color: #936844;
+  letter-spacing: 0.09em;
+}
+.panel,
+.game-sheet {
+  background: #f3ead3;
+  border: 1px solid #a69d83;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 18px;
+  position: relative;
+}
+.panel:before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #ac9c7744;
+  pointer-events: none;
+}
+.section-title h2 {
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1;
+  color: #253e35;
+}
+.button {
+  font:
+    700 17px/1.15 "Barlow Condensed",
+    sans-serif;
+  letter-spacing: 0.035em;
+  min-height: 44px;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 9px 15px;
+  border: 1px solid #9f987b;
+  position: relative;
+}
+.button.gold,
+.button.blue {
+  background: #a34832;
+  color: #fff0cf;
+  box-shadow: none;
+  border: 1px solid #7d402b;
+  clip-path: polygon(
+    6px 0,
+    calc(100% - 6px) 0,
+    100% 6px,
+    100% calc(100% - 6px),
+    calc(100% - 6px) 100%,
+    6px 100%,
+    0 calc(100% - 6px),
+    0 6px
+  );
+}
+.button.gold:hover:not(:disabled),
+.button.blue:hover:not(:disabled) {
+  background: #bc633e;
+  color: #fff3d6;
+  box-shadow: none;
+}
+.button.outline,
+.button.ghost,
+.button.soft {
+  background: transparent;
+  border: 1px solid #a69a79;
+  box-shadow: none;
+  color: #3d5a49;
+}
+.button.outline:hover:not(:disabled),
+.button.ghost:hover:not(:disabled),
+.button.soft:hover:not(:disabled) {
+  background: #dcd8ba;
+  border-color: #8f9872;
+}
+.point-badge {
+  background: #eee1c4;
+  border: 1px solid #ac9d79;
+  box-shadow: none;
+  border-radius: 0;
+  color: #896232;
+}
+.loadout-grid {
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  gap: 19px;
+}
+.paper-doll {
+  background:
+    radial-gradient(ellipse at 50% 45%, #adc4a34f, transparent 63%), #1b3e36;
+  border: 1px solid #8c9878;
+  border-radius: 0;
+  box-shadow: none;
+}
+.paper-doll:before {
+  opacity: 0.4;
+}
+.doll-halo {
+  background: none;
+  border-color: #9aab8755;
+}
+.doll-platform {
+  filter: sepia(1) hue-rotate(40deg);
+  opacity: 0.55;
+}
+.gear-slot {
+  background: #224c41be;
+  border: 1px solid #a6ad8155;
+  border-radius: 0;
+  box-shadow: none;
+  color: #e8d7b3;
+}
+.gear-slot:hover,
+.gear-slot.is-selected,
+.gear-slot.drop-ready {
+  background: #326350;
+  border-color: #d7ba75;
+  box-shadow: none;
+}
+.slot-label {
+  color: #d2c59d;
+}
+.slot-name {
+  color: #fff0d0;
+}
+.slot-empty {
+  background: #172e2966;
+  border-radius: 0;
+  border-color: #8e9c7078;
+  color: #b6cba6;
+}
+.item-art {
+  border-radius: 0;
+  box-shadow: none;
+  border: 1px solid #afa68b;
+}
+.item-art.rare {
+  background: #cdd7d2;
+  border-color: #698884;
+}
+.item-art.epic {
+  background: #ddd0ce;
+  border-color: #926f79;
+}
+.item-art.uncommon {
+  background: #cfd9bb;
+  border-color: #799168;
+}
+.item-art.common {
+  background: #e5dac1;
+  border-color: #b1a07c;
+}
+.inventory-item {
+  border-radius: 0;
+  border: 1px solid transparent;
+  padding: 3px;
+}
+.inventory-item.selected {
+  background: #d7d7b7;
+  border-color: #9a633b;
+  box-shadow: inset 0 0 0 1px #9a633b;
+}
+.equipped-dot {
+  background: #436c48;
+  border-color: #e7e0bd;
+  color: #fff;
+}
+.inventory-name {
+  font-weight: 650;
+}
+.inventory-controls .search,
+.icon-button {
+  border-radius: 0;
+  box-shadow: none;
+  background: #ede3c9;
+  border-color: #b1a384;
+}
+.filter-row {
+  border-bottom: 1px solid #b8ae91;
+  gap: 3px;
+  background: none;
+  border-radius: 0;
+}
+.filter-row button {
+  border-radius: 0;
+  background: none;
+  color: #586b56;
+  font: 700 14px "Barlow Condensed";
+  box-shadow: none;
+}
+.filter-row button.active {
+  background: #315344;
+  color: #f7e9c7;
+  border-color: #315344;
+  box-shadow: none;
+}
+.item-detail {
+  background: #e8dfc5;
+  border: 1px solid #b6aa8b;
+  border-radius: 0;
+  box-shadow: none;
+}
+.item-desc h3 {
+  font-size: 25px;
+}
+.inventory-comparison span {
+  border-radius: 0;
+}
+.progress {
+  border-radius: 0;
+  background: #cfcbb0;
+  box-shadow: none;
+}
+.stat-row .stat {
+  background: #ece1c5;
+  border-radius: 0;
+  border: 1px solid #bfb190;
+  box-shadow: none;
+}
+.stat strong {
+  font: 700 25px "Barlow Condensed";
+}
+.skill-layout {
+  grid-template-columns: minmax(0, 1.8fr) minmax(245px, 1fr);
+  gap: 20px;
+}
+.skill-tree {
+  background: radial-gradient(ellipse at center, #4d6556, #1c3732 70%);
+  border: 1px solid #a68e64;
+  border-radius: 0;
+  box-shadow: none;
+}
+.skill-tree:before {
+  opacity: 0.35;
+  filter: sepia(1);
+}
+.skill-tree > svg path {
+  stroke: #87937b;
+}
+.skill-tree > svg path.learned {
+  stroke: #e2ba75;
+}
+.skill-node > span {
+  border-radius: 0;
+  box-shadow: none;
+  border-color: #8a977d;
+  background: #233e33;
+}
+.skill-node.unlocked > span {
+  border-color: #d5b179;
+  background: #3b644b;
+  box-shadow: none;
+}
+.skill-node.available > span {
+  border-color: #c5bf91;
+  box-shadow: none;
+}
+.skill-node.selected > span {
+  box-shadow: 0 0 0 4px #c9aa6350;
+  border-color: #ffdb98;
+}
+.skill-node small {
+  background: #122c254d;
+  color: #f5e7c9;
+  border-radius: 0;
+  font: 600 14px "Barlow Condensed";
+}
+.skill-emblem {
+  background: #284c3d;
+  border-radius: 0;
+  border: 1px solid #b49b6b;
+  box-shadow: none;
+}
+.skill-detail h2 {
+  font-size: 34px;
+}
+.party-banner {
+  background: #28483b;
+  border: 1px solid #a79872;
+  border-radius: 0;
+  box-shadow: none;
+}
+.party-banner:before {
+  opacity: 0.12;
+  filter: sepia(1);
+}
+.party-banner h2 {
+  color: #f7e6c1;
+}
+.party-banner p {
+  color: #e1d5b9;
+}
+.party-banner-avatars .portrait {
+  border: 1px solid #bba36d;
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+  box-shadow: none;
+}
+.party-grid {
+  gap: 13px;
+}
+.party-card {
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  border-color: #ad9e7a;
+}
+.party-image {
+  border-radius: 0;
+  background: #d1c5a7;
+}
+.party-image img {
+  border-radius: 0;
+}
+.party-content h2 {
+  font-size: 32px;
+}
+.party-content {
+  padding: 17px;
+}
+.badge {
+  border-radius: 0;
+  border: 1px solid #b5a57d;
+  background: #eee1bf;
+  color: #745632;
+  box-shadow: none;
+  font: 700 14px "Barlow Condensed";
+  letter-spacing: 0.08em;
+}
+.party-card.in-party {
+  border-color: #7e9970;
+  box-shadow: inset 0 -4px #76936a;
+}
+.main footer {
+  border-top: 1px solid #b9b098;
+  color: #78806a;
+  font: 600 12px "Barlow Condensed";
+  letter-spacing: 0.04em;
+  margin-top: 16px;
+  padding-top: 10px;
+}
+.toast,
+.toast.reward-toast {
+  border-radius: 0;
+  background: #26493d;
+  border: 1px solid #dbb67a;
+  box-shadow: 0 3px 12px #20342e42;
+  color: #f2e2ba;
+}
+.reward-medallion {
+  background: #e1bc76;
+  border-radius: 0;
+  border-color: #eed297;
+  box-shadow: none;
+}
+.toast.reward-toast small {
+  color: #f0dfbb;
+}
+.mobile-nav {
+  background: #1d3933;
+  color: #dfd9b6;
+  box-shadow: none;
+  border-top: 2px solid #b69b61;
+  border-radius: 0;
+}
+.mobile-nav button {
+  border-radius: 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 700;
+  color: #c4cbb4;
+  font-size: 12px;
+}
+.mobile-nav button.active {
+  background: #2d5245;
+  color: #f6d892;
+  box-shadow: none;
+  border-radius: 0;
+}
+@keyframes lodge-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (min-width: 1400px) {
+  .field-lodge,
+  .expedition-desk {
+    max-width: 1560px;
+    margin: auto;
+  }
+  .field-table {
+    min-height: 650px;
+  }
+  .field-lodge .atlas-map {
+    aspect-ratio: 1.66;
+  }
+  .lodge-hero {
+    max-height: 460px;
+  }
+  .expedition-atlas {
+    min-height: 0;
+  }
+}
+@media (max-width: 1150px) {
+  .game-hud {
+    padding: 0 17px;
+    gap: 12px;
+  }
+  .game-tabs {
+    gap: 1px;
+  }
+  .nav-link,
+  .nav-link.active {
+    padding-inline: 9px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .brand span:not(.guild-mark) {
+    font-size: 22px;
+  }
+  .guild-mark {
+    width: 38px;
+    height: 38px;
+  }
+  .guild-mark svg {
+    width: 27px;
+  }
+  .main {
+    padding: 18px;
+  }
+  .field-lodge {
+    grid-template-columns: 245px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .field-table {
+    padding: 12px;
+  }
+  .atlas-header h1,
+  .atlas-header h2 {
+    font-size: clamp(28px, 4vw, 46px);
+  }
+  .lodge-hero {
+    min-height: 260px;
+  }
+  .lodge-hero img {
+    max-height: 345px;
+  }
+  .lodge-brief {
+    padding: 14px;
+  }
+  .atlas-bottom {
+    gap: 9px;
+  }
+  .field-action {
+    padding: 10px 14px;
+    font-size: 17px;
+  }
+  .expedition-desk {
+    grid-template-columns: minmax(0, 1.4fr) minmax(296px, 1fr);
+    gap: 14px;
+  }
+  .field-order {
+    padding: 17px;
+  }
+  .order-head h2 {
+    font-size: 29px;
+  }
+  .atlas-marker .map-seal {
+    width: 39px;
+    height: 39px;
+  }
+  .map-seal svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+@media (max-width: 920px) {
+  .field-lodge {
+    grid-template-columns: minmax(180px, 0.35fr) minmax(0, 1fr);
+  }
+  .lodge-brief {
+    padding: 13px;
+  }
+  .lodge-hero {
+    min-height: 210px;
+  }
+  .lodge-hero img {
+    max-height: 270px;
+  }
+  .lodge-ident h1 {
+    font-size: 42px;
+  }
+  .atlas-header {
+    padding: 0 4px 10px;
+  }
+  .atlas-header h1,
+  .atlas-header h2 {
+    font-size: 36px;
+  }
+  .atlas-map {
+    aspect-ratio: 1.2;
+    flex: 0 0 auto;
+  }
+  .field-lodge .atlas-map {
+    aspect-ratio: 1.2;
+  }
+  .atlas-bottom {
+    flex-wrap: wrap;
+    padding: 11px 4px 0;
+    gap: 11px;
+  }
+  .atlas-bottom .field-action {
+    width: 100%;
+  }
+  .atlas-quest h2 {
+    font-size: 28px;
+  }
+  .field-party {
+    gap: 6px;
+  }
+  .party-banners img {
+    width: 31px;
+    height: 41px;
+  }
+  .expedition-desk {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .expedition-atlas .atlas-map {
+    aspect-ratio: 1.66;
+  }
+  .field-order {
+    max-width: none;
+  }
+  .loadout-grid,
+  .skill-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .party-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .page-heading h1 {
+    font-size: 40px;
+  }
+  .field-table {
+    min-height: 0;
+  }
+  .marker-label {
+    font-size: 13px;
+  }
+  .map-seal {
+    width: 39px;
+    height: 39px;
+  }
+}
+@media (max-width: 600px) {
+  .game-hud {
+    height: 62px;
+    padding: 0 12px;
+  }
+  .guild-mark {
+    width: 31px;
+    height: 31px;
+    margin: 0 4px;
+  }
+  .guild-mark svg {
+    width: 22px;
+    height: 22px;
+  }
+  .brand span:not(.guild-mark) {
+    font-size: 20px;
+  }
+  .brand {
+    gap: 9px;
+  }
+  .brand small {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+  .header-actions {
+    gap: 7px;
+  }
+  .currency {
+    font-size: 12px;
+  }
+  .currency svg {
+    width: 17px;
+  }
+  .main {
+    padding: 11px 11px 85px;
+    min-height: 100dvh;
+  }
+  .field-lodge {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    min-height: 0;
+  }
+  .lodge-brief {
+    order: 2;
+    display: grid;
+    grid-template-columns: minmax(107px, 0.75fr) minmax(0, 1.25fr);
+    gap: 5px 11px;
+    padding: 13px;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .lodge-kicker {
+    grid-column: 1/-1;
+    font-size: 10px;
+    line-height: 1.2;
+    gap: 6px;
+  }
+  .lodge-kicker svg {
+    width: 20px;
+    height: 20px;
+  }
+  .lodge-kicker b {
+    font-size: 9px;
+  }
+  .lodge-hero {
+    grid-column: 1;
+    grid-row: 2/6;
+    min-height: 197px;
+    height: 100%;
+    max-height: 242px;
+  }
+  .lodge-hero img {
+    max-height: 242px;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .hero-plate {
+    font-size: 9px;
+    top: 8px;
+  }
+  .lodge-ident {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 6px 0 0;
+    gap: 6px;
+  }
+  .lodge-ident h1 {
+    font-size: 39px;
+  }
+  .lodge-ident span {
+    font-size: 11px;
+  }
+  .field-seal {
+    width: 36px;
+    height: 36px;
+  }
+  .field-health {
+    grid-column: 2;
+    margin: 2px 0;
+    gap: 5px;
+    min-height: 39px;
+  }
+  .field-health > svg {
+    width: 15px;
+  }
+  .meter-label {
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+  .tonic-tab {
+    width: 31px;
+    font-size: 10px;
+  }
+  .tonic-tab img {
+    width: 20px;
+    height: 26px;
+  }
+  .small-seal {
+    width: 29px;
+    height: 29px;
+    font-size: 15px;
+  }
+  .field-party {
+    grid-column: 2;
+    min-width: 0;
+    margin: 4px 0 0;
+    padding-top: 7px;
+    gap: 5px;
+  }
+  .party-banners img {
+    width: 27px;
+    height: 34px;
+    margin-right: -3px;
+  }
+  .field-party > svg {
+    width: 17px;
+  }
+  .field-party > span {
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .field-party b {
+    font-size: 12px;
+  }
+  .field-table {
+    padding: 10px;
+    min-height: 0;
+  }
+  .atlas-header {
+    padding: 1px 2px 10px;
+  }
+  .atlas-header h1,
+  .atlas-header h2 {
+    font-size: 34px;
+    line-height: 0.9;
+  }
+  .atlas-index {
+    font-size: 11px;
+    letter-spacing: 0.09em;
+  }
+  .atlas-compass {
+    gap: 0;
+  }
+  .atlas-compass svg {
+    width: 32px;
+    height: 32px;
+  }
+  .atlas-compass span {
+    font-size: 12px;
+  }
+  .atlas-map,
+  .field-lodge .atlas-map,
+  .expedition-atlas .atlas-map {
+    aspect-ratio: 1.05;
+  }
+  .atlas-marker .map-seal {
+    width: 32px;
+    height: 32px;
+    outline-offset: 1px;
+    border-width: 1px;
+    outline-width: 1px;
+  }
+  .map-seal svg {
+    width: 19px;
+    height: 19px;
+  }
+  .marker-label {
+    font-size: 10px;
+    padding: 1px 4px;
+    max-width: 92px;
+    white-space: normal;
+    line-height: 1.1;
+    text-align: center;
+  }
+  .atlas-marker {
+    gap: 3px;
+  }
+  .atlas-origin {
+    font-size: 8px;
+    gap: 0;
+    padding: 1px 4px;
+  }
+  .atlas-origin svg {
+    width: 15px;
+    height: 15px;
+  }
+  .atlas-scale {
+    font-size: 9px;
+    bottom: 4px;
+    right: 4px;
+  }
+  .atlas-bottom {
+    padding: 9px 2px 0;
+    gap: 8px;
+  }
+  .atlas-quest {
+    gap: 8px;
+  }
+  .atlas-quest h2 {
+    font-size: 25px;
+  }
+  .atlas-quest p {
+    font-size: 11px;
+  }
+  .route-number {
+    font-size: 30px;
+    padding-right: 8px;
+  }
+  .field-action {
+    font-size: 17px;
+    min-height: 44px;
+  }
+  .expedition-desk {
+    gap: 11px;
+  }
+  .field-order {
+    padding: 14px;
+  }
+  .order-head h2 {
+    font-size: 29px;
+  }
+  .quest-stamps button {
+    padding: 7px 3px;
+    font-size: 12px;
+  }
+  .quest-stamps button svg {
+    width: 20px;
+    height: 20px;
+  }
+  .page-heading {
+    padding: 5px 0 10px;
+    margin-bottom: 11px;
+  }
+  .page-heading h1 {
+    font-size: 36px;
+  }
+  .page-heading p {
+    font-size: 12px;
+  }
+  .panel {
+    padding: 12px;
+  }
+  .section-title h2 {
+    font-size: 25px;
+  }
+  .loadout-grid,
+  .skill-layout {
+    gap: 11px;
+  }
+  .party-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .party-card {
+    padding: 0;
+  }
+  .party-content {
+    padding: 13px;
+  }
+  .skill-node small {
+    font-size: 11px;
+  }
+  .button {
+    font-size: 16px;
+  }
+  .party-banner {
+    padding: 12px;
+  }
+  .party-banner h2 {
+    font-size: 27px;
+  }
+  .main footer {
+    margin-top: 11px;
+    font-size: 11px;
+  }
+  .nav-link {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lodge-hero img,
+  .route-traveled.traveling,
+  .map-seal {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.art-seal {
+  object-fit: contain;
+  max-width: none;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 0 #1b2d2266);
+}
+.nav-link .art-seal {
+  width: 32px;
+  height: 32px;
+  opacity: 0.88;
+}
+.nav-link.active .art-seal {
+  opacity: 1;
+  filter: drop-shadow(0 0 5px #dfb46b44);
+}
+.atlas-origin {
+  left: 14%;
+  top: 75%;
+}
+.route-traveled.traveling {
+  animation: plot-route 1.1s ease-in-out both;
+}
+@keyframes plot-route {
+  to {
+    stroke-dasharray: var(--route-end);
+  }
+}
+.atlas-map {
+  flex: 0 0 auto;
+  aspect-ratio: 1.6;
+}
+.field-lodge .atlas-map {
+  aspect-ratio: 1.6;
+}
+.atlas-art {
+  object-fit: fill;
+}
+.map-seal {
+  border-radius: 0;
+  clip-path: polygon(
+    18% 0,
+    82% 0,
+    100% 18%,
+    100% 82%,
+    82% 100%,
+    18% 100%,
+    0 82%,
+    0 18%
+  );
+  outline: 0;
+  box-shadow: none;
+}
+.map-seal:after {
+  display: none;
+}
+.atlas-marker.active .map-seal {
+  box-shadow: none;
+  outline: 0;
+  filter: drop-shadow(0 0 7px #b64a2d);
+}
+.atlas-marker.active:before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  height: 52px;
+  width: 52px;
+  background: #b54b3930;
+  transform: rotate(45deg);
+  border: 1px solid #af5b39;
+  z-index: -1;
+}
+.atlas-marker:hover .map-seal {
+  background: #375d49;
+}
+.atlas-marker:disabled {
+  opacity: 0.9;
+}
+@media (max-width: 1150px) {
+  .nav-link .art-seal {
+    width: 26px;
+    height: 26px;
+  }
+  .atlas-marker.active:before {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (max-width: 920px) {
+  .field-lodge .atlas-map {
+    aspect-ratio: 1.6;
+  }
+  .atlas-marker.active:before {
+    width: 43px;
+    height: 43px;
+  }
+}
+@media (max-width: 600px) {
+  .field-lodge .atlas-map,
+  .expedition-atlas .atlas-map {
+    aspect-ratio: 1.32;
+  }
+  .atlas-marker.active:before {
+    width: 35px;
+    height: 35px;
+  }
+  .mobile-nav .art-seal {
+    width: 25px;
+    height: 25px;
+  }
+  .field-seal .art-seal {
+    width: 28px;
+    height: 28px;
+  }
+}
+@media (max-width: 365px) {
+  .game-hud {
+    padding-inline: 9px;
+    gap: 5px;
+  }
+  .brand span:not(.guild-mark) {
+    font-size: 17px;
+  }
+  .brand small {
+    font-size: 7px;
+  }
+  .guild-mark {
+    width: 27px;
+    height: 27px;
+    margin: 0 3px;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .header-actions {
+    gap: 5px;
+  }
+  .currency {
+    gap: 3px;
+    padding: 2px 0;
+  }
+  .settings-button {
+    width: 31px;
+    height: 31px;
+  }
+  .atlas-header h1,
+  .atlas-header h2 {
+    font-size: 29px;
+  }
+  .atlas-compass svg {
+    width: 27px;
+    height: 27px;
+  }
+  .atlas-compass > span {
+    display: none;
+  }
+  .lodge-brief {
+    grid-template-columns: minmax(90px, 0.65fr) minmax(0, 1.35fr);
+    padding: 9px;
+    gap: 5px 8px;
+  }
+  .lodge-ident h1 {
+    font-size: 33px;
+  }
+  .party-banners img {
+    width: 24px;
+    height: 31px;
+  }
+  .field-party > svg {
+    display: none;
+  }
+  .atlas-quest h2 {
+    font-size: 22px;
+  }
+}
+.loadout-panel,
+.tree-panel {
+  background: #203e35;
+  color: #f2e4c6;
+  border-color: #826f4f;
+}
+.loadout-panel .section-title h2,
+.tree-panel .section-title h2 {
+  color: #f0e1bb;
+}
+.loadout-panel .section-title .eyebrow,
+.tree-panel .section-title .eyebrow {
+  color: #cfb986;
+}
+.loadout-panel .muted,
+.tree-panel .muted,
+.loadout-panel .helper,
+.tree-panel .legend {
+  color: #c4cfb5;
+}
+.loadout-stats {
+  background: #1b352e;
+  border: 1px solid #82906b;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 8px;
+}
+.loadout-stats .stat {
+  background: #2a4e40;
+  border-color: #8b996d66;
+  color: #f1dfb7;
+  padding: 7px;
+}
+.loadout-stats .stat span {
+  color: #b8c9ad;
+}
+.loadout-stats .stat strong {
+  color: #f3e3be;
+}
+.loadout-stats .stat svg {
+  color: #d4bc7f;
+}
+.stat-row .stat .art-seal {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+.paper-doll {
+  background:
+    radial-gradient(ellipse at center, #83936f55, transparent 67%), #183c32;
+}
+.doll-halo {
+  border: 1px solid #c0b6813b;
+}
+.doll-image {
+  filter: drop-shadow(0 10px 12px #091d1666);
+}
+.inventory-item .inventory-name,
+.item-desc h3,
+.skill-detail h2 {
+  color: #2f493d;
+}
+.inventory-controls .search input,
+.inventory-controls .search svg,
+.icon-button {
+  color: #4b6554;
+}
+.inventory-controls input::placeholder {
+  color: #66785b;
+}
+.item-art img {
+  object-fit: contain;
+}
+.skill-tree {
+  border-color: #81936d;
+}
+.skill-tree > svg path.learned {
+  stroke: #e1b572;
+}
+.skill-node.locked > span {
+  border-color: #647460;
+  color: #9bb29b;
+}
+.skill-node .skill-art {
+  border-radius: 0;
+  border: 0;
+  object-fit: contain;
+  padding: 5px;
+}
+.skill-emblem img {
+  object-fit: contain;
+  padding: 9px;
+}
+.skill-detail .helper,
+.skill-cost span {
+  color: #60725e;
+}
+.skill-detail .text-button {
+  color: #92663c;
+}
+.point-badge b {
+  color: #88623d;
+}
+.legend-dot.learned {
+  background: #d4b16c;
+}
+.legend-dot.available {
+  background: #98b28c;
+}
+.legend-dot.locked {
+  background: #6f886f;
+}
+.item-art.rare {
+  border-bottom: 3px solid #638c89;
+}
+.item-art.epic {
+  border-bottom: 3px solid #9e707a;
+}
+.item-art.uncommon {
+  border-bottom: 3px solid #7e9a6c;
+}
+.item-art.common {
+  border-bottom: 3px solid #a99978;
+}
+.party-grid {
+  gap: 15px;
+  align-items: start;
+}
+.party-card {
+  --standard: #3b5950;
+  background: var(--standard);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 8px 8px 22px;
+  clip-path: polygon(0 0, 100% 0, 100% 96%, 50% 100%, 0 96%);
+  color: #f4e4c5;
+  isolation: isolate;
+}
+.party-card:before {
+  content: "";
+  position: absolute;
+  inset: 4px 4px 9px;
+  border: 1px solid #d7b7797a;
+  clip-path: inherit;
+  pointer-events: none;
+}
+.party-card.role-0 {
+  --standard: #30534c;
+}
+.party-card.role-1 {
+  --standard: #854b38;
+}
+.party-card.role-2 {
+  --standard: #526542;
+}
+.party-card.role-3 {
+  --standard: #3c455e;
+}
+.party-card.in-party {
+  box-shadow: none;
+}
+.party-image {
+  aspect-ratio: 0.86;
+  background:
+    repeating-linear-gradient(100deg, #f2e5cb09 0 1px, transparent 1px 9px),
+    radial-gradient(ellipse at top, #f0ce8f40, transparent 80%);
+  border: 1px solid #d1b57b66;
+  overflow: hidden;
+  position: relative;
+}
+.party-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: drop-shadow(0 5px 12px #172b2455);
+}
+.party-image:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 22px;
+  background: linear-gradient(transparent, var(--standard));
+  pointer-events: none;
+}
+.party-card .badge {
+  background: #e6d4ad;
+  color: #54462e;
+  border: 1px solid #b79862;
+  clip-path: polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 8px 9px;
+  letter-spacing: 0.08em;
+}
+.party-content {
+  padding: 14px 12px 5px;
+  gap: 8px;
+}
+.party-content h2 {
+  color: #fff0cd;
+  font-size: 36px;
+}
+.party-content p {
+  color: #e2d5bb;
+  min-height: 0;
+  font-size: 12px;
+}
+.party-content .role-label {
+  color: #e1c593;
+  font: 700 14px "Barlow Condensed";
+  letter-spacing: 0.08em;
+}
+.party-content .role-label i {
+  background: #ddc184;
+}
+.role-perk {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 700 13px "Barlow Condensed";
+  color: #edce93;
+  padding: 7px 0;
+  border-bottom: 1px solid #e9d8ad33;
+}
+.party-content .progress-copy {
+  color: #d7d7b7;
+}
+.party-content .progress-copy b {
+  color: #f4e3c5;
+}
+.party-content .progress {
+  background: #102b25a3;
+}
+.party-content .button.outline {
+  background: none;
+  color: #f2dfb9;
+  border-color: #ddc69977;
+  box-shadow: none;
+}
+.party-content .button.gold {
+  background: #d1af6c;
+  color: #324137;
+  box-shadow: none;
+  border-color: #e8cb8b;
+}
+.party-content .button.gold:hover:not(:disabled) {
+  background: #e4c582;
+  color: #304138;
+}
+.party-content .button:disabled {
+  opacity: 0.5;
+}
+@media (max-width: 600px) {
+  .party-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .party-card {
+    padding: 5px 5px 16px;
+  }
+  .party-image {
+    aspect-ratio: 0.88;
+  }
+  .party-content {
+    padding: 10px 6px 2px;
+    gap: 5px;
+  }
+  .party-content h2 {
+    font-size: 25px;
+  }
+  .party-content p {
+    font-size: 11px;
+    min-height: 36px;
+  }
+  .party-content .role-label {
+    font-size: 12px;
+  }
+  .party-content .button {
+    font-size: 13px;
+    padding: 6px;
+    gap: 3px;
+    line-height: 1.05;
+  }
+  .party-content .button svg {
+    width: 12px;
+    flex-shrink: 0;
+  }
+  .role-perk {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .role-perk .art-seal {
+    width: 20px;
+    height: 20px;
+  }
+  .loadout-stats .stat .art-seal {
+    width: 20px;
+    height: 20px;
+  }
+  .party-content .progress-copy {
+    font-size: 10px;
+  }
+}
+.atlas-header h1,
+.atlas-header h2 {
+  font-weight: 820;
+  letter-spacing: -0.025em;
+  word-spacing: 0.04em;
+}
+.field-order {
+  scroll-margin-top: 12px;
+}
+.field-order:focus {
+  outline: none;
+}
+.field-action.departing {
+  opacity: 1;
+  background: #865139;
+}
+.field-action.departing:after {
+  height: 3px;
+  background: #efc278;
+  left: 8px;
+  right: auto;
+  animation: departure-progress 1.1s linear both;
+  bottom: 5px;
+}
+@keyframes departure-progress {
+  from {
+    width: 0;
+  }
+  to {
+    width: calc(100% - 16px);
+  }
+}
+.lodge-brief .hero-plate {
+  z-index: 2;
+}
+.party-banners .portrait,
+.profile .portrait {
+  background: #556a53;
+}
+.profile .portrait {
+  border-color: #b99a61;
+}
+.rarity-label.epic {
+  color: #765063;
+}
+.rarity-label.rare {
+  color: #386d64;
+}
+.rarity-label.uncommon {
+  color: #4b7349;
+}
+.rarity-label.common {
+  color: #6c5a42;
+}
+@media (max-width: 600px) {
+  .field-lodge .atlas-map,
+  .expedition-atlas .atlas-map {
+    aspect-ratio: 1.6;
+  }
+  .atlas-header h1,
+  .atlas-header h2 {
+    font-size: 32px;
+  }
+  .atlas-marker {
+    min-height: 44px;
+  }
+  .map-seal {
+    flex-shrink: 0;
+  }
+  .atlas-scale {
+    display: none;
+  }
+  .hero-plate {
+    display: none;
+  }
+  .order-head h2 {
+    letter-spacing: -0.025em;
+  }
+}
+@media (max-width: 365px) {
+  .atlas-header h1,
+  .atlas-header h2 {
+    font-size: 28px;
+  }
+  .marker-label {
+    font-size: 10px;
+  }
+  .atlas-marker .map-seal {
+    width: 29px;
+    height: 29px;
+  }
+  .atlas-marker.active:before {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .field-action.departing:after {
+    animation: none !important;
+  }
+}
