@@ -2,7 +2,7 @@
 
 ![Guildhall RPG companion](cover.jpg)
 
-A dark fantasy RPG companion for managing an original adventurer, assembling a loadout, building skills, tracking quests and recruiting a party.
+A colorful sky-island RPG companion for managing an original adventurer, assembling a loadout, building skills, tracking quests and recruiting a party.
 
 | | |
 |---|---|
@@ -48,13 +48,13 @@ Routes: `/#camp`, `/#loadout`, `/#skills`, `/#quests`, `/#party`. Hash navigatio
 | `src/content.ts` | Items, slots, quests, skill definitions, party data |
 | `src/main.tsx` | Application state, components, interactions |
 | `src/styles.css` | Responsive design, typography, visual tokens and animation |
-| `public/art/` | Original generated character, region, gear, skill and party illustrations, optimized WebP |
+| `public/art/` | Original generated character, region, gear, skill, festival scenery and party illustrations, optimized WebP |
 
 ## Notes
 
 - Fictional game companion with local deterministic demo data; no real game account or online play. The portrait is illustrative (equipping changes stats/slots, not the rendered character costume). Quest completion is simulated.
 - Original artwork was generated for this template, selected and cropped into optimized individual assets; no external game branding or third-party imagery.
-- Inter and Newsreader are OFL fonts bundled by Fontsource. Source code is MIT licensed.
+- Inter and Bricolage Grotesque are OFL fonts bundled by Fontsource. Source code is MIT licensed.
 - Includes no services, API keys or network dependencies after the page is served.
 
 ## QA

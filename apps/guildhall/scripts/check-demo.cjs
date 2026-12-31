@@ -43,7 +43,7 @@ require("node:fs").mkdirSync("output", { recursive: true });
         (n) => document.querySelector("main")?.classList.contains(n),
         name,
       );
-      await p.waitForTimeout(120);
+      await p.waitForTimeout(550);
       const data = await p.evaluate(() => ({
         width: document.documentElement.scrollWidth,
         client: document.documentElement.clientWidth,
@@ -56,6 +56,19 @@ require("node:fs").mkdirSync("output", { recursive: true });
         w + " " + name + " overflow " + JSON.stringify(data),
       );
       assert.equal(data.broken.length, 0);
+      if (name === "loadout") {
+        const centerDelta = await p.locator(".doll-image").evaluate((e) => {
+          const r = e.getBoundingClientRect(),
+            stage = e.parentElement.getBoundingClientRect();
+          return Math.abs(
+            r.left + r.width / 2 - (stage.left + stage.width / 2),
+          );
+        });
+        assert.ok(
+          centerDelta < 2,
+          "Character stage image must be centered at " + w,
+        );
+      }
       if (w === 1440 || w === 390)
         await p.screenshot({
           path: "output/" + engine + "-" + name + "-" + w + ".png",
@@ -65,6 +78,18 @@ require("node:fs").mkdirSync("output", { recursive: true });
     // interaction paths
     await p.evaluate(() => (location.hash = "loadout"));
     await p.waitForFunction(() => document.querySelector("main.loadout"));
+    await p
+      .getByRole("button", { name: "Watchlight", exact: false })
+      .first()
+      .click();
+    assert.match(
+      await p.locator(".inventory-comparison").innerText(),
+      /\+12 power/i,
+    );
+    assert.match(
+      await p.locator(".inventory-comparison").innerText(),
+      /-18 guard/i,
+    );
     if (w >= 1024 && engine === "chromium") {
       await p
         .locator(".inventory-item")

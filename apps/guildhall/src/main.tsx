@@ -48,7 +48,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import "@fontsource-variable/inter";
-import "@fontsource-variable/newsreader";
+import "@fontsource-variable/bricolage-grotesque";
 import "./styles.css";
 import { items, slots, slotNames, quests, members, skills } from "./content";
 import type { Item, Slot, SkillId } from "./content";
@@ -214,7 +214,8 @@ function App() {
     [quest, setQuest] = useState(state.tracked),
     [settings, setSettings] = useState(false),
     [slotFilter, setSlotFilter] = useState<Slot | null>(null),
-    [dragSlot, setDragSlot] = useState<Slot | null>(null);
+    [dragSlot, setDragSlot] = useState<Slot | null>(null),
+    [equipFlash, setEquipFlash] = useState<Slot | null>(null);
   useEffect(() => {
     try {
       localStorage.setItem(KEY, JSON.stringify(state));
@@ -230,6 +231,11 @@ function App() {
     let a = setTimeout(() => setToast(""), 2800);
     return () => clearTimeout(a);
   }, [toast]);
+  useEffect(() => {
+    if (!equipFlash) return;
+    const timer = setTimeout(() => setEquipFlash(null), 650);
+    return () => clearTimeout(timer);
+  }, [equipFlash]);
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -275,6 +281,14 @@ function App() {
     });
     return s;
   }, [state.equipment, state.unlocked]);
+  const comparison = (() => {
+    if (!item.slot || !item.stat || equipped.includes(item.id)) return [];
+    const current = items.find((i) => i.id === state.equipment[item.slot!]);
+    const deltas: Record<string, number> = { [item.stat]: item.value };
+    if (current?.stat)
+      deltas[current.stat] = (deltas[current.stat] ?? 0) - current.value;
+    return Object.entries(deltas).filter(([, delta]) => delta !== 0);
+  })();
   function equip(id: string, slot?: Slot) {
     const i = items.find((x) => x.id === id);
     if (!i?.slot || (slot && i.slot !== slot)) {
@@ -284,6 +298,7 @@ function App() {
     setState((v) => ({ ...v, equipment: { ...v.equipment, [i.slot!]: id } }));
     setSelected(id);
     setSlotFilter(null);
+    setEquipFlash(i.slot);
     setToast(i.name + " equipped");
   }
   function unequip(i: Item) {
@@ -420,6 +435,7 @@ function App() {
           "gear-slot " +
           (slotFilter === s ? "is-selected " : "") +
           (dragSlot === s ? "drop-ready " : "") +
+          (equipFlash === s ? "recently-equipped " : "") +
           (i ? "filled" : "")
         }
         onClick={() => {
@@ -487,7 +503,7 @@ function App() {
   }
   return (
     <div className="app">
-      <aside className="sidebar">
+      <header className="game-hud">
         <button
           className="brand"
           onClick={() => navigate("camp")}
@@ -495,11 +511,10 @@ function App() {
         >
           <img src={import.meta.env.BASE_URL + "mark.svg"} alt="" />
           <span>
-            guildhall<small>THE ASHEN MARCHES</small>
+            GUILDHALL<small>THE ASHEN MARCHES</small>
           </span>
         </button>
-        <div className="nav-label">ADVENTURE</div>
-        <nav aria-label="Main navigation">
+        <nav className="game-tabs" aria-label="Main navigation">
           {pages.map((p) => (
             <button
               key={p.id}
@@ -507,193 +522,198 @@ function App() {
               onClick={() => navigate(p.id)}
               aria-current={p.id === page ? "page" : undefined}
             >
-              <Glyph icon={p.icon} />
+              <Glyph icon={p.icon} size={19} />
               <span>{p.name}</span>
               {p.id === "skills" && state.skillPoints > 0 && (
                 <span className="nav-count">{state.skillPoints}</span>
               )}
-              {p.id === page && (
-                <ChevronRight size={15} className="nav-chevron" />
-              )}
             </button>
           ))}
         </nav>
-        <div className="sidebar-bottom">
-          <div className="sidebar-region">
-            <div className="region-icon">
-              <Flame size={21} />
-            </div>
+        <div className="header-actions">
+          <span className="currency" title="Gold">
+            <Coins size={18} />
+            <b>{fmt(state.gold)}</b>
+          </span>
+          <button
+            className="profile"
+            aria-label="Arven, open loadout"
+            onClick={() => navigate("loadout")}
+          >
+            <Portrait index={0} name="" />
             <span>
-              Emberwatch<small>Safe zone · Camp</small>
+              Arven<small>Lv. {level}</small>
             </span>
-          </div>
-          <button className="nav-link muted" onClick={() => setSettings(true)}>
-            <Glyph icon={Settings2} /> <span>Preferences</span>
           </button>
-          <div className="build-label">
-            <i /> Local adventure
-          </div>
+          <button
+            className="settings-button"
+            onClick={() => setSettings(true)}
+            aria-label="Preferences"
+          >
+            <Settings2 size={20} />
+          </button>
         </div>
-      </aside>
+      </header>
       <div className="workspace">
-        <header className="topbar">
-          <div className="breadcrumb">
-            <span>Adventure</span>
-            <ChevronRight size={15} />
-            <strong>{pages.find((p) => p.id === page)?.name}</strong>
-          </div>
-          <div className="mobile-brand">
-            <img src={import.meta.env.BASE_URL + "mark.svg"} alt="" />
-            <strong>guildhall</strong>
-          </div>
-          <div className="header-actions">
-            <span className="currency" title="Gold">
-              <Coins size={19} />
-              <b>{fmt(state.gold)}</b>
-            </span>
-            <div className="divider" />
-            <button
-              className="profile"
-              aria-label="Arven, open loadout"
-              onClick={() => navigate("loadout")}
-            >
-              <Portrait index={0} name="" />
-              <span>
-                Arven<small>Level {level}</small>
-              </span>
-              <ChevronDown size={15} />
-            </button>
-            <button
-              className="mobile-settings"
-              onClick={() => setSettings(true)}
-              aria-label="Preferences"
-            >
-              <Settings2 size={20} />
-            </button>
-          </div>
-        </header>
         <main className={"main " + page}>
           {page === "camp" && (
             <>
-              <div className="page-heading">
+              <div className="camp-location">
+                <span className="location-medal">
+                  <Flame size={20} />
+                </span>
                 <div>
-                  <span className="eyebrow">
-                    <i /> Season I · The northern watch
-                  </span>
-                  <h1>Back at the guild, Arven.</h1>
-                  <p>Take a breath. The Marches can wait a moment.</p>
+                  <b>Emberwatch</b>
+                  <small>Safe zone · Lantern Festival</small>
                 </div>
                 <button
                   className="button ghost"
                   onClick={() => navigate("quests")}
                 >
-                  <MapIcon size={17} /> World map <ArrowRight size={15} />
+                  <MapIcon size={17} /> World map
                 </button>
               </div>
-              <div className="camp-grid">
-                <section className="hero-card">
-                  <img
-                    className="hero-art"
-                    src={art("character")}
-                    alt="Arven, a silver-haired warden in weathered armor"
-                  />
-                  <div className="hero-glow" />
-                  <div className="hero-copy">
-                    <span className="badge">
-                      <Crown size={14} /> THE VANGUARD
+              <section className="camp-stage">
+                <img
+                  className="camp-scenery"
+                  src={art("camp")}
+                  alt="A colorful mountain guild during the lantern festival"
+                />
+                <div className="stage-shade" />
+                <div className="camp-title">
+                  <span className="season-ticket">
+                    <span className="season-star">✦</span> SEASON 01{" "}
+                    <span> / </span> THE NORTHERN WATCH
+                  </span>
+                  <h1>
+                    Ready, <span>Arven?</span>
+                  </h1>
+                  <p>The Marches are yours to explore.</p>
+                  <div className="hero-ident">
+                    <span className="level-crest">
+                      <small>LV</small>
+                      <b>{level}</b>
                     </span>
-                    <span className="hero-level">LEVEL {level}</span>
-                    <h2>
-                      Arven
-                      <br />
-                      <em>of Emberwatch</em>
-                    </h2>
-                    <p>Warden of the northern gate</p>
-                    <div className="xp">
-                      <div className="progress-copy">
-                        <span>Experience</span>
-                        <b>{levelXP} / 1,200 XP</b>
-                      </div>
-                      <Bar value={levelXP} max={1200} />
+                    <div>
+                      <strong>Arven</strong>
+                      <span>
+                        <Swords size={15} /> Vanguard
+                      </span>
                     </div>
+                  </div>
+                  <div className="hero-meter">
+                    <div className="progress-copy">
+                      <span>EXP</span>
+                      <b>{levelXP} / 1,200</b>
+                    </div>
+                    <Bar value={levelXP} max={1200} />
+                  </div>
+                  <div className="hero-meter">
+                    <div className="progress-copy">
+                      <span>
+                        <Heart size={13} /> HP
+                      </span>
+                      <b>{state.health} / 100</b>
+                    </div>
+                    <Bar value={state.health} className="health" />
+                  </div>
+                  <div className="stage-actions">
                     <button
                       className="button gold"
                       onClick={() => navigate("loadout")}
                     >
-                      Manage loadout <ArrowRight size={17} />
+                      <Backpack size={19} /> Manage loadout
+                    </button>
+                    <button
+                      className="mini-button heal-chip"
+                      disabled={state.health === 100 || state.tonics === 0}
+                      onClick={useTonic}
+                      title="Use an amber tonic"
+                    >
+                      <img src={art("item-5")} alt="" />
+                      Heal <small>×{state.tonics}</small>
                     </button>
                   </div>
-                </section>
-                <section className="panel quest-panel">
-                  <div className="quest-landscape">
-                    <img
-                      src={art(tracked.id === "beacon" ? "beacon" : "world")}
-                      alt={
-                        tracked.id === "beacon"
-                          ? "The northern watchtower at dusk"
-                          : "Illustrated map of the Ashen Marches"
-                      }
-                    />
-                    <span className="badge quest-badge">
-                      <Flag size={13} /> TRACKED QUEST
-                    </span>
-                    <div className="region-tag">
-                      <MapPin size={13} /> {tracked.region}
-                    </div>
+                </div>
+                <div className="stage-hero">
+                  <div className="stage-ring" />
+                  <img
+                    className="hero-art"
+                    src={art("character")}
+                    alt="Arven, silver-haired vanguard"
+                  />
+                  <span className="stage-character-label">
+                    VANGUARD <span>01</span>
+                  </span>
+                </div>
+                <div className="quest-ticket">
+                  <div className="ticket-top">
+                    <Flag size={17} />
+                    <span>ACTIVE QUEST</span>
+                    <span className="ticket-dot" />
                   </div>
-                  <div className="quest-inner">
+                  <div className="quest-preview">
+                    <img src={art("world")} alt="Map of the Ashen Marches" />
+                    <span>
+                      <MapPin size={13} />
+                      {tracked.region}
+                    </span>
+                  </div>
+                  <div className="ticket-body">
                     <span className="eyebrow">
                       {tracked.kind} · LVL {tracked.level}
                     </span>
                     <h2>{tracked.title}</h2>
                     <p>{tracked.description}</p>
-                    {questProgress(tracked)}
+                    <div className="quest-chips" aria-label="Objectives">
+                      {tracked.steps.map((step, i) => (
+                        <span
+                          key={step}
+                          className={
+                            i < (state.questSteps[tracked.id] ?? 0)
+                              ? "done"
+                              : ""
+                          }
+                        >
+                          {i < (state.questSteps[tracked.id] ?? 0) ? (
+                            <Check size={14} />
+                          ) : (
+                            <Flag size={13} />
+                          )}
+                        </span>
+                      ))}
+                      <b>
+                        {state.questSteps[tracked.id] ?? 0}/
+                        {tracked.steps.length}
+                      </b>
+                    </div>
+                    <div className="ticket-reward">
+                      <Coins size={17} /> <b>{tracked.reward}</b>
+                      <small>gold reward</small>
+                    </div>
                     <button
-                      className="button outline"
+                      className="button blue full"
                       onClick={() => {
                         setQuest(tracked.id);
                         navigate("quests");
                       }}
                     >
-                      Open quest journal <ArrowRight size={16} />
+                      View quest <ChevronRight size={17} />
                     </button>
                   </div>
-                </section>
-              </div>
-              <div className="status-strip">
-                <div className="health-status">
-                  <span className="health-icon">
-                    <Heart size={20} />
-                  </span>
-                  <div>
-                    <div className="progress-copy">
-                      <span>Health</span>
-                      <b>{state.health} / 100</b>
-                    </div>
-                    <Bar value={state.health} className="health" />
-                  </div>
-                  <button
-                    className="mini-button"
-                    disabled={state.health === 100 || state.tonics === 0}
-                    onClick={useTonic}
-                    title="Use an amber tonic"
-                  >
-                    Heal <Plus size={13} />
-                  </button>
                 </div>
-                {statRows()}
-              </div>
-              <div className="camp-bottom">
-                <section className="panel stash">
+              </section>
+              <div className="camp-lower">
+                <section className="game-sheet stash">
                   <SectionTitle
-                    eyebrow="READY FOR THE ROAD"
-                    title="Your stash"
+                    eyebrow="GEAR & LOOT"
+                    title="Your bag"
                     right={
                       <button
                         className="text-button"
                         onClick={() => navigate("loadout")}
                       >
-                        View inventory <ArrowRight size={15} />
+                        Inventory <ChevronRight size={16} />
                       </button>
                     }
                   />
@@ -718,6 +738,8 @@ function App() {
                           onClick={() => {
                             setSelected(i.id);
                             setSlotFilter(null);
+                            setFilter("All");
+                            setQuery("");
                             navigate("loadout");
                           }}
                         >
@@ -728,35 +750,49 @@ function App() {
                       ))}
                   </div>
                 </section>
-                <section className="panel party-short">
+                <section className="game-sheet party-short">
                   <SectionTitle
-                    eyebrow="NOT ALONE"
+                    eyebrow="FORMATION"
                     title="Your party"
                     right={
                       <button
                         className="text-button"
                         onClick={() => navigate("party")}
                       >
-                        Manage <ArrowRight size={15} />
+                        Manage <ChevronRight size={16} />
                       </button>
                     }
                   />
-                  <div className="party-mini">
+                  <div className="party-roster">
                     {members
                       .filter((m) => state.party.includes(m.id))
                       .map((m) => (
-                        <div key={m.id}>
+                        <button
+                          key={m.id}
+                          className={"roster-card role-" + m.portrait}
+                          onClick={() => navigate("party")}
+                        >
                           <Portrait index={m.portrait} name={m.name} />
-                          <div>
-                            <b>{m.name}</b>
-                            <small>{m.role}</small>
-                          </div>
-                          <span className="online-dot" />
-                        </div>
+                          <span>
+                            {m.name}
+                            <small>
+                              Lv. {m.id === "arven" ? level : m.level}
+                            </small>
+                          </span>
+                        </button>
                       ))}
-                    <div className="party-caption">
-                      {state.party.length} of 4 members ready
-                    </div>
+                    {state.party.length < 4 && (
+                      <button
+                        className="roster-empty"
+                        onClick={() => navigate("party")}
+                      >
+                        <Plus size={24} />
+                        <span>Invite</span>
+                      </button>
+                    )}
+                  </div>
+                  <div className="party-caption">
+                    <Users size={14} /> {state.party.length} / 4 members
                   </div>
                 </section>
               </div>
@@ -766,11 +802,9 @@ function App() {
             <>
               <div className="page-heading">
                 <div>
-                  <span className="eyebrow">YOUR CHARACTER</span>
-                  <h1>Built for the road.</h1>
-                  <p>
-                    Find your balance between strength, defense and agility.
-                  </p>
+                  <span className="eyebrow">CHARACTER / VANGUARD</span>
+                  <h1>Loadout</h1>
+                  <p>Equip and compare your gear.</p>
                 </div>
                 <button
                   className="button ghost"
@@ -791,6 +825,8 @@ function App() {
                     }
                   />
                   <div className="paper-doll">
+                    <div className="doll-halo" />
+                    <div className="doll-platform" />
                     <img
                       className="doll-image"
                       src={art("character")}
@@ -809,7 +845,7 @@ function App() {
                     Equip.
                   </p>
                 </section>
-                <section className="panel inventory-panel">
+                <section className="panel inventory-panel" id="inventory">
                   <SectionTitle
                     title="Inventory"
                     right={
@@ -876,10 +912,29 @@ function App() {
                           </span>
                           <h3>{item.name}</h3>
                           <p>{item.description}</p>
-                          {item.stat && (
-                            <span className="item-bonus">
-                              +{item.value} {item.stat}
-                            </span>
+                          {item.stat &&
+                            (comparison.length === 0 ||
+                              (item.slot && state.equipment[item.slot])) && (
+                              <span className="item-bonus">
+                                +{item.value} {item.stat}
+                              </span>
+                            )}
+                          {comparison.length > 0 && (
+                            <div
+                              className="inventory-comparison"
+                              aria-label="Equipping preview"
+                            >
+                              On equip:{" "}
+                              {comparison.map(([stat, delta]) => (
+                                <span
+                                  key={stat}
+                                  className={delta < 0 ? "down" : ""}
+                                >
+                                  {delta > 0 ? "+" : ""}
+                                  {delta} {stat}
+                                </span>
+                              ))}
+                            </div>
                           )}
                         </div>
                       </div>
@@ -924,11 +979,9 @@ function App() {
             <>
               <div className="page-heading">
                 <div>
-                  <span className="eyebrow">YOUR PATH</span>
-                  <h1>Every choice leaves a mark.</h1>
-                  <p>
-                    Grow your warden through the paths of valor and resolve.
-                  </p>
+                  <span className="eyebrow">CHARACTER / PROGRESSION</span>
+                  <h1>Masteries</h1>
+                  <p>Spend mastery points to unlock your path.</p>
                 </div>
                 <div className="point-badge">
                   <Sparkles size={20} />
@@ -962,24 +1015,7 @@ function App() {
                           return (
                             <path
                               key={s.id}
-                              d={
-                                "M" +
-                                p.x +
-                                " " +
-                                p.y +
-                                " L" +
-                                p.x +
-                                " " +
-                                (p.y + s.y) / 2 +
-                                " L" +
-                                s.x +
-                                " " +
-                                (p.y + s.y) / 2 +
-                                " L" +
-                                s.x +
-                                " " +
-                                s.y
-                              }
+                              d={`M${p.x} ${p.y} C${p.x} ${(p.y + s.y) / 2} ${s.x} ${(p.y + s.y) / 2} ${s.x} ${s.y}`}
                               className={
                                 state.unlocked.includes(s.id) ? "learned" : ""
                               }
@@ -1124,7 +1160,7 @@ function App() {
               <div className="page-heading">
                 <div>
                   <span className="eyebrow">THE ASHEN MARCHES</span>
-                  <h1>Where will the road lead?</h1>
+                  <h1>Quest journal</h1>
                   <p>
                     Follow a quest, explore the map, and collect your rewards.
                   </p>
@@ -1273,7 +1309,7 @@ function App() {
               <div className="page-heading">
                 <div>
                   <span className="eyebrow">YOUR FELLOWSHIP</span>
-                  <h1>Stronger together.</h1>
+                  <h1>Party formation</h1>
                   <p>Choose the adventurers you want at your side.</p>
                 </div>
                 <div className="point-badge">
@@ -1287,8 +1323,8 @@ function App() {
               <div className="party-banner">
                 <div>
                   <span className="eyebrow">THE NORTHERN WATCH</span>
-                  <h2>Make every slot count.</h2>
-                  <p>Balance your team with defense, damage and magic.</p>
+                  <h2>Northern Watch</h2>
+                  <p>Balance your party with four distinct roles.</p>
                 </div>
                 <div className="party-banner-avatars">
                   {members
@@ -1304,7 +1340,10 @@ function App() {
                   return (
                     <article
                       className={
-                        "panel party-card " + (inParty ? "in-party" : "")
+                        "panel party-card role-" +
+                        m.portrait +
+                        " " +
+                        (inParty ? "in-party" : "")
                       }
                       key={m.id}
                     >
@@ -1319,8 +1358,9 @@ function App() {
                         </span>
                       </div>
                       <div className="party-content">
-                        <span className="eyebrow">
-                          LEVEL {m.id === "arven" ? level : m.level} · {m.role}
+                        <span className="role-label">
+                          {m.role} <i /> Lv.{" "}
+                          {m.id === "arven" ? level : m.level}
                         </span>
                         <h2>{m.name}</h2>
                         <p>{m.detail}</p>
@@ -1390,9 +1430,31 @@ function App() {
         ))}
       </nav>
       {toast && (
-        <div className="toast" role="status">
-          <CircleCheck size={19} />
-          <span>{toast}</span>
+        <div
+          className={
+            "toast " +
+            (toast.startsWith("Reward claimed") ? "reward-toast" : "")
+          }
+          role="status"
+        >
+          {toast.startsWith("Reward claimed") ? (
+            <>
+              <div className="reward-medallion">
+                <Coins size={23} />
+              </div>
+              <div>
+                <b>Quest reward!</b>
+                <small>
+                  {toast.split("·")[1]?.trim()} · +180 XP · +1 skill point
+                </small>
+              </div>
+            </>
+          ) : (
+            <>
+              <CircleCheck size={19} />
+              <span>{toast}</span>
+            </>
+          )}
           <button onClick={() => setToast("")} aria-label="Dismiss message">
             <X size={16} />
           </button>

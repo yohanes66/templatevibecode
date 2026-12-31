@@ -172,8 +172,8 @@ export const quests = [
       "Relight the beacon",
     ],
     reward: 240,
-    x: 55,
-    y: 27,
+    x: 57,
+    y: 22,
   },
   {
     id: "forest",
@@ -189,8 +189,8 @@ export const quests = [
       "Return to the herbalist",
     ],
     reward: 120,
-    x: 26,
-    y: 49,
+    x: 25,
+    y: 35,
   },
   {
     id: "ruins",
@@ -201,8 +201,8 @@ export const quests = [
     description: "Explore the ruined keep and recover its lost seal.",
     steps: ["Enter the old keep", "Unlock the inner gate", "Recover the seal"],
     reward: 320,
-    x: 77,
-    y: 51,
+    x: 79,
+    y: 47,
   },
   {
     id: "harbor",
@@ -217,8 +217,8 @@ export const quests = [
       "Deliver the letter",
     ],
     reward: 80,
-    x: 29,
-    y: 78,
+    x: 27,
+    y: 73,
   },
 ];
 export const members = [
@@ -266,7 +266,7 @@ export const skills = [
     desc: "The foundation of every warden. +5 power.",
     cost: 0,
     x: 50,
-    y: 10,
+    y: 14,
     parent: null,
   },
   {

@@ -10,8 +10,8 @@
     "qa": "node scripts/check-demo.cjs"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "6.0.2",
     "@fontsource-variable/inter": "6.0.1",
-    "@fontsource-variable/newsreader": "^5.2.10",
     "lucide-react": "1.96.0",
     "react": "19.2.6",
     "react-dom": "19.2.6"

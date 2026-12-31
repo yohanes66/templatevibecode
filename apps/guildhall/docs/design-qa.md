@@ -2,12 +2,14 @@
 
 ## Visual direction
 
-Guildhall is an original dark-fantasy companion, rather than a corporate dashboard reskinned as a game. A portrait-driven camp, item paintings, custom skill paintings, cartographic map, and fellowship portraits share pine, ink and bronze tones. Newsreader is reserved for character, world and section titles; Inter handles functional text.
+V2 is built around a vibrant, immersive JRPG companion experience. It intentionally replaces V1’s dark dashboard shell with a top game HUD and slanted active tabs, full-width festival scenery, a cutout character stage, colored gear rarity, constellation masteries, a floating-island map, illustrated quest ticket and role-colored party portraits. A bright warm paper/blue palette supports bold game art without adding gratuitous glow or decoration. Bricolage Grotesque handles headings; Inter handles functional UI.
 
-- Art is generated and reviewed for consistency, then cropped to individual items/skills and compressed to WebP. Full character faces and feet are visible in the loadout; overview crops retain the face. The tracked beacon quest has a dedicated location illustration.
-- Desktop sidebar collapses to an icon rail on tablets and a bottom tab bar on phones. Dense two-column layouts become single-column; narrow quest cards and skill nodes adapt without horizontal page overflow.
-- Equipment has meaningful rarity and selected/equipped states; mobile uses selection + Equip rather than relying on hovering or native HTML drag. Native desktop drag is an additional path.
-- All controls use semantic buttons; focus outlines, labels, reduced-motion rules and a visible status message are included.
+References reviewed for interaction patterns: Genshin Impact Character Archive (character-centered showcase), Granblue Fantasy: Relink (branching mastery and varied gameplay interfaces), Guild Wars 2 Hero Panel (equipment and stats), Enka.Network and Prydwen (dense character build information). These informed the structure; assets and art direction are original.
+
+- Original regenerated asset set: character cutout, sky-town scene, world map, four portraits, twelve item renders and eight skill icons (all individually optimized as WebP).
+- Gear tiles use rarity color, visible equipped/selected states and stat comparison on selecting an unequipped compatible item. Equip triggers a short focused slot flash; reward claim has a distinct nonblocking reward toast.
+- Desktop top HUD adapts to a bottom game tab bar on tablets/phones; character art and equipment remain visible.
+- Keyboard, reduced motion, local state, and tap-to-equip alternative to native desktop drag remain supported.
 
 ## Regression
 
