@@ -23,7 +23,7 @@ Each template is a **standalone app** in `apps/` with its own dependencies, font
 </tr>
 <tr>
 <td width="50%"><a href="https://pagesandparts.web.id/previews/tunas"><img src="apps/tunas-lms/cover.jpg" alt="Tunas Learning Adventure" /></a><br /><b>Tunas</b> · <a href="apps/tunas-lms">apps/tunas-lms</a></td>
-<td width="50%"></td>
+<td width="50%"><a href="apps/guildhall"><img src="apps/guildhall/cover.jpg" alt="Guildhall RPG companion"/></a><br /><b>Guildhall</b> · <a href="apps/guildhall">apps/guildhall</a></td>
 </tr>
 </table>
 
@@ -36,6 +36,7 @@ Each template is a **standalone app** in `apps/` with its own dependencies, font
 | Mira | AI dating coach landing page with GSAP motion and an interactive app demo | [yohanesnickmiradating.vercel.app](https://yohanesnickmiradating.vercel.app) | [`apps/mira-dating`](apps/mira-dating) |
 | Grove HR | HRIS dashboard with working people, leave, attendance, payroll, documents and settings | [Pages & Parts live demo](https://pagesandparts.web.id/previews/grove-hris) | [`apps/grove-hris`](apps/grove-hris) |
 | Tunas | Playful elementary learning app with original mascot, lessons, interactive quizzes, progress and rewards | [Pages & Parts live demo](https://pagesandparts.web.id/previews/tunas) | [`apps/tunas-lms`](apps/tunas-lms) |
+| Guildhall | Fantasy RPG companion with a character loadout, skill tree, quest map and fellowship | Review pending | [`apps/guildhall`](apps/guildhall) |
 
 Each template's README covers its stack, local port, design resources, and where to edit content. The full showcase lives on my portfolio: [yohanesnick.site/work](https://yohanesnick.site/work) (Vibe Code section).
 
@@ -83,7 +84,8 @@ templatevibecode/
 │   ├── sorrel-studio/
 │   ├── mira-dating/
 │   ├── grove-hris/
-│   └── tunas-lms/
+│   ├── tunas-lms/
+│   └── guildhall/
 │
 ├── docs/
 │   ├── ADD_NEW_PROJECT.md    # How to add a new template
@@ -126,6 +128,7 @@ All templates deploy from this one GitHub repo. Each Vercel project uses a diffe
 | `mira-dating` | `apps/mira-dating` |
 | `grove-hris` (Vercel-ready) | `apps/grove-hris` |
 | `tunas-lms` (Vercel-ready) | `apps/tunas-lms` |
+| `guildhall` (Vercel-ready) | `apps/guildhall` |
 
 Pushing to `main` deploys to production. Don't move or rename an app folder without updating its Root Directory in Vercel. Setup details: [`docs/VERCEL_SETUP.md`](docs/VERCEL_SETUP.md).
 

@@ -1,0 +1,27 @@
+{
+  "name": "guildhall",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 3800 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 3800 --strictPort",
+    "qa": "node scripts/check-demo.cjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.1",
+    "@fontsource-variable/newsreader": "^5.2.10",
+    "lucide-react": "1.96.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.1.1",
+    "playwright": "^1.62.1",
+    "typescript": "5.7.3",
+    "vite": "8.3.2"
+  }
+}
