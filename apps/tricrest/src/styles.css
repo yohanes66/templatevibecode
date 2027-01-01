@@ -119,6 +119,7 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .select .slants { width: 100%; height: 100%; border-radius: 0; box-shadow: none; font-size: clamp(12px, min(3.2vw, 2.9svh), 30px); }
 .select .slants img { bottom: 27%; height: auto; width: min(118%, 62svh); }
 .select .slants button[aria-expanded="true"] img { scale: 1.16; }
+@media (hover: hover) { .select .slants button:not([aria-expanded="true"]):hover img { scale: 1.04; filter: none; } }
 .select .slants-tag { bottom: 9.2em; }
 /* Every panel wears the pattern of the fighter's house instead of the one of the part. */
 .select .slants-back::before { opacity: 1; background: radial-gradient(circle at 50% 45%, rgb(255 255 255 / 0.75), transparent 62%), var(--house) 50% 0 / 15em !important; mask: none; }

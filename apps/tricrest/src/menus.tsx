@@ -57,7 +57,7 @@ export function Select({ onPick, onBack }: { onPick: (id: HeroId) => void; onBac
   return (
     <main className="select" style={Object.fromEntries(playable.map((id, i) => [`--house-${i + 1}`, `url("${art.pattern(id)}")`]))}>
       <Part slug="slant-panels">
-        <SlantPanels label="Choose your fighter" grow={1.7} slant={6} onOpen={(i) => { sfx("whoosh", 0.6); setOn(playable[i]); }}
+        <SlantPanels label="Choose your fighter" hover={false} grow={1.7} slant={6} onOpen={(i) => { sfx("whoosh", 0.6); setOn(playable[i]); }}
           panels={playable.map((id) => ({ name: heroes[id].name, role: heroes[id].role, note: heroes[id].note, image: art.fighter(id, id === on ? "win" : "stance"), ...looks[id] }))} />
       </Part>
       <header><button type="button" className="round" aria-label="Back to the menu" onClick={() => { sfx("press"); onBack(); }}><ArrowLeft /></button><h1>Choose your fighter</h1></header>
@@ -71,7 +71,7 @@ export function Select({ onPick, onBack }: { onPick: (id: HeroId) => void; onBac
             </div>
             <Part slug="festive-button"><FestiveButton onClick={() => { sfx("press"); onPick(h.id); }}>Fight as {h.name}</FestiveButton></Part>
           </>
-        ) : <p className="select-hint">Three fighters, three ways to win. Point at one.</p>}
+        ) : <p className="select-hint">Three fighters, three ways to win. Pick one.</p>}
       </footer>
     </main>
   );
