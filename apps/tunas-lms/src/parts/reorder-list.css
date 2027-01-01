@@ -1,0 +1,36 @@
+.reorder { --row: 3.9em; width: 20em; }
+.reorder ul { position: relative; height: calc(var(--rows) * var(--row)); margin: 0; padding: 0; list-style: none; }
+.reorder li {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--row);
+  transform: translateY(calc(var(--at) * 100% + var(--drag)));
+  transition: transform 0.45s cubic-bezier(0.25, 1.25, 0.4, 1), z-index 0.45s step-end;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.reorder li[data-held] { z-index: 2; transition: none; cursor: grabbing; }
+.reorder li > div {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  height: 3.4em;
+  padding: 0 0.7em 0 0.8em;
+  border-radius: 1.1em;
+  background: #fff;
+  color: #0c0d1c;
+  font-weight: 600;
+  box-shadow: 0 0.3em 0.9em rgb(12 13 28 / 0.1);
+  transition: scale 0.35s cubic-bezier(0.3, 1.8, 0.5, 1), rotate 0.35s cubic-bezier(0.3, 1.8, 0.5, 1), box-shadow 0.25s;
+}
+.reorder li[data-held] > div { scale: var(--lift); rotate: var(--turn); box-shadow: 0 1.4em 2.6em rgb(12 13 28 / 0.28); }
+.reorder i { display: grid; place-items: center; width: 2.1em; height: 2.1em; border-radius: 0.7em; }
+.reorder button { display: grid; place-items: center; width: 2.2em; height: 2.2em; margin-left: auto; padding: 0; border: 0; border-radius: 0.7em; background: none; color: #5a5b6e; cursor: inherit; }
+.reorder button:focus-visible { outline: 3px solid #2b3bff; }
+.reorder svg { width: 1.3em; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.reorder-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: reduce) {
+  .reorder li, .reorder li > div { transition: none; }
+  .reorder { --lift: 1 !important; --turn: 0deg !important; }
+}

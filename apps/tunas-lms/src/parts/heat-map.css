@@ -1,0 +1,19 @@
+.heat { width: 26em; padding: 1.3em 1.4em 1.1em; border-radius: 1.6em; background: #fff; color: #0c0d1c; box-shadow: 0 1.2em 2.6em rgb(12 13 28 / 0.16); }
+.heat, .heat * { box-sizing: border-box; }
+.heat-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.9em; color: #5a5b6e; }
+.heat-head b { color: #0c0d1c; font-size: 1.35em; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.heat-days { display: grid; grid: repeat(7, 1fr) / auto-flow 1fr; aspect-ratio: var(--weeks) / 7; border-radius: 0.3em; outline: 0; touch-action: pan-y; cursor: crosshair; }
+.heat-days:focus-visible { outline: 0.15em solid #2b3bff; outline-offset: 0.4em; }
+.heat i { background: #eceef5; border-radius: 28%; }
+.heat i[data-level="1"] { background: #cfd4ff; }
+.heat i[data-level="2"] { background: #949eff; }
+.heat i[data-level="3"] { background: #5866ff; }
+.heat i[data-level="4"] { background: #2b3bff; }
+/* New numbers arrive week by week. The growing around the pointer has no delay. */
+.heat-days i { position: relative; margin: 9%; transition: background-color 0.45s calc(var(--week) * var(--step)), scale 0.28s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.heat-days i[data-at] { box-shadow: 0 0 0 0.14em #fff, 0 0 0 0.28em #0c0d1c; }
+.heat-foot { display: flex; justify-content: flex-end; align-items: center; gap: 0.3em; margin-top: 0.9em; color: #5a5b6e; font-size: 0.86em; }
+.heat-foot i { width: 0.9em; height: 0.9em; }
+.heat-foot i:first-of-type { margin-left: 0.4em; }
+.heat-foot i:last-of-type { margin-right: 0.4em; }
+@media (prefers-reduced-motion: reduce) { .heat-days i { transition: none; } }

@@ -1,17 +1,26 @@
 # Tunas design and QA
 
-## Art direction
+## Direction
 
-Original explorer Piko with six expressive poses, cohesive matte-clay object art, a cool paper-like canvas, custom wordmark, cobalt controls and amber primary hero action, subject-specific accent hues, and hand-drawn faceted XP and star tokens with illustrated navigation. Generated illustrations were extracted from complete connected alpha silhouettes (including star tip and separated accents), with transparent safety padding, then optimized as WebP sprites. Piko is not based on an existing branded mascot. The Indonesian UI uses Bricolage Grotesque for headlines and Nunito for body text, readable type, substantial hit targets, clear selection and feedback, and no punitive countdown or heart-loss mechanics.
+- One clay world: Piko, scenes, patterns, treasures and even the menu icons share the same material. Each subject has its own colour, scene and pattern, and the lesson keeps them.
+- The path is the home screen. Home, map, missions and collection used to be four screens with the same things, now there are three: learn, rewards, profile.
+- Same behaviour, own shapes: the gallery components are a starting point and are redrawn in the material of this world.
+- Festive on purpose: patterns, bunting, rays and confetti. The loud moments come after an answer, a finished level and a chest, never while a child is thinking.
+- Kind to mistakes: retry first, explain after, no hearts and no countdown.
 
-## Motion
+## Checked
 
-Idle breathing, pose changes, a selectable mascot greeting, active path halo, pressed controls, progress bars, question transitions, count-piece entry, matching/ordering, feedback, celebration, reward claim and theme change. CSS transforms prioritize low-cost animation; reduced-motion settings and system preferences disable decorative animations and stagger delays. No music or protected sounds.
+Built app, Chromium, 1440 × 900, 900 × 1000 and 390 × 844, light and dark, no console errors and no sideways scrolling.
 
-## Quality checks
+- Six levels played to the end, with every kind of question, wrong answers once and twice, and the numbers on the result compared with the stored progress.
+- Chest, treasures, bag, missions, streak and levels. Locked levels and old links lead back to the path.
+- Dragging a card, dragging a row, a wrong pair, leaving and coming back in the middle of a level.
+- Keyboard only: start, choose, check, continue.
+- Name, theme, less motion, hold to start over, and the labels of the components.
+- `npm run check` for the content.
+- Safari's engine (WebKit): the same six levels.
 
-- Standalone dependency install and production TypeScript/Vite build.
-- Home, Explore, Lessons, Missions, Collection, Profile at 320, 360, 393, 768 and 1440 px in both themes.
-- Choice, matching and order questions; correct/wrong feedback, hints, unlocks, repeat, points, badges, reward claims, profile editing, theme/motion preferences, and persistence, interrupted lesson recovery, and reset.
-- Native touch/keyboard-friendly controls and dialog focus management. Generated illustrations are fitted without truncating their silhouettes.
-- No network services or real student information; production deployment is static. Vite reports a size warning for the single entry because original WebP sprites are embedded to keep the gallery preview cache-safe; assets are optimized.
+## Not checked
+
+- A real phone or tablet, and a screen reader read aloud.
+- Children. The questions and words deserve a test with the age they are meant for.

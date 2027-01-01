@@ -1,0 +1,64 @@
+.deck { display: grid; justify-items: center; gap: 3.4em; width: 15em; }
+.deck-stack { position: relative; width: 100%; aspect-ratio: 6 / 7; }
+.deck-card {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1.4em;
+  background: #0c0d1c;
+  color: #fff;
+  box-shadow: 0 1.2em 2.4em rgb(12 13 28 / 0.22);
+  translate: 0 calc(var(--depth) * 1.5em);
+  scale: calc(1 - var(--depth) * 0.07);
+  transition: transform 0.42s cubic-bezier(0.25, 1.1, 0.4, 1), translate 0.42s cubic-bezier(0.3, 1.4, 0.5, 1), scale 0.42s cubic-bezier(0.3, 1.4, 0.5, 1);
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+.deck-card[data-held] { transition: none; cursor: grabbing; }
+.deck-card img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.deck-text {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 0.2em;
+  padding: 3.4em 1.3em 1.2em;
+  background: linear-gradient(transparent, rgb(12 13 28 / 0.82));
+  font-size: 0.86em;
+}
+.deck-text b { font-size: 1.4em; font-weight: 600; letter-spacing: -0.02em; }
+.deck-stamp {
+  position: absolute;
+  top: 1.1em;
+  left: 1em;
+  padding: 0.3em 0.75em;
+  border-radius: 9em;
+  background: #9be8c4;
+  color: #0c0d1c;
+  font-weight: 600;
+  rotate: -8deg;
+}
+.deck-stamp-no { left: auto; right: 1em; background: #ff7a59; rotate: 8deg; }
+.deck-actions { display: flex; gap: 0.8em; }
+.deck-actions button {
+  display: grid;
+  place-items: center;
+  width: 3.4em;
+  height: 3.4em;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #0c0d1c;
+  box-shadow: 0 0.4em 1.2em rgb(12 13 28 / 0.16);
+  cursor: pointer;
+  transition: scale 0.3s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.deck-actions button:last-child { background: #0c0d1c; color: #fff; }
+.deck-actions button:hover { scale: 1.08; }
+.deck-actions button:active { scale: 0.9; }
+.deck-actions button:focus-visible { outline: 3px solid #2b3bff; outline-offset: 3px; }
+.deck-actions svg { width: 1.4em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) {
+  .deck-card { transition-duration: 0.01s; }
+}

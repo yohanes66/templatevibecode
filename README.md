@@ -22,7 +22,7 @@ Each template is a **standalone app** in `apps/` with its own dependencies, font
 <td width="50%"><a href="https://pagesandparts.web.id/previews/grove-hris"><img src="apps/grove-hris/cover.jpg" alt="Grove HR" /></a><br /><b>Grove HR</b> · <a href="apps/grove-hris">apps/grove-hris</a></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://pagesandparts.web.id/previews/tunas"><img src="apps/tunas-lms/cover.jpg" alt="Tunas Learning Adventure" /></a><br /><b>Tunas</b> · <a href="apps/tunas-lms">apps/tunas-lms</a></td>
+<td width="50%"><a href="https://tunas-lms.vercel.app"><img src="apps/tunas-lms/cover.jpg" alt="Tunas" /></a><br /><b>Tunas</b> · <a href="apps/tunas-lms">apps/tunas-lms</a></td>
 <td width="50%"><a href="https://tricrest.vercel.app"><img src="apps/tricrest/cover.jpg" alt="Tricrest" /></a><br /><b>Tricrest</b> · <a href="apps/tricrest">apps/tricrest</a></td>
 </tr>
 </table>
@@ -35,7 +35,7 @@ Each template is a **standalone app** in `apps/` with its own dependencies, font
 | Sorrel Studio | Company profile for an interior & hospitality design studio | [yohanesnicksorrel.vercel.app](https://yohanesnicksorrel.vercel.app) | [`apps/sorrel-studio`](apps/sorrel-studio) |
 | Mira | AI dating coach landing page with GSAP motion and an interactive app demo | [yohanesnickmiradating.vercel.app](https://yohanesnickmiradating.vercel.app) | [`apps/mira-dating`](apps/mira-dating) |
 | Grove HR | HRIS dashboard with working people, leave, attendance, payroll, documents and settings | [Pages & Parts live demo](https://pagesandparts.web.id/previews/grove-hris) | [`apps/grove-hris`](apps/grove-hris) |
-| Tunas | Playful elementary learning app with original mascot, lessons, interactive quizzes, progress and rewards | [Pages & Parts live demo](https://pagesandparts.web.id/previews/tunas) | [`apps/tunas-lms`](apps/tunas-lms) |
+| Tunas | Learning game for primary school with three worlds, six kinds of questions and rewards, built with 16 Pages & Parts components | [tunas-lms.vercel.app](https://tunas-lms.vercel.app) | [`apps/tunas-lms`](apps/tunas-lms) |
 | Tricrest | Card duel game with comic effects, three fighters and a boss, built with 12 Pages & Parts components | [tricrest.vercel.app](https://tricrest.vercel.app) | [`apps/tricrest`](apps/tricrest) |
 
 Each template's README covers its stack, local port, design resources, and where to edit content. The full showcase lives on my portfolio: [yohanesnick.site/work](https://yohanesnick.site/work) (Vibe Code section).

@@ -1,0 +1,11 @@
+.combo { position: relative; display: flex; align-items: center; gap: 1.1em; width: 20em; height: 6.4em; padding: 0 1.5em; border-radius: 1.8em; background: #14162b; color: #fff; box-shadow: 0 1.4em 2.8em rgb(12 13 28 / 0.28); }
+.combo, .combo * { box-sizing: border-box; }
+.combo-count { display: grid; justify-items: center; flex: none; min-width: 5em; }
+.combo-count b { color: #8f91ad; font-size: 3.4em; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.combo[data-on] b { color: var(--grade); animation: combo-kick 0.38s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.combo-count small { color: #b3b5cc; font-size: 0.93em; }
+.combo-word { overflow: hidden; height: 1.4em; font-size: 1.5em; font-weight: 600; line-height: 1.4; }
+.combo-word span { display: block; transform-origin: 0 100%; animation: combo-word 0.4s cubic-bezier(0.3, 1.5, 0.4, 1); }
+@keyframes combo-kick { from { scale: var(--kick); rotate: var(--tilt); } }
+@keyframes combo-word { from { translate: 0 100%; rotate: 8deg; } }
+@media (prefers-reduced-motion: reduce) { .combo b, .combo-word span { animation: none !important; } }

@@ -1,0 +1,39 @@
+.copy {
+  position: relative;
+  display: inline-flex;
+  -webkit-appearance: none;
+  appearance: none;
+  align-items: center;
+  gap: 0.6em;
+  height: 3.2em;
+  padding: 0 1.4em 0 1.15em;
+  border: 0;
+  border-radius: 9em;
+  background: #fff;
+  color: #0c0d1c;
+  font: inherit;
+  font-weight: 600;
+  box-shadow: 0 0.6em 1.6em rgb(12 13 28 / 0.16);
+  cursor: pointer;
+  transition: background 0.35s, color 0.35s, scale 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.copy:active { scale: 0.95; }
+.copy:focus-visible { outline: 3px solid #2b3bff; outline-offset: 3px; }
+.copy[data-state="done"] { background: #0c0d1c; color: #fff; }
+/* One ring leaves the button when the copy worked. */
+.copy::after { content: ""; position: absolute; inset: 0; border: 2px solid #0c0d1c; border-radius: inherit; opacity: 0; pointer-events: none; }
+.copy[data-state="done"]::after { animation: copy-ring 0.7s ease-out; }
+@keyframes copy-ring { from { opacity: 0.7; } to { opacity: 0; inset: -0.9em; } }
+.copy svg { flex: none; width: 1.35em; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.copy svg > * { transform-origin: center; transition: 0.35s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.copy-check { stroke-width: 2.6; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+[data-state="done"] .copy-back { translate: 3px 3px; opacity: 0; scale: 0.4; }
+[data-state="done"] .copy-front { translate: -3px -3px; opacity: 0; scale: 0.4; }
+[data-state="done"] .copy-check { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 0.4s 0.12s ease-out, opacity 0.01s 0.12s; }
+.copy-labels { position: relative; display: grid; flex: none; overflow: hidden; height: 1.5em; line-height: 1.5; transition: width 0.4s cubic-bezier(0.3, 1.2, 0.4, 1); }
+.copy-labels > span { grid-area: 1 / 1; justify-self: start; width: max-content; white-space: nowrap; transition: translate 0.45s cubic-bezier(0.3, 1.2, 0.4, 1), opacity 0.3s, filter 0.3s; }
+.copy-labels > span[aria-hidden="true"] { opacity: 0; filter: blur(4px); translate: 0 100%; }
+.copy-labels > span:first-child[aria-hidden="true"] { translate: 0 -100%; }
+@media (prefers-reduced-motion: reduce) {
+  .copy, .copy *, .copy::after { transition: none !important; animation: none !important; }
+}

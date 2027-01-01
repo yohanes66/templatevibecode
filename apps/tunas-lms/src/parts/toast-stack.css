@@ -1,0 +1,45 @@
+.toasts { --row: 4.4em; position: relative; width: 21em; height: calc(var(--row) + var(--peek) * 2); margin: 0; padding: 0; list-style: none; }
+/* Grows upwards while open, so the pointer stays inside when it moves to an older toast. */
+.toasts[data-open]::before { content: ""; position: absolute; inset: auto 0 0; height: calc(var(--count) * (var(--row) + var(--gap))); }
+.toasts li {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: calc(10 - var(--back));
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  height: var(--row);
+  padding: 0 0.9em 0 1em;
+  border-radius: 1.3em;
+  background: #fff;
+  color: #5a5b6e;
+  box-shadow: 0 0.8em 2em rgb(12 13 28 / 0.16);
+  opacity: calc(4 - var(--back));
+  transform: translate(var(--drag), calc(var(--back) * var(--peek) * -1)) scale(calc(1 - var(--back) * 0.06));
+  transform-origin: 50% 0;
+  transition: transform 0.55s cubic-bezier(0.25, 1.2, 0.4, 1), opacity 0.3s;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+.toasts[data-open] li { transform: translate(var(--drag), calc(var(--back) * (var(--row) + var(--gap)) * -1)); }
+.toasts li[data-held] { transition: opacity 0.3s; cursor: grabbing; }
+.toasts li[data-gone] { transform: translate(130%, 0) rotate(4deg); opacity: 0; transition-timing-function: cubic-bezier(0.4, 0, 0.8, 0.6), linear; transition-duration: 0.3s; }
+@starting-style {
+  .toasts li { opacity: 0; transform: translateY(110%) scale(0.92); }
+}
+.toasts i { display: grid; place-items: center; width: 2.5em; height: 2.5em; flex: none; border-radius: 0.85em; color: #0c0d1c; }
+.toasts span { flex: 1; display: grid; font-size: 0.92em; line-height: 1.45; }
+.toasts b { font-size: 1.08em; font-weight: 600; color: #0c0d1c; }
+.toasts button { display: grid; place-items: center; width: 2em; height: 2em; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.toasts button:hover { background: #f1f1f6; }
+.toasts button:focus-visible { outline: 3px solid #2b3bff; }
+.toasts svg { width: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.toasts i svg { width: 1.4em; stroke-width: 2; }
+/* The newest icon gives a small nod when it lands. */
+.toasts li:last-child i svg { animation: toasts-nod 0.6s 0.25s cubic-bezier(0.3, 0, 0.3, 1) backwards; }
+@keyframes toasts-nod { from { scale: 0; rotate: -35deg; } 60% { scale: 1.25; rotate: 10deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .toasts li { transition-duration: 0.01s; }
+  .toasts li:last-child i svg { animation: none; }
+}
