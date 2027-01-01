@@ -1,0 +1,23 @@
+.hand { position: relative; width: 28em; height: 24em; color: #0c0d1c; user-select: none; }
+.hand, .hand * { box-sizing: border-box; }
+.hand-table { position: absolute; top: 0; left: 50%; display: grid; place-items: center; width: 7.4em; height: 10em; margin-left: -3.7em; border: 0.16em dashed rgb(12 13 28 / 0.6); border-radius: 1.2em; font-weight: 600; text-align: center; transition: scale 0.3s cubic-bezier(0.3, 1.7, 0.4, 1), background-color 0.2s; }
+.hand-table[data-ready] { background: rgb(255 255 255 / 0.55); scale: 1.06; }
+/* Every card turns around a point far below the hand, which is what makes the fan. */
+.hand > button:not(.hand-again) { position: absolute; bottom: 0.6em; left: 50%; width: 7.4em; height: 10em; margin-left: -3.7em; padding: 0; border: 0; border-radius: 1.2em; background: none; color: inherit; font: inherit; text-align: left; cursor: grab; touch-action: none; transform-origin: 50% 26em; transform: translateX(var(--push)) rotate(var(--turn)); transition: transform 0.42s cubic-bezier(0.25, 1.2, 0.4, 1); }
+.hand-card { position: relative; display: grid; grid-template-rows: 1fr auto auto; width: 100%; height: 100%; padding: 0.45em 0.45em 0.6em; border-radius: 1.2em; background: #fff; box-shadow: 0 0.5em 1.4em rgb(12 13 28 / 0.2), 0 0 0 0.06em rgb(12 13 28 / 0.08); transform-origin: 50% 100%; transition: transform 0.35s cubic-bezier(0.25, 1.35, 0.4, 1), box-shadow 0.3s; }
+.hand-card img { width: 100%; height: 5.6em; padding: 0.5em; border-radius: 0.85em; background: color-mix(in srgb, var(--card) 55%, #fff); object-fit: contain; pointer-events: none; }
+.hand-card i { position: absolute; z-index: 1; top: -0.5em; left: -0.5em; display: grid; place-items: center; width: 2em; height: 2em; border: 0.17em solid #fff; border-radius: 50%; background: #2b3bff; color: #fff; font-style: normal; font-weight: 700; }
+.hand-card b { margin: 0.35em 0.3em 0; font-weight: 600; line-height: 1.25; }
+.hand-card small { margin: 0 0.35em; color: #5a5b6e; font-size: 0.86em; line-height: 1.3; }
+/* The chosen one comes up and stands straight, so it can be read. */
+.hand > [data-up] .hand-card { transform: translateY(calc(var(--lift) * -1)) rotate(calc(var(--turn) * -1)) scale(1.14); box-shadow: 0 1.2em 2.2em rgb(12 13 28 / 0.26); }
+.hand > button[data-held] { cursor: grabbing; }
+.hand > button[data-held] .hand-card { transform: rotate(calc(var(--turn) * -1)) translate(var(--x), calc(var(--y) - var(--lift))) scale(1.14); transition: box-shadow 0.3s; }
+.hand > button[data-out]:not(.hand-again) { transform: translateY(-13.4em) rotate(var(--turn)); transform-origin: 50% 50%; cursor: default; transition: transform 0.5s cubic-bezier(0.3, 1.15, 0.4, 1), transform-origin 0.5s; }
+.hand > button:focus { outline: none; }
+.hand > button:focus-visible .hand-card { outline: 0.18em solid #2b3bff; outline-offset: 0.12em; }
+.hand-again { position: absolute; bottom: 3.6em; left: 50%; height: 2.7em; padding: 0 1.3em; border: 0; border-radius: 9em; background: #0c0d1c; color: #fff; font: inherit; font-weight: 600; cursor: pointer; translate: -50% 0; animation: hand-again 0.45s 0.25s cubic-bezier(0.3, 1.7, 0.4, 1) both; }
+.hand-again:focus-visible { outline: 0.18em solid #2b3bff !important; outline-offset: 0.15em; }
+.hand-sr { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); }
+@keyframes hand-again { from { scale: 0.6; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hand *, .hand > button:not(.hand-again) { animation: none !important; transition: none !important; } }
