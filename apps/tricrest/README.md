@@ -6,7 +6,7 @@ A card duel that plays like a console game: read what your rival holds, pick the
 
 | | |
 |---|---|
-| Live demo | [Pages & Parts preview](https://pagesandparts.web.id/previews/tricrest) |
+| Live demo | https://tricrest.vercel.app |
 | Type | Browser game |
 | Stack | React 19, TypeScript, Vite, plain CSS, Web Audio |
 | Components | 12 from [Pages & Parts](https://pagesandparts.web.id) |
