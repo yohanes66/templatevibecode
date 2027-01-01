@@ -56,7 +56,7 @@ The title screen has a list with a copy command for each of them, and a switch t
 | [Hand of cards](https://pagesandparts.web.id/components/card-hand) | Your hand in the ring |
 | [Health bar](https://pagesandparts.web.id/components/health-bar) | Both fighters |
 | [Inventory](https://pagesandparts.web.id/components/inventory-grid) | Your bag |
-| [Hold to confirm](https://pagesandparts.web.id/components/hold-button) | Going all in |
+| [Hold to confirm](https://pagesandparts.web.id/components/hold-to-confirm) | Going all in |
 | [Combo counter](https://pagesandparts.web.id/components/combo-counter) | Hits of an ultimate |
 | [Loot chest](https://pagesandparts.web.id/components/loot-chest) | After a win |
 | [Level up](https://pagesandparts.web.id/components/level-bar) | Camp and results |

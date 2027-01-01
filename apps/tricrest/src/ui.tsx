@@ -12,7 +12,7 @@ export const parts = [
   ["card-hand", "Hand of cards", "Your hand in the ring"],
   ["health-bar", "Health bar", "Both fighters"],
   ["inventory-grid", "Inventory", "Your bag"],
-  ["hold-button", "Hold to confirm", "Going all in"],
+  ["hold-to-confirm", "Hold to confirm", "Going all in"],
   ["combo-counter", "Combo counter", "Hits of an ultimate"],
   ["loot-chest", "Loot chest", "After a win"],
   ["level-bar", "Level up", "Camp and results"],

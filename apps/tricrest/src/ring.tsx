@@ -138,7 +138,7 @@ export function Ring({ me, foe, arena, carried, extraHp, foeHp, settings, paused
         await wait(lastOne ? 720 : 130);
       }
       if (to === "me") taken.current[b.card.crest] = (taken.current[b.card.crest] ?? 0) + loss;
-      show({ [b.side]: idle, [to]: sides[to].hp > 0 ? idle : { act: "down", pose: "hurt" } });
+      show({ combo: 0, [b.side]: idle, [to]: sides[to].hp > 0 ? idle : { act: "down", pose: "hurt" } });
     };
 
     if (!blow) {
@@ -184,7 +184,7 @@ export function Ring({ me, foe, arena, carried, extraHp, foeHp, settings, paused
       sfx("ko");
       music(null);
       shake(16);
-      show({ end, hits: [], [end === "won" ? "foe" : "me"]: { act: "down", pose: "hurt" } });
+      show({ end, combo: 0, hits: [], [end === "won" ? "foe" : "me"]: { act: "down", pose: "hurt" } });
       await wait(700);
       show({ [end === "won" ? "me" : "foe"]: { act: "win", pose: "win" } });
       await wait(1700);
@@ -300,7 +300,7 @@ export function Ring({ me, foe, arena, carried, extraHp, foeHp, settings, paused
       <div className="allin" data-full={full || undefined}>
         {armed
           ? <button type="button" className="allin-on" onClick={() => { sfx("press"); setArmed(false); }} disabled={scene.busy}><b>{heroes[me].ultimate}</b><small>Your next card hits twice as hard</small></button>
-          : full && <Part slug="hold-button"><HoldButton key={turn} holding="Keep holding" done="All in!" duration={650} radius={14} onConfirm={() => { if (scene.busy) return; sfx("ready", 1.4); setArmed(true); }}>Hold to go all in</HoldButton></Part>}
+          : full && <Part slug="hold-to-confirm"><HoldButton key={turn} holding="Keep holding" done="All in!" duration={650} radius={14} onConfirm={() => { if (scene.busy) return; sfx("ready", 1.4); setArmed(true); }}>Hold to go all in</HoldButton></Part>}
       </div>
 
       {scene.combo > 0 && <Part slug="combo-counter" className="combo-spot"><ComboSpot hits={scene.combo} /></Part>}
