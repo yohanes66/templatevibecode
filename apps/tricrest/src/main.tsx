@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useState } from "react";
+import { StrictMode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { arenas, items, ladder, rules, type HeroId, type ItemId } from "./content.ts";
 import { bonusHp, Camp, Result, rivalHp, Select, Title } from "./menus.tsx";
@@ -10,6 +10,8 @@ import "./styles.css";
 
 type Screen = "title" | "select" | "camp" | "ring" | "result";
 type Open = "help" | "settings" | "parts" | "pause" | null;
+/** Links straight to a screen, like #/camp. */
+const links: Record<string, [Screen, Open]> = { "#/": ["title", null], "#/choose": ["select", null], "#/camp": ["camp", null], "#/duel": ["ring", null], "#/settings": ["title", "settings"], "#/parts": ["title", "parts"] };
 type Last = { out: Outcome; rival: HeroId; arena: string; before: number; after: number; loot: ItemId | null; crowned: boolean };
 
 function App() {
@@ -20,6 +22,22 @@ function App() {
   const [last, setLast] = useState<Last | null>(null);
   const { settings } = save;
 
+  const hero = useRef(save.hero);
+  hero.current = save.hero;
+  useEffect(() => {
+    const jump = () => {
+      const to = links[location.hash];
+      if (!to) return;
+      // Gone from the address again, so the same link works twice.
+      history.replaceState(null, "", location.pathname + location.search);
+      if (!hero.current) set({ hero: "bram", bag: starter("bram") });
+      setScreen(to[0]);
+      setOpen(to[1]);
+    };
+    jump();
+    addEventListener("hashchange", jump);
+    return () => removeEventListener("hashchange", jump);
+  }, []);
   useEffect(() => setVolume(settings), [settings]);
   useEffect(() => { if (screen !== "ring") music("menu"); }, [screen]);
   useEffect(() => {

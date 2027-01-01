@@ -43,6 +43,8 @@ npm run dev        # http://127.0.0.1:3800
 
 It works with mouse, touch (drag a card up or tap it) and keyboard (`1` to `4`, `Esc`), on phones in both directions. `prefers-reduced-motion` keeps every result readable without the movement.
 
+Links go straight to a screen: `#/choose`, `#/camp`, `#/duel`, `#/settings`, `#/parts`.
+
 ## Components from Pages & Parts
 
 The title screen has a list with a copy command for each of them, and a switch that labels them while you play.
