@@ -1,0 +1,23 @@
+.xp { position: relative; display: flex; align-items: center; gap: 1.1em; width: 24em; padding: 1.1em 1.5em 1.1em 1.1em; border-radius: 1.8em; background: #fff; color: #0c0d1c; box-shadow: 0 1.2em 2.6em rgb(12 13 28 / 0.16); }
+.xp, .xp * { box-sizing: border-box; }
+.xp > div { flex: 1; min-width: 0; }
+.xp-badge { position: relative; display: grid; place-items: center; flex: none; width: 4.8em; height: 4.8em; }
+.xp-badge > * { grid-area: 1 / 1; }
+.xp-badge svg { width: 100%; fill: #2b3bff; stroke: #dfe2ff; stroke-width: 4; stroke-linejoin: round; }
+.xp-badge b { z-index: 1; color: #fff; font-size: 1.7em; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* A coin toss: it turns twice on its own axis and lands with the new number. */
+.xp-badge[data-new] svg, .xp-badge[data-new] b { animation: xp-turn 0.75s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.xp-badge i { width: 0.5em; height: 0.5em; border-radius: 30%; rotate: var(--turn); opacity: 0; animation: xp-fly 0.8s 0.1s cubic-bezier(0.1, 0.8, 0.3, 1); }
+.xp-head { display: flex; justify-content: space-between; align-items: center; height: 1.7em; margin-bottom: 0.4em; }
+.xp-head b { font-size: 1.1em; font-weight: 600; }
+.xp-head span { padding: 0.05em 0.7em; border-radius: 9em; background: #ffdc8a; font-weight: 600; font-variant-numeric: tabular-nums; animation: xp-gain 0.5s cubic-bezier(0.3, 1.7, 0.4, 1); }
+.xp-bar { display: block; overflow: hidden; height: 1em; border-radius: 9em; background: #e4e5ee; }
+.xp-bar i { position: relative; overflow: hidden; display: block; height: 100%; border-radius: 9em; background: #ffc53d; translate: calc(var(--share) * 100% - 100%) 0; transition: translate var(--xp-ms) cubic-bezier(0.35, 0.7, 0.25, 1); }
+.xp-bar i[data-still] { transition: none; }
+.xp-bar i::after { content: ""; position: absolute; inset: 0.18em 0.5em auto; height: 0.2em; border-radius: 9em; background: rgb(255 255 255 / 0.6); }
+.xp small { display: block; margin-top: 0.45em; color: #5a5b6e; font-size: 0.93em; font-variant-numeric: tabular-nums; }
+.xp-sr { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); }
+@keyframes xp-turn { from { transform: perspective(20em) translateY(0) rotateY(-720deg); } 40% { transform: perspective(20em) translateY(-1.1em) rotateY(-260deg) scale(1.18); } to { transform: perspective(20em) rotateY(0); } }
+@keyframes xp-fly { 0% { opacity: 1; transform: translateY(0) scale(0.3); } 60% { opacity: 1; } 100% { opacity: 0; transform: translateY(calc(var(--far) * -1)) rotate(200deg) scale(0.4); } }
+@keyframes xp-gain { from { scale: 0.4; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .xp * { animation: none !important; transition: none !important; } .xp-badge i { display: none; } }

@@ -1,0 +1,41 @@
+.sky {
+  position: relative;
+  overflow: hidden;
+  width: 9.6em;
+  height: 4.6em;
+  padding: 0;
+  border: 0;
+  border-radius: 9em;
+  background: linear-gradient(#12142e 0 40%, #3b2f7a 50%, #ff9d7a 56%, #6cc0ff 64% 100%) 0 100% / 100% 420%;
+  box-shadow: 0 1em 2.2em rgb(12 13 28 / 0.22), inset 0 0.25em 0.6em rgb(12 13 28 / 0.28);
+  cursor: pointer;
+  transition: background-position var(--sky-ms) cubic-bezier(0.5, 0, 0.2, 1);
+}
+.sky[aria-checked="true"] { background-position: 0 0; }
+.sky:focus-visible { outline: 3px solid #2b3bff; outline-offset: 3px; }
+.sky-ball {
+  position: absolute;
+  top: 0.5em;
+  left: 0.5em;
+  width: 3.6em;
+  height: 3.6em;
+  transition: translate var(--sky-ms) cubic-bezier(0.5, -0.25, 0.25, 1.2), rotate var(--sky-ms) cubic-bezier(0.4, 0, 0.2, 1);
+}
+.sky[aria-checked="true"] .sky-ball { translate: 5em 0; rotate: -20deg; }
+.sky:active .sky-ball { scale: 0.94; }
+.sky-ball svg { width: 100%; overflow: visible; fill: #ffd34d; filter: drop-shadow(0 0 0.5em rgb(255 211 77 / 0.75)); transition: fill var(--sky-ms), filter var(--sky-ms); }
+.sky[aria-checked="true"] svg { fill: #f2f0ff; filter: drop-shadow(0 0 0.6em rgb(201 188 255 / 0.6)); }
+.sky-cut { transform: translate(24px, -20px); transition: transform var(--sky-ms) cubic-bezier(0.5, 0, 0.2, 1.15); }
+.sky[aria-checked="true"] .sky-cut { transform: none; }
+.sky-stars i { position: absolute; width: var(--r); height: var(--r); border-radius: 50%; background: #fff; scale: 0; transition: scale calc(var(--sky-ms) * 0.5); }
+.sky[aria-checked="true"] .sky-stars i { scale: 1; transition-delay: calc(var(--sky-ms) * 0.4 + var(--i) * 45ms); animation: sky-twinkle 2.4s calc(var(--i) * -0.7s) infinite; }
+@keyframes sky-twinkle { 50% { opacity: 0.35; } }
+.sky-clouds { position: absolute; inset: 0; transition: translate var(--sky-ms) cubic-bezier(0.4, 0, 0.2, 1); }
+.sky[aria-checked="true"] .sky-clouds { translate: 0 110%; }
+.sky-clouds i { position: absolute; border-radius: 9em; background: #fff; }
+.sky-clouds i:nth-child(1) { right: -0.7em; bottom: -1.2em; width: 4.2em; height: 3em; }
+.sky-clouds i:nth-child(2) { right: 2.4em; bottom: -1.3em; width: 3em; height: 2.4em; opacity: 0.85; }
+.sky-clouds i:nth-child(3) { right: 0.4em; bottom: 0.6em; width: 1.9em; height: 1.9em; opacity: 0.6; }
+@media (prefers-reduced-motion: reduce) {
+  .sky, .sky * { transition-duration: 0.01s !important; animation: none !important; }
+}

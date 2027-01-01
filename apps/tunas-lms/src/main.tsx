@@ -1,22 +1,20 @@
-import {StrictMode} from 'react'
-import {createRoot} from 'react-dom/client'
-import {createRootRoute,createRoute,createRouter,createHashHistory,RouterProvider} from '@tanstack/react-router'
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { createHashHistory, createRootRoute, createRoute, createRouter, RouterProvider } from '@tanstack/react-router'
+import { StoreProvider } from './store'
+import { ToastProvider } from './ui'
+import { Shell } from './shell'
+import { Learn } from './learn'
+import { Rewards } from './rewards'
+import { Parts, Profile } from './profile'
+import { LessonPage } from './lesson'
+// Last, so that it can dress the parts.
 import './styles.css'
-import {StoreProvider} from './store'
-import {Shell} from './shell'
-import {Home,Learn,Missions,Collection,Profile} from './pages'
-import {LessonPage} from './lesson'
-const rootRoute=createRootRoute({component:Shell})
-const routes=[
- createRoute({getParentRoute:()=>rootRoute,path:'/',component:Home}),
- createRoute({getParentRoute:()=>rootRoute,path:'/learn',component:Learn}),
- createRoute({getParentRoute:()=>rootRoute,path:'/learn/$subjectId',component:Learn}),
- createRoute({getParentRoute:()=>rootRoute,path:'/missions',component:Missions}),
- createRoute({getParentRoute:()=>rootRoute,path:'/collection',component:Collection}),
- createRoute({getParentRoute:()=>rootRoute,path:'/profile',component:Profile}),
- createRoute({getParentRoute:()=>rootRoute,path:'/lesson',component:LessonPage}),
- createRoute({getParentRoute:()=>rootRoute,path:'/lesson/$lessonId',component:LessonPage}),
-]
-const router=createRouter({routeTree:rootRoute.addChildren(routes),history:createHashHistory(),defaultPreload:'intent',scrollRestoration:true})
-declare module '@tanstack/react-router' {interface Register {router:typeof router}}
-createRoot(document.getElementById('root')!).render(<StrictMode><StoreProvider><RouterProvider router={router}/></StoreProvider></StrictMode>)
+
+const root = createRootRoute({component: Shell, notFoundComponent: Learn})
+const at = <P extends string>(path: P, component: () => React.ReactNode) => createRoute({getParentRoute: () => root, path, component})
+const routeTree = root.addChildren([at('/', Learn), at('/hadiah', Rewards), at('/profil', Profile), at('/komponen', Parts), at('/level/$id', LessonPage)])
+const router = createRouter({routeTree, history: createHashHistory(), scrollRestoration: true})
+declare module '@tanstack/react-router' { interface Register { router: typeof router } }
+
+createRoot(document.getElementById('root')!).render(<StrictMode><StoreProvider><ToastProvider><RouterProvider router={router} /></ToastProvider></StoreProvider></StrictMode>)

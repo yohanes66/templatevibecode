@@ -1,12 +1,13 @@
 {
   "name": "tunas-lms",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 3700 --strictPort",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --host 127.0.0.1 --port 3700 --strictPort"
+    "preview": "vite preview --host 127.0.0.1 --port 3700 --strictPort",
+    "check": "node scripts/check.ts"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "6.0.2",

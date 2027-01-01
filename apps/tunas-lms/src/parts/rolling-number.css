@@ -1,0 +1,33 @@
+.rolling {
+  display: inline-flex;
+  font-size: 3.4em;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.rolling-digit {
+  overflow: hidden;
+  height: 1.5em;
+  margin-block: -0.25em;
+  mask: linear-gradient(transparent, #000 24% 76%, transparent);
+}
+.rolling-digit > span {
+  display: grid;
+  translate: 0 calc(0.25em - var(--n) * 1.25em);
+  transition: translate var(--rolling-ms) cubic-bezier(0.3, 1.25, 0.4, 1);
+  transition-delay: calc(var(--i) * var(--rolling-step));
+}
+.rolling-digit > span > span {
+  height: 1.25em;
+}
+.rolling-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rolling-digit > span { transition: none; }
+}

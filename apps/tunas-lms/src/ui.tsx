@@ -1,26 +1,85 @@
 /// <reference types="vite/client" />
-import {useEffect,useRef,type ReactNode,type ButtonHTMLAttributes,type CSSProperties} from 'react'
-import {Check,ChevronRight,X} from 'lucide-react'
-import {GameIcon} from './game-icons'
-const assets=import.meta.glob('./assets/*.webp',{eager:true,query:'?inline',import:'default'}) as Record<string,string>
-export type ArtName='piko-wave'|'piko-think'|'piko-jump'|'piko-cheer'|'piko-read'|'piko-star'|'math'|'language'|'science'|'medal'|'chest'|'compass'
-export function Art({name,className='',alt='',style}:{name:ArtName|string,className?:string,alt?:string,style?:CSSProperties}){return <img className={`art ${className}`} src={assets[`./assets/${name}.webp`]} alt={alt} draggable={false} style={style}/>}
-export function Piko({pose='wave',className='',animated=true}:{pose?:'wave'|'think'|'jump'|'cheer'|'read'|'star';className?:string;animated?:boolean}){return <div className={`piko-wrap ${animated?'piko-animated':''} ${className}`} data-pose={pose}><Art key={pose} name={`piko-${pose}`} alt="Piko, teman petualangan Tunas" className="piko-art"/></div>}
-export function Brand(){return <span className="brand"><svg className="brand-wordmark" viewBox="0 0 137 44" role="img" aria-label="Tunas"><g fill="none" stroke="currentColor" strokeWidth="6.4" strokeLinecap="round" strokeLinejoin="round"><path d="M13 7v20q0 9 9 9h3"/><path d="M6 16h24" stroke="var(--brand-accent)"/><path d="M36 16v13q0 7 7 7t8-8V16"/><path d="M62 36V16m0 10q0-10 9-10 8 0 8 10v10"/><path d="M101 36V16m0 10q0-10-8-10t-8 10 8 10 8-10"/><path d="M125 18q-5-4-11-1-4 3 0 6l8 4q6 4 0 8-6 4-12-1"/></g><path d="m132 28 4 5-4 5-4-5Z" fill="var(--brand-accent)"/></svg><small>KLUB BELAJAR</small></span>}
-export function GameButton({children,className='',variant='primary',...rest}:ButtonHTMLAttributes<HTMLButtonElement>&{variant?:'primary'|'secondary'|'gold'|'quiet'|'danger'}){return <button type="button" {...rest} className={`game-btn ${variant} ${className}`}>{children}</button>}
-export function Progress({value,max,label,tone='teal'}:{value:number,max:number,label:string,tone?:'teal'|'yellow'|'blue'}){return <div className={`progress-track ${tone}`} role="progressbar" aria-label={label} aria-valuenow={Math.min(value,max)} aria-valuemax={max} aria-valuemin={0}><span style={{width:`${Math.min(100,Math.max(0,value/Math.max(1,max)*100))}%`}}/></div>}
-export function Stars({count=0,size=19}:{count?:number,size?:number}){return <span className="stars" aria-label={`${count} dari 3 bintang`}>{[1,2,3].map(n=><GameIcon name="star" size={size} key={n} earned={n<=count} className={n<=count?'earned':''}/>)}</span>}
-export function CardHeading({title,subtitle,action}:{title:string;subtitle?:string;action?:ReactNode}){return <div className="card-heading"><div><h2>{title}</h2>{subtitle&&<p>{subtitle}</p>}</div>{action}</div>}
-export function PageTitle({title,subtitle,eyebrow}:{title:string;subtitle:string;eyebrow?:string}){return <header className="page-title">{eyebrow&&<span className="eyebrow">{eyebrow}</span>}<h1>{title}</h1><p>{subtitle}</p></header>}
-export function Dialog({title,children,onClose}:{title:string;children:ReactNode;onClose:()=>void}){
- const ref=useRef<HTMLElement>(null),close=useRef(onClose)
- close.current=onClose
- useEffect(()=>{const prev=document.activeElement as HTMLElement|null,old=document.body.style.overflow;document.body.style.overflow='hidden'
- const list=()=>Array.from(ref.current?.querySelectorAll<HTMLElement>('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),[tabindex="0"]')??[]);list()[0]?.focus()
- const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){e.preventDefault();close.current()}if(e.key==='Tab'){const items=list(),first=items[0],last=items[items.length-1];if(!first)return;if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}}
- document.addEventListener('keydown',key);return()=>{document.removeEventListener('keydown',key);document.body.style.overflow=old;prev?.focus()}},[])
- return <div className="dialog-backdrop" onClick={e=>e.target===e.currentTarget&&onClose()}><section ref={ref} className="dialog" role="dialog" aria-modal="true" aria-label={title}><div className="dialog-header"><h2>{title}</h2><button type="button" className="icon-btn" aria-label="Tutup" onClick={onClose}><X size={22}/></button></div>{children}</section></div>
+import { createContext, useContext, useEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react'
+import { X } from 'lucide-react'
+import { ToastStack, type Toast } from './parts/toast-stack'
+
+const files = import.meta.glob('./assets/*.webp', {eager: true, query: '?url', import: 'default'}) as Record<string, string>
+export const art = (name: string) => files[`./assets/${name}.webp`]
+export const Art = ({name, className = '', alt = ''}: {name: string; className?: string; alt?: string}) => <img className={`art ${className}`} src={art(name)} alt={alt} draggable={false} />
+
+export const Brand = () => (
+  <svg className="brand" viewBox="0 0 137 44" role="img" aria-label="Tunas">
+    <g fill="none" stroke="currentColor" strokeWidth="6.4" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M13 7v20q0 9 9 9h3" /><path d="M6 16h24" stroke="var(--amber)" /><path d="M36 16v13q0 7 7 7t8-8V16" /><path d="M62 36V16m0 10q0-10 9-10 8 0 8 10v10" />
+      <path d="M101 36V16m0 10q0-10-8-10t-8 10 8 10 8-10" /><path d="M125 18q-5-4-11-1-4 3 0 6l8 4q6 4 0 8-6 4-12-1" />
+    </g>
+    <path d="m132 28 4 5-4 5-4-5Z" fill="var(--amber)" />
+  </svg>
+)
+
+export const Star = ({on = true}: {on?: boolean}) => <svg className="star" data-on={on || undefined} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" /></svg>
+export const Stars = ({count}: {count: number}) => <span className="stars" role="img" aria-label={`${count} dari 3 bintang`}>{[1, 2, 3].map((n) => <Star key={n} on={n <= count} />)}</span>
+
+export const Button = ({tone = 'main', className = '', ...rest}: ComponentProps<'button'> & {tone?: 'main' | 'plain' | 'right' | 'retry'}) => <button type="button" {...rest} className={`button ${className}`} data-tone={tone} />
+
+/* ---- Party ---- */
+/** `burst` flies up once, without it the pieces rain down. */
+const dice = (i: number, k: number) => { const n = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return n - Math.floor(n) }
+export const Confetti = ({burst = false, count = 30}: {burst?: boolean; count?: number}) => <div className="confetti" data-burst={burst || undefined} aria-hidden="true">{Array.from({length: count}, (_, i) => <i key={i} style={{'--x': `${dice(i, 1) * 100}%`, '--drift': `${dice(i, 2) * 90 - 45}px`, '--up': `${110 + dice(i, 3) * 230}px`, '--late': `${dice(i, 4) * (burst ? 200 : 2400)}ms`} as CSSProperties} />)}</div>
+export const Bunting = () => <svg className="bunting" viewBox="0 0 600 54" aria-hidden="true"><path d="M0 4Q150 34 300 20T600 4" />{Array.from({length: 13}, (_, i) => { const x = 24 + i * 46, y = 6 + 17 * Math.sin((x / 600) * Math.PI); return <path key={i} d={`M${x - 15} ${y}h30l-15 28z`} /> })}</svg>
+
+/* ---- Pages & Parts ---- */
+export const gallery = 'https://pagesandparts.web.id'
+/** Every component of Pages & Parts in this app, and where it is. */
+export const parts = [
+  ['setup-list', 'Setup checklist', 'Misi hari ini'],
+  ['level-bar', 'Level up', 'Level, juga di layar hasil'],
+  ['swipe-deck', 'Swipe deck', 'Soal benar atau salah'],
+  ['elastic-slider', 'Elastic slider', 'Soal geser ke jawaban'],
+  ['reorder-list', 'Reorder list', 'Soal mengurutkan'],
+  ['combo-counter', 'Combo counter', 'Jawaban benar beruntun'],
+  ['festive-button', 'Festive button', 'Mulai dan lanjut'],
+  ['loot-chest', 'Loot chest', 'Peti di akhir setiap dunia'],
+  ['reward-track', 'Reward track', 'Hadiah bintang'],
+  ['inventory-grid', 'Inventory', 'Ransel Piko'],
+  ['rolling-number', 'Rolling number', 'Hari beruntun di layar hasil'],
+  ['toast-stack', 'Toast stack', 'Misi yang selesai'],
+  ['activity-heatmap', 'Activity heatmap', 'Kalender belajar di profil'],
+  ['theme-switch', 'Theme switch', 'Terang atau gelap'],
+  ['hold-to-confirm', 'Hold to confirm', 'Mulai dari awal'],
+  ['copy-button', 'Copy button', 'Daftar ini'],
+] as const
+/** Marks a component of the gallery. With the labels on it shows its name and links to its page. */
+export const Part = ({slug, className = '', children}: {slug: (typeof parts)[number][0]; className?: string; children: ReactNode}) => (
+  <div className={`part ${className}`}>
+    {children}
+    <a className="part-tag" href={`${gallery}/components/${slug}`} target="_blank" rel="noreferrer">{parts.find(([s]) => s === slug)![1]}</a>
+  </div>
+)
+
+export function Dialog({title, onClose, children, className = ''}: {title: string; onClose: () => void; children: ReactNode; className?: string}) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useEffect(() => { ref.current!.showModal() }, [])
+  return (
+    <dialog ref={ref} className={`dialog ${className}`} aria-label={title} onClose={onClose} onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div>
+        <button type="button" className="round" aria-label="Tutup" onClick={onClose}><X /></button>
+        {children}
+      </div>
+    </dialog>
+  )
 }
-export function Toggle({checked,change,label,description}:{checked:boolean;change:(v:boolean)=>void;label:string;description:string}){return <div className="setting-row"><div><b>{label}</b><p>{description}</p></div><button className="toggle" role="switch" aria-checked={checked} aria-label={label} onClick={()=>change(!checked)}><span>{checked&&<Check size={15}/>}</span></button></div>}
-export function NextArrow(){return <ChevronRight size={20} strokeWidth={2.4}/>}
-export function Confetti(){return <div className="confetti" aria-hidden="true">{Array.from({length:28},(_,i)=><i key={i} style={{'--i':i,'--x':`${(i*37%100)}%`,'--spin':`${(i%2?1:-1)*(90+i*19)}deg`,'--fall':`${0.8+(i%7)*.14}s`,'--delay':`${(i%5)*.07}s`,'--c':['#f5b74b','#6fc1a2','#829ae1','#f49b83'][i%4]} as CSSProperties}/>)}</div>}
+
+const Toasts = createContext<(t: Omit<Toast, 'id'>) => void>(() => {})
+export const useToast = () => useContext(Toasts)
+export function ToastProvider({children}: {children: ReactNode}) {
+  const [list, setList] = useState<Toast[]>([])
+  const id = useRef(0)
+  const drop = (gone: number) => setList((l) => l.filter((t) => t.id !== gone))
+  const add = (t: Omit<Toast, 'id'>) => {
+    const mine = ++id.current
+    setList((l) => [...l.slice(-2), {...t, id: mine}])
+    setTimeout(() => drop(mine), 6000)
+  }
+  return <Toasts.Provider value={add}>{children}<div className="toast-place" data-empty={!list.length || undefined}><Part slug="toast-stack"><ToastStack toasts={list} onDismiss={drop} /></Part></div></Toasts.Provider>
+}
