@@ -139,7 +139,7 @@ export function Camp({ save, onBag, onFight, onBack }: { save: Save & { hero: He
   );
 }
 
-const won = (health: number) => (health > 0.6 ? "Spotless" : health > 0.25 ? "Well fought" : "By a hair");
+const won = (health: number) => (health === 1 ? "Spotless" : health > 0.6 ? "Clear win" : health > 0.25 ? "Well fought" : "By a hair");
 
 export function Result({ hero, rival, arena, out, xpBefore, xpAfter, loot, crowned, onNext, onMenu }: { hero: HeroId; rival: HeroId; arena: string; out: Outcome; xpBefore: number; xpAfter: number; loot: ItemId | null; crowned: boolean; onNext: () => void; onMenu: () => void }) {
   const [xp, setXp] = useState(xpBefore);
