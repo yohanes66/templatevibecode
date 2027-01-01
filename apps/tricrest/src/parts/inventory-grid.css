@@ -1,0 +1,26 @@
+.bag { --cell: 5em; position: relative; padding: 1em; border-radius: 1.8em; background: #fff; color: #0c0d1c; box-shadow: 0 1.2em 2.6em rgb(12 13 28 / 0.16); }
+.bag, .bag * { box-sizing: border-box; }
+.bag-head { display: flex; justify-content: space-between; padding: 0 0.4em 0.7em; }
+.bag-head b { font-size: 1.1em; font-weight: 600; }
+.bag-head span { color: #5a5b6e; font-variant-numeric: tabular-nums; }
+.bag-grid { position: relative; display: grid; grid-template: repeat(var(--rows), var(--cell)) / repeat(var(--cols), var(--cell)); }
+.bag-grid > i { margin: 0.25em; border-radius: 1.1em; background: #f1f1f6; transition: background-color 0.15s, scale 0.3s cubic-bezier(0.3, 1.8, 0.4, 1); }
+.bag-grid > i[data-over] { background: #dfe2ff; scale: 1.07; }
+.bag button { position: absolute; top: 0; left: 0; width: var(--cell); height: var(--cell); padding: 0.25em; border: 0; background: none; color: inherit; font: inherit; cursor: grab; touch-action: none; user-select: none; translate: calc(var(--col) * var(--cell)) calc(var(--row) * var(--cell)); transition: translate var(--bag-ms) cubic-bezier(0.25, 1.25, 0.4, 1), z-index 0s var(--bag-ms); }
+.bag button > span { position: relative; display: block; width: 100%; height: 100%; padding: 0.45em; border-radius: 1.1em; background: color-mix(in srgb, var(--rare) 42%, #fff); transition: scale 0.3s cubic-bezier(0.3, 1.7, 0.4, 1), background-color 0.2s, rotate 0.3s; }
+.bag button img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.bag button:hover > span { scale: 1.05; }
+.bag button[data-picked] > span { box-shadow: inset 0 0 0 0.16em var(--rare); }
+.bag button:focus { outline: none; }
+.bag button:focus-visible > span { outline: 0.17em solid #2b3bff; outline-offset: 0.08em; }
+.bag button[data-held] { z-index: 2; translate: calc(var(--col) * var(--cell) + var(--x)) calc(var(--row) * var(--cell) + var(--y)); transition: none; cursor: grabbing; }
+/* In the hand only the thing itself is left, without its tile. */
+.bag button[data-held] > span { background: transparent; box-shadow: none; scale: var(--lift); rotate: -6deg; filter: drop-shadow(0 0.7em 0.6em rgb(12 13 28 / 0.28)); }
+.bag button b { position: absolute; right: 0.3em; bottom: 0.25em; min-width: 1.6em; padding: 0 0.35em; border-radius: 9em; background: #0c0d1c; color: #fff; font-size: 0.86em; font-weight: 600; line-height: 1.6; text-align: center; }
+.bag-info { display: flex; align-items: center; gap: 0.5em; height: 1.5em; margin: 0.8em 0.4em 0; color: #5a5b6e; font-weight: 400; }
+.bag-info b { color: #0c0d1c; font-weight: 600; }
+.bag-info i { width: 0.75em; height: 0.75em; border-radius: 0.25em; }
+.bag-info { animation: bag-info 0.3s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.bag-sr { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); }
+@keyframes bag-info { from { translate: 0 0.4em; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bag * { animation: none !important; transition: none !important; } }

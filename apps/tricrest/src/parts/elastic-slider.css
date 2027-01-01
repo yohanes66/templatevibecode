@@ -1,0 +1,46 @@
+.eslide { display: grid; gap: 4em; width: 22em; padding: 1.4em 1.6em 1.8em; border-radius: 1.6em; background: #fff; color: #0c0d1c; box-shadow: 0 1.2em 2.6em rgb(12 13 28 / 0.16); }
+.eslide-label { font-weight: 600; }
+.eslide-track { --thumb: 2em; position: relative; display: block; height: var(--thumb); }
+.eslide-track::before { content: ""; position: absolute; inset: calc(50% - 0.25em) 0; border-radius: 1em; background: #e8e8f0; }
+.eslide-track > * { --x: calc(var(--thumb) / 2 + var(--at) * (100% - var(--thumb))); }
+.eslide-fill { position: absolute; inset: calc(50% - 0.25em) auto calc(50% - 0.25em) 0; width: var(--x); border-radius: 1em; background: #2b3bff; }
+.eslide-thumb {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0.42em solid #2b3bff;
+  border-radius: 50%;
+  background: #fff;
+  translate: -50% 0;
+  scale: calc(1 + var(--squash) * 0.22) calc(1 - var(--squash) * 0.18);
+  transition: scale 0.5s cubic-bezier(0.3, 2.4, 0.4, 1);
+}
+.eslide output {
+  position: absolute;
+  bottom: calc(100% + 0.8em);
+  left: var(--x);
+  padding: 0.4em 0.8em;
+  border-radius: 0.8em;
+  background: #0c0d1c;
+  color: #fff;
+  font-size: 1.15em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform-origin: 50% calc(100% + 0.5em);
+  translate: -50% 0;
+  rotate: var(--lean);
+  transition: rotate 0.75s cubic-bezier(0.25, 2.6, 0.4, 0.9);
+}
+.eslide output[data-moving] { transition: rotate 0.12s ease-out; }
+.eslide output::after { content: ""; position: absolute; top: calc(100% - 0.32em); left: 50%; width: 0.65em; height: 0.65em; border-radius: 0.14em; background: inherit; translate: -50% 0; rotate: 45deg; }
+.eslide input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: grab; }
+.eslide input:active { cursor: grabbing; }
+.eslide input::-webkit-slider-thumb { width: 2em; height: 2em; }
+.eslide input::-moz-range-thumb { width: 2em; height: 2em; border: 0; }
+.eslide:has(:focus-visible) .eslide-thumb { outline: 3px solid #a9d4ff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .eslide { --lean: 0deg !important; --squash: 0 !important; }
+}

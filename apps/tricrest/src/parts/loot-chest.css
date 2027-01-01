@@ -1,0 +1,44 @@
+.loot { display: grid; justify-items: center; gap: 0.6em; padding: 0; border: 0; border-radius: 2em; background: none; color: #0c0d1c; font: inherit; cursor: pointer; }
+.loot, .loot * { box-sizing: border-box; }
+.loot:focus-visible { outline: 0.16em solid #2b3bff; outline-offset: 0.4em; }
+.loot-stage { position: relative; display: block; width: 21em; height: 17.5em; }
+.loot-chest { position: absolute; z-index: 1; bottom: 0; left: 50%; width: 10.5em; height: 10.5em; margin-left: -5.25em; transform-origin: 50% 92%; transition: scale 0.35s cubic-bezier(0.3, 1.8, 0.4, 1); }
+.loot:hover .loot-chest { scale: 1.04; }
+.loot:active .loot-chest { scale: 0.96 0.9; }
+.loot-chest img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.loot-chest img + img { visibility: hidden; }
+.loot[data-state="open"] .loot-chest img { visibility: hidden; }
+.loot[data-state="open"] .loot-chest img + img { visibility: visible; }
+.loot[data-state="shut"] .loot-chest { animation: loot-in 0.5s cubic-bezier(0.3, 1.6, 0.4, 1); }
+/* Seven jolts, each one wilder than the last. */
+.loot[data-state="shaking"] .loot-chest { animation: loot-shake var(--tension) linear; }
+.loot[data-state="open"] .loot-chest { animation: loot-kick 0.6s cubic-bezier(0.2, 0.8, 0.3, 1); }
+/* Starts behind the front of the chest and ends in front of everything. */
+.loot-prize { position: absolute; bottom: 3em; left: 50%; display: grid; grid-template: 100% / 100%; place-items: center; width: 7.5em; height: 7.5em; margin-left: -3.75em; animation: loot-rise 0.95s cubic-bezier(0.25, 1.35, 0.4, 1) both; }
+.loot-prize > * { grid-area: 1 / 1; }
+.loot-prize img { width: 100%; height: 100%; animation: loot-float 2.6s 0.95s ease-in-out infinite alternate; }
+.loot-rays { width: 16em; height: 16em; border-radius: 50%; background: repeating-conic-gradient(var(--loot) 0 15deg, transparent 15deg 30deg); mask: radial-gradient(closest-side, #000 25%, transparent); animation: loot-turn 14s linear infinite, loot-fade 0.6s 0.25s both; }
+.loot-spark { width: 0.55em; height: 0.55em; border-radius: 30%; background: var(--loot); rotate: var(--turn); opacity: 0; animation: loot-spark 0.8s 0.12s cubic-bezier(0.1, 0.8, 0.3, 1); }
+.loot-spark:nth-of-type(odd) { background: #fff; }
+.loot-label { display: grid; place-items: center; min-width: 12em; height: 3.2em; padding: 0 1.4em; border-radius: 9em; background: #fff; box-shadow: 0 0.6em 1.6em rgb(12 13 28 / 0.16); }
+.loot-label > span { display: flex; align-items: center; gap: 0.7em; font-weight: 600; animation: loot-text 0.35s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.loot-label small { padding: 0.2em 0.7em; border-radius: 9em; background: var(--loot); font-size: 0.86em; font-weight: 600; }
+@keyframes loot-in { from { translate: 0 -2.5em; opacity: 0; } }
+@keyframes loot-shake {
+  0%, 100% { rotate: 0deg; }
+  10% { rotate: -1deg; } 22% { rotate: 1.5deg; } 34% { rotate: -2.5deg; } 46% { rotate: 3.5deg; translate: 0 -0.1em; }
+  58% { rotate: -5deg; translate: 0 -0.25em; } 70% { rotate: 6deg; translate: 0 -0.4em; } 82% { rotate: -7deg; translate: 0 -0.6em; }
+  94% { rotate: 0deg; translate: 0; scale: 1.12 0.82; }
+}
+@keyframes loot-kick { 0% { scale: 1.12 0.82; } 30% { scale: 0.92 1.12; } 60% { scale: 1.04 0.97; } }
+@keyframes loot-rise { from { scale: 0.2; opacity: 0; } 20% { opacity: 1; } 55% { z-index: 0; } 56% { z-index: 2; } to { z-index: 2; translate: 0 calc(3em - var(--rise)); } }
+@keyframes loot-float { to { translate: 0 -0.4em; rotate: 3deg; } }
+@keyframes loot-turn { to { rotate: 360deg; } }
+@keyframes loot-fade { from { opacity: 0; } }
+@keyframes loot-spark { 0% { opacity: 1; transform: translateY(0); } 60% { opacity: 1; } 100% { opacity: 0; transform: translateY(calc(var(--far) * -1)) rotate(180deg) scale(0.3); } }
+@keyframes loot-text { from { translate: 0 0.5em; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .loot *, .loot[data-state] .loot-chest { animation: none !important; transition: none !important; }
+  .loot-prize { z-index: 2; translate: 0 calc(3em - var(--rise)); }
+  .loot-spark { display: none; }
+}
