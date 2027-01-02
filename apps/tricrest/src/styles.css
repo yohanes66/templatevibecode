@@ -358,11 +358,26 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .pause { display: grid; justify-items: center; gap: 0.75em; } .pause .slab { width: 15em; } .pause .festive { margin-bottom: 0.5em; }
 .pause-note { margin-top: 1.2em; color: #4d3f74; text-align: center; }
 .lesson { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1em; justify-items: center; }
-.lesson-show { display: grid; place-items: center; width: 100%; min-height: 11.5em; border: 0.2em solid var(--ink); border-radius: 1.1em; background: var(--dots), var(--gold); font-size: 1.1em; font-weight: 700; animation: rise 0.3s var(--snap); }
-.lesson-show .triangle { display: grid; gap: 0.3em; } .lesson-show .medal { width: 2.8em; height: 2.8em; } .lesson-show .triangle span { min-width: 6em; font-size: 1.1em; font-weight: 800; }
-.lesson-row { display: flex; align-items: center; gap: 0.5em; } .lesson-row .medal { width: 3.8em; height: 3.8em; } .lesson-row .pips { font-size: 2.1em; }
+.lesson-show { display: grid; place-items: center; width: 100%; min-height: 11.5em; padding: 0.85em; border: 0.2em solid var(--ink); border-radius: 1.1em; background: var(--dots), var(--gold); font-size: 1.1em; font-weight: 700; animation: rise 0.3s var(--snap); container-type: inline-size; }
+.lesson-show .triangle { display: grid; gap: 0.3em; max-width: 100%; } .lesson-show .medal { width: 2.8em; height: 2.8em; } .lesson-show .triangle span { min-width: 4.7em; font-size: 1.1em; font-weight: 800; }
+.lesson-row { display: flex; align-items: center; justify-content: center; width: 100%; gap: 0.5em; } .lesson-row > .medal { width: min(3.8em, 21%); height: auto; aspect-ratio: 1; } .lesson-row .pips { font-size: min(2.1em, 12cqi); }
+.lesson-sum { flex-wrap: wrap; gap: 0.65em; }
+.lesson-operand { display: inline-flex; gap: 0.3em; align-items: center; white-space: nowrap; }
 .lesson-sum b { font-family: var(--loud); font-size: 1.8em; font-weight: 400; } .lesson-sum .medal { width: 2.8em; height: 2.8em; }
-.lesson .pal-bubble { border: 0.18em solid var(--ink); box-shadow: none; font-weight: 600; } .lesson .pal-bubble::before { background: var(--ink); }
+.lesson-answer { white-space: nowrap; }
+@container (max-width: 390px) {
+  .lesson-sum { display: grid; grid-template-columns: max-content max-content max-content; gap: 0.65em 0.4em; }
+  .lesson-operand { gap: 0.25em; }
+  .lesson-sum .medal { width: clamp(1.9em, 12cqi, 2.3em); height: auto; aspect-ratio: 1; }
+  .lesson-sum b { font-size: clamp(1.45em, 8cqi, 1.8em); }
+  .lesson-answer { grid-column: 1 / -1; text-align: center; }
+  .lesson-answer strong { font-family: var(--loud); font-size: 1.3em; font-weight: 400; }
+}
+/* These tutorial-specific overrides keep the bubble in flow, not above the illustration. */
+.lesson > .part { width: 100%; min-width: 0; }
+.lesson .pal { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 0.7em; width: min(100%, 29em); height: auto; margin-inline: auto; }
+.lesson .pal button { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 12.5 / 15; }
+.lesson .pal-bubble { position: relative; inset: auto; min-width: 0; max-width: none; padding: 0.9em 1em; overflow-wrap: anywhere; border: 0.18em solid var(--ink); box-shadow: none; font-weight: 600; } .lesson .pal-bubble::before { background: var(--ink); }
 .lesson footer { display: flex; flex-wrap: wrap; align-items: center; gap: 1em; width: 100%; } .lesson-dots { display: flex; gap: 0.4em; margin-right: auto; } .lesson-dots i { width: 0.7em; height: 0.7em; border-radius: 9em; background: #cfc7e8; transition: width 0.3s var(--snap); } .lesson-dots i[data-on] { width: 1.8em; background: var(--ink); }
 .parts-intro { line-height: 1.5; } .parts-intro a { color: #2b3bff; font-weight: 700; }
 .parts-switch { position: relative; display: flex; align-items: center; gap: 0.7em; width: max-content; max-width: 100%; margin: 1em 0; font-weight: 700; cursor: pointer; }
@@ -458,8 +473,26 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
   .deck ul { position: static; grid-template-columns: 1fr; width: 100%; margin-top: 0.7em; }
   .result { grid-template-columns: 1fr; gap: 0; padding: 1em 1em 4em; } .result .arena { inset: auto 0 0; height: 212svh; } .result .loot { font-size: 0.82em; } .result section { gap: 0.9em; }
   .result-who { height: 29svh; } .result-who .fighter { --size: 29svh; right: 50%; bottom: 0; translate: 50% 0; }
-  .lesson .pal { width: 27.5em; font-size: min(1em, 2.85vw); } .lesson .pal p { font-size: 14px; } .lesson .pal-bubble { bottom: 3.6em; }
+  .lesson .pal { font-size: min(1em, 3.2vw); } .lesson .pal p { font-size: 14px; }
   .parts-list .copy { font-size: 0.82em; }
+}
+@media (max-width: 430px) {
+  .sheet:has(.lesson) .sheet-in { padding: 1em 1em 1.35em; }
+  .lesson { gap: 0.75em; }
+  .lesson-show { min-height: 9.7em; padding: 0.65em; }
+  .lesson footer { display: grid; grid-template-columns: 1fr auto; gap: 0.85em; }
+  .lesson footer .festive { grid-column: 1 / -1; justify-self: center; margin-block: 0.15em; }
+}
+/* In landscape, let the example and explanation share the available height. */
+@media (min-width: 560px) and (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .sheet:has(.lesson) .sheet-in { padding: 0.8em 1em 1.1em; }
+  .sheet:has(.lesson) header { margin-bottom: 0.65em; }
+  .lesson { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 0.75em; }
+  .lesson-show { min-height: 9.3em; padding: 0.65em; align-self: stretch; }
+  .lesson .pal { font-size: 12px; gap: 0.5em; }
+  .lesson .pal p { font-size: 13px; }
+  .lesson footer { grid-column: 1 / -1; gap: 0.75em; }
+  .lesson footer .festive { font-size: 0.84em; }
 }
 /* A phone on its side: less air, same game. */
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {

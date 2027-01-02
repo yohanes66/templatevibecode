@@ -49,7 +49,7 @@ export function SettingsSheet({ open, onClose, settings, onChange, onReset }: Bo
 const lessons = [
   { says: "Every card has a crest. Blade cuts Spell, Spell slips past Guard, Guard stops Blade.", mood: "idle", show: <Triangle /> },
   { says: "Your rival shows the crests in hand. Three Spells? A Blade sounds clever. They know that too.", mood: "think", show: <div className="lesson-row">{(["spell", "spell", "guard", "spell"] as const).map((c, i) => <Medal key={i} crest={c} />)}</div> },
-  { says: "Win and your card hits with its effect. With the same crest, only the difference in power gets through.", mood: "idle", show: <div className="lesson-row lesson-sum"><Medal crest="blade" /><b>15</b><span>against</span><Medal crest="blade" /><b>9</b><span>is 6 damage</span></div> },
+  { says: "Win and your card hits with its effect. With the same crest, only the difference in power gets through.", mood: "idle", show: <div className="lesson-row lesson-sum"><span className="lesson-operand"><Medal crest="blade" /><b>15</b></span><span>against</span><span className="lesson-operand"><Medal crest="blade" /><b>9</b></span><span className="lesson-answer">is <strong>6</strong> damage</span></div> },
   { says: `${rules.charge} sparks and you can go all in. That card hits twice as hard. Now go and make some noise!`, mood: "happy", show: <div className="lesson-row"><span className="pips" data-full><i data-on /><i data-on /><i data-on /><i data-on /></span></div> },
 ] as const;
 const faces = Object.fromEntries((["idle", "blink", "think", "talk", "happy", "oops", "sleep"] as const).map((p) => [p, art.bot(p)])) as Parameters<typeof BotCompanion>[0]["poses"];
