@@ -1,5 +1,5 @@
 // Everything around a fight: title, choosing a fighter, camp and the result.
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowLeft } from "lucide-react";
 import { art, house } from "./art.ts";
 import { arenas, beats, crestInfo, heroes, items, ladder, playable, rules, type Crest, type HeroId, type ItemId } from "./content.ts";
@@ -54,6 +54,24 @@ const looks: Record<string, { color: string; pattern: "rays" | "dots" | "rings" 
 export function Select({ onPick, onBack }: { onPick: (id: HeroId) => void; onBack: () => void }) {
   const [on, setOn] = useState<HeroId | null>(null);
   const h = on && heroes[on];
+  const footer = useRef<HTMLElement>(null);
+  // The footer can wrap differently for each hero, font size and viewport.
+  // Reserve its actual space instead of letting it cover the fighter's label.
+  useLayoutEffect(() => {
+    const el = footer.current;
+    if (!el) return;
+    const screen = el.parentElement!;
+    const reserve = () => {
+      const css = getComputedStyle(el);
+      const gap = 2.2 * parseFloat(css.fontSize); // includes the overhanging emblem
+      screen.style.setProperty("--footer-space", `${Math.ceil(el.offsetHeight + parseFloat(css.bottom) + gap)}px`);
+    };
+    reserve();
+    const observer = new ResizeObserver(reserve);
+    observer.observe(el);
+    window.addEventListener("resize", reserve);
+    return () => { observer.disconnect(); window.removeEventListener("resize", reserve); };
+  }, [on]);
   return (
     <main className="select" style={Object.fromEntries(playable.map((id, i) => [`--house-${i + 1}`, `url("${art.pattern(id)}")`]))}>
       <Part slug="slant-panels">
@@ -61,7 +79,7 @@ export function Select({ onPick, onBack }: { onPick: (id: HeroId) => void; onBac
           panels={playable.map((id) => ({ name: heroes[id].name, role: heroes[id].role, note: heroes[id].note, image: art.fighter(id, id === on ? "win" : "stance"), ...looks[id] }))} />
       </Part>
       <header><button type="button" className="round" aria-label="Back to the menu" onClick={() => { sfx("press"); onBack(); }}><ArrowLeft /></button><h1>Choose your fighter</h1></header>
-      <footer data-on={!!h || undefined}>
+      <footer ref={footer} data-on={!!h || undefined}>
         {h ? (
           <>
             <div className="select-info" key={h.id}>

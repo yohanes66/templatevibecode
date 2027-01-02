@@ -114,13 +114,15 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .title-save { margin: -0.3em 0 0.1em; padding: 0.2em 0.8em; border-radius: 9em; background: rgb(22 11 46 / 0.82); color: #fff; font-weight: 600; }
 
 /* ---- Choosing a fighter ---- */
-.select { background: var(--ink); }
+.select { background: var(--ink); --footer-space: 0px; --tag-bottom: max(9.2em, var(--footer-space)); }
+.app > .select { min-height: max(100svh, calc(var(--footer-space) + 210px)); }
 .select > .part { position: absolute; inset: 0; }
 .select .slants { width: 100%; height: 100%; border-radius: 0; box-shadow: none; font-size: clamp(12px, min(3.2vw, 2.9svh), 30px); }
 .select .slants img { bottom: 27%; height: auto; width: min(118%, 62svh); }
 .select .slants button[aria-expanded="true"] img { scale: 1.16; }
 @media (hover: hover) { .select .slants button:not([aria-expanded="true"]):hover img { scale: 1.04; filter: none; } }
-.select .slants-tag { bottom: 9.2em; }
+.select .slants-tag { bottom: var(--tag-bottom); }
+.select .slants img { object-fit: contain; object-position: center bottom; }
 /* Every panel wears the pattern of the fighter's house instead of the one of the part. */
 .select .slants-back::before { opacity: 1; background: radial-gradient(circle at 50% 45%, rgb(255 255 255 / 0.75), transparent 62%), var(--house) 50% 0 / 15em !important; mask: none; }
 .slants button:nth-child(1) { --house: var(--house-1); } .slants button:nth-child(2) { --house: var(--house-2); } .slants button:nth-child(3) { --house: var(--house-3); }
@@ -438,8 +440,16 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 
   .title .fighter { --size: 66vw; bottom: 3svh; } .title .fighter[data-side="me"] { left: -13vw; } .title .fighter[data-side="foe"] { right: -13vw; }
   .title-mid { align-self: start; margin-top: 7svh; } .title-made { right: 50%; translate: 50% 0; }
-  .select .slants img { bottom: 38%; width: 190%; } .select .slants-tag { bottom: max(38% - 4em, 310px); } .select > footer { flex-direction: column; gap: 1em; bottom: 3.6em; }
-  .select-info { flex-direction: column; gap: 0.7em; width: 100%; text-align: center; } .hud .emblem { display: none; } .hud .hud-row { margin-inline: 0.4em; }
+  .select { --tag-bottom: max(27%, var(--footer-space)); }
+  .app > .select { min-height: max(100svh, calc(var(--footer-space) + 260px)); }
+  .select .slants img { bottom: max(38%, calc(var(--footer-space) - 2.7em)); width: 190%; max-height: calc(100% - max(38%, calc(var(--footer-space) - 2.7em)) - 5em); }
+  .select .slants-tag { max-width: calc(100% - 0.5em); padding-inline: 0.8em; translate: -50% 0; }
+  .select .slants-note > span { width: 100%; }
+  .select > footer { flex-direction: column; gap: 1em; bottom: 3.6em; }
+  .select-info { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.7em; width: min(100%, 34em); }
+  .select-info .emblem { width: 4.4em; margin: 0; }
+  .select-info p { max-width: none; }
+  .select-info dl { grid-column: 1 / -1; justify-self: center; } .hud .emblem { display: none; } .hud .hud-row { margin-inline: 0.4em; }
   .versus section { background-size: auto, 11em, auto !important; } .versus .emblem { top: auto; bottom: 57svh; width: 32vw; } .versus i { translate: 0 15svh; } .versus .emblem + img { bottom: 30svh; width: 62vw; } .versus b { bottom: 24svh; }
   .camp { display: block; padding: 1em 1em 4em; }
   .rival { min-height: 0; margin-bottom: 1.4em; padding-top: 15em; } .rival .fighter { --size: 20em; top: -2.2em; right: 50%; bottom: auto; translate: 50% 0; } .rival-card { position: relative; bottom: auto; width: 100%; }
@@ -455,11 +465,20 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
   .ring { font-size: clamp(9px, 2.7svh, 13px); } .hand-card small { font-size: 0.84em; white-space: nowrap; }
   .title h1 { width: 74svh; } .title-mid { gap: 0.7em; } .title nav { grid-template-columns: repeat(3, auto); } .title nav > :is(.festive, .title-save) { grid-column: 1 / -1; } .title nav .slab { width: 9em; font-size: 0.95em; } .title nav .festive { font-size: 1em; }
-  .holds { top: 6.3em; right: 8.6em; } .select .slants-tag { bottom: 125px; } .rival { min-height: 20em; }
+  .holds { top: 6.3em; right: 8.6em; } .select { --tag-bottom: max(125px, var(--footer-space)); } .rival { min-height: 20em; }
   .guide, .app[data-screen="ring"] .made { display: none; }
   .ring .fighter { --size: 62svh; } .camp, .result { min-height: 0; }
   /* These two scroll here. The place stays, and so does whoever stands in it. */
   .camp .arena, .result .arena { position: fixed; } .result-who { position: sticky; top: 0; align-self: start; height: 92svh; }
+}
+/* Keep the choice and the action inside narrow landscape phones, too. */
+@media (max-width: 820px) and (min-aspect-ratio: 1/1) {
+  .select > footer { font-size: 12px; gap: 1em; }
+  .select-info { flex: 1; min-width: 0; gap: 0.65em; padding: 0.8em; }
+  .select-info .emblem { width: 3.3em; margin: 0; }
+  .select-info p { min-width: 0; font-size: 13px; }
+  .select-info dl { gap: 0.45em; }
+  .select footer .festive { font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .app *, .app *::before, .sheet { animation-duration: 0.01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
